@@ -1,0 +1,33 @@
+# === Secrets / device-identifying - NEVER publish ===
+lab/device-info.json
+lab/logs/
+lab/snapshots/
+*.shsh2
+*.shsh
+.playwright-mcp/
+session-*.md
+iPhone13,2_*.plist
+*_iPhone.log
+
+# === Oversized artifacts — GitHub hard-blocks files >100 MB ===
+analysis/OS_141-10105-224.dmg
+analysis/smoke.dmg
+analysis/update_ramdisk.bin
+analysis/restore_ramdisk.bin
+analysis/mtree_decoded.bin
+lab/pulled/141-10399-248.dmg
+lab/pulled/ramdisk/
+
+# === Regenerable bulk (extracted from the public IPSW / runtime installs) ===
+lab/venv-pmd3-10/
+
+# === Giant third-party clones (regainable from upstream) ===
+ipsw-diffs-main/
+Legacy-iOS-Kit-main/
+github reserchers/
+
+# === Tooling / scratch ===
+__pycache__/
+*.pyc
+*.pkl
+0x1002d7fe8/
