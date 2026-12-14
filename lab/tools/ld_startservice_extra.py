@@ -1,6 +1,8 @@
 """Second pass: corrected crashreport names and notification-proxy variants."""
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -12,7 +14,7 @@ import _common as C  # noqa: E402
 
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 SERVICES = [
     "com.apple.crashreportmover",
     "com.apple.crashreportcopymobile",

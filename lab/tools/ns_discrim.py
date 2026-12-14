@@ -21,6 +21,8 @@ Evidence: lab/snapshots/ns-discrim-<stamp>.json
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -33,7 +35,7 @@ import _common as C  # noqa: E402
 
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 
-UDID = "<DEVICE_UDID>"  # iPhone 12, A14 -- pin
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")  # iPhone 12, A14 -- pin
 
 PATH_FULL = "/private/var/mobile/Library/Preferences/com.apple.purplebuddy.plist"
 CANON = "com.apple.purplebuddy"

@@ -11,6 +11,8 @@ Usage:
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import pathlib
 import sys
@@ -22,7 +24,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.syslog import SyslogService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"  # iPhone 12 -- pinned, 2nd phone can hijack
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")  # iPhone 12 -- pinned, 2nd phone can hijack
 
 
 def log(fh, msg: str) -> None:

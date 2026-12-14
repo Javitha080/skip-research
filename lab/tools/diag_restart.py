@@ -6,6 +6,8 @@ Run AFTER boot_capture.py is already streaming.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import sys
@@ -15,7 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.diagnostics import DiagnosticsService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 
 async def amain() -> int:

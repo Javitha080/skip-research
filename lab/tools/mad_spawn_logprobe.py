@@ -7,6 +7,8 @@ Non-destructive: only connects/closes; no commands are sent.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import sys
@@ -17,7 +19,7 @@ import _common as C  # noqa: E402
 
 C.setup_console()
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 NEEDLES = ("should_hactivate", "has_telephony", "dev board", "overriding hactivation",
            "hactivation override", "Mobile Activation Startup", "build_version")
 

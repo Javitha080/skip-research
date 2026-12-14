@@ -1,8 +1,10 @@
+import os
+
 import asyncio, json, warnings, time
 warnings.filterwarnings("ignore")
 from pymobiledevice3.lockdown import create_using_usbmux
 
-WANT = "<DEVICE_UDID>"
+WANT = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 KEYS = ("ProductType","ProductVersion","BuildVersion","UniqueDeviceID","SerialNumber",
         "ActivationState","BrickState","ActivationEpoch","LastActivated",
         "IsUnactivated","SoftwareBehavior","RegionInfo","DeviceColor")

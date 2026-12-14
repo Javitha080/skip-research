@@ -8,6 +8,8 @@ so dump the whole response for several request shapes.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -16,7 +18,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 REQUESTS = [
     {"Request": "IORegistry", "CurrentPlane": "IODeviceTree", "EntryName": "chosen"},

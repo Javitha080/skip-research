@@ -7,6 +7,8 @@ com.apple.mobile.screenshotr is advertised. Never calls a state-changing command
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import asyncio
 import json
@@ -19,7 +21,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 # UI / presentation / escape-relevant lockdown services.
 SERVICES = [

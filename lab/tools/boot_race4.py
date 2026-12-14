@@ -1,9 +1,11 @@
 """Reboot-proof boot capture: one relay task that reconnects through the reboot."""
+import os
+
 import asyncio, time, sys
 
 sys.path.insert(0, r'C:\Users\Xe0n0\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages')
 
-UDID = '<DEVICE_UDID>'
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 OUT = r'C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\lab\logs\boot-race4.log'
 NEEDLES = ['should_hactivate', 'hactivate', 'FactoryActivated', 'DeviceType',
            'use_hactivation', 'dealwith_activation', 'BrickState', 'SetupDone',

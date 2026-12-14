@@ -1,4 +1,6 @@
 """Pin device identity + basic state (guard against the second phone)."""
+import os
+
 import asyncio, json, sys
 
 async def main():
@@ -6,7 +8,7 @@ async def main():
     from pymobiledevice3.exceptions import PyMobileDevice3Exception
     try:
         ld = await create_using_usbmux(
-            serial="<DEVICE_UDID>", connection_type="USB")
+            serial = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>"), connection_type="USB")
     except Exception as e:
         print(f"CONNECT FAIL: {type(e).__name__}: {e}")
         return 1

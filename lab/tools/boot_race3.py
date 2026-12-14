@@ -1,4 +1,6 @@
 """Tight boot capture: start syslog relay, reboot, capture should_hactivate dump."""
+import os
+
 import asyncio, time, sys, os
 
 sys.path.insert(0, r'C:\Users\Xe0n0\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages')
@@ -7,7 +9,7 @@ async def main():
     from pymobiledevice3.lockdown import create_using_usbmux
     from pymobiledevice3.services.os_trace import OsTraceService
     
-    UDID = '<DEVICE_UDID>'
+    UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
     out_path = r'C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\lab\logs\boot-race3.log'
     
     print('[*] Connecting to device...')

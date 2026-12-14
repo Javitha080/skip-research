@@ -16,6 +16,8 @@ pinned to the iPhone13,2 -- a second attached phone hijacks usbmux.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import plistlib
@@ -37,7 +39,7 @@ from pymobiledevice3.services.syslog import SyslogService  # noqa: E402
 OUT = Path("lab/logs")
 SNAP = Path("lab/snapshots")
 
-WANT_UDID = "<DEVICE_UDID>"
+WANT_UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 WANT_SERIAL = "<DEVICE_SERIAL>"
 WANT_MODEL = "iPhone13,2"
 

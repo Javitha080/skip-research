@@ -1,4 +1,6 @@
 """Probe lockdown domains for boot-nonce / generator readability."""
+import os
+
 import asyncio
 
 
@@ -8,7 +10,7 @@ async def maybe(x):
 
 async def main():
     from pymobiledevice3.lockdown import create_using_usbmux
-    SERIAL = '<DEVICE_UDID>'
+    SERIAL = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
     try:
         ld = await maybe(create_using_usbmux(serial=SERIAL))
     except TypeError:

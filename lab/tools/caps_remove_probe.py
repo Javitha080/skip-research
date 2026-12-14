@@ -17,12 +17,14 @@ Steps (each with settle + readback):
 Snapshot: lab/snapshots/caps-remove-<stamp>.json
 """
 from __future__ import annotations
+import os
+
 import asyncio, json, pathlib, sys, time, traceback
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 CANON = "com.apple.purplebuddy"
 CAPS = "com.apple.PurpleBuddy"
 CTRL = "Xe0nWritabilityProbe"

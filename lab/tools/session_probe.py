@@ -18,6 +18,8 @@ build_offline_handshake() does, and watch whether the error chain moves.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import plistlib
@@ -37,7 +39,7 @@ from pymobiledevice3.services.mobile_activation import (  # noqa: E402
 OUT = Path("lab/logs")
 SNAP = Path("lab/snapshots")
 
-WANT_UDID = "<DEVICE_UDID>"
+WANT_UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 WANT_SERIAL = "<DEVICE_SERIAL>"
 WANT_MODEL = "iPhone13,2"
 

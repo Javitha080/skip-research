@@ -18,6 +18,8 @@ For each hit: dump +/-320 bytes of surrounding printable context.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import re
@@ -29,7 +31,7 @@ import _common as C  # noqa: E402
 
 C.setup_console()
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 NEEDLES = [
     b"should_hactivate",
     b"ShouldHactivate",

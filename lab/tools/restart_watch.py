@@ -17,6 +17,8 @@ All failures print full tracebacks.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import sys
@@ -30,7 +32,7 @@ from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.diagnostics import DiagnosticsService  # noqa: E402
 from pymobiledevice3.services.syslog import SyslogService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 OUT = pathlib.Path("lab/logs/boot-race2.log")
 
 

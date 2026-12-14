@@ -2,7 +2,7 @@
   "ActivationState": "Unactivated",
   "ActivationStateAcknowledged": false,
   "BasebandActivationTicketVersion": "V2",
-  "BasebandCertId": <CERT_ID>,
+  "BasebandCertId": "<CERT_ID>",
   "BasebandChipID": 938209,
   "BasebandKeyHashInformation": {
     "AKeyStatus": 2,
@@ -27,7 +27,7 @@
   "BuildVersion": "24B156",
   "CPUArchitecture": "arm64e",
   "CarrierBundleInfoArray": [],
-  "CertID": <CERT_ID>,
+  "CertID": "<CERT_ID>",
   "ChipID": 33025,
   "ChipSerialNo": {
     "$hex": "<CHIP_SERIAL>"
@@ -35,7 +35,7 @@
   "DeviceClass": "iPhone",
   "DeviceColor": "1",
   "DeviceName": "iPhone",
-  "DieID": <ECID>,
+  "DieID": "<ECID>",
   "EthernetAddress": "<ETHERNET_ADDRESS>",
   "FirmwareVersion": "mBoot-20457.42.5",
   "FusingStatus": 3,
@@ -129,7 +129,7 @@
   "TimeZone": "US/Pacific",
   "TimeZoneOffsetFromUTC": -28800.0,
   "TrustedHostAttached": true,
-  "UniqueChipID": <ECID>,
+  "UniqueChipID": "<ECID>",
   "UniqueDeviceID": "<DEVICE_UDID>",
   "UseRaptorCerts": true,
   "Uses24HourClock": false,

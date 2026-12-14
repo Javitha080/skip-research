@@ -10,6 +10,8 @@ bypass; it is reverted immediately and the result is recorded either way.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -21,7 +23,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 LOWER = "com.apple.purplebuddy"
 UPPER = "com.apple.PurpleBuddy"
 KEY = "SetupDone"

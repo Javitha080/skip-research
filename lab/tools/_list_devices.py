@@ -1,9 +1,11 @@
+import os
+
 import asyncio, warnings
 warnings.filterwarnings("ignore")
 from pymobiledevice3 import usbmux
 from pymobiledevice3.lockdown import create_using_usbmux
 
-TARGET = "<DEVICE_UDID>"
+TARGET = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 async def probe(serial):
     try:

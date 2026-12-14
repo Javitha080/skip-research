@@ -60,7 +60,7 @@ def corpus() -> list[tuple[str, object]]:
         ("str-xml", "35336<>&\"'17998"),
         ("str-plus", "+<IMEI>"),
         ("str-space", "35336 1732117998"),
-        ("int-ok", <IMEI>),
+        ("int-ok", 123456789012347),  # synthetic Luhn-valid IMEI shape
         ("int-neg", -1),
         ("int-zero", 0),
         ("int-max", 2**63 - 1),

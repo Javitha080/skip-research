@@ -3,6 +3,8 @@ kills the link on 27.2.1. Tests: (1) plain read of an existing file,
 (2) fopen write-mode only, (3) fopen+fclose, (4) fopen+fwrite of content."""
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import sys
@@ -12,7 +14,7 @@ import _common as C  # noqa: E402
 
 C.setup_console()
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 CANARY = b"AFCSTEPWISE-27.2.1-" + b"Y" * 48
 
 

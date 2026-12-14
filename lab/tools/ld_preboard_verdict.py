@@ -1,6 +1,8 @@
 """StartService verdicts for the preboard service names on the USB hello plane."""
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -8,7 +10,7 @@ import time
 
 from pymobiledevice3.lockdown import create_using_usbmux
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 SERVICES = [
     "com.apple.preboardservice_v2",
     "com.apple.preboardservice_v2.shim.remote",

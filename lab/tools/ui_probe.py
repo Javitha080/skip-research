@@ -15,6 +15,8 @@ Evidence: lab/snapshots/ui-probe-<stamp>.json
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -26,7 +28,7 @@ import _common as C  # noqa: E402
 
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 
-UDID = "<DEVICE_UDID>"  # iPhone 12, A14 -- pin, 2nd phone can hijack
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")  # iPhone 12, A14 -- pin, 2nd phone can hijack
 
 KEYS = [
     "ActivationState", "BrickState", "PasswordProtected", "PasscodeProtected",

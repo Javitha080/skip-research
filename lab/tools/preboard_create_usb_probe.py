@@ -11,6 +11,8 @@ Syslog is captured across the window for a crash/respawn signature.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -27,7 +29,7 @@ import _common as C  # noqa: E402
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.syslog import SyslogService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 PB = "com.apple.preboardservice_v2"
 TIMEOUT = 15
 

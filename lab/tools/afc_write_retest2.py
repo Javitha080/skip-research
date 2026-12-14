@@ -4,6 +4,8 @@ root, read it back, report sizes, then delete. Non-destructive: only our own
 canary files."""
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import sys
@@ -13,7 +15,7 @@ import _common as C  # noqa: E402
 
 C.setup_console()
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 CANARY = b"AFCWRITEPROBE-27.2.1-" + b"X" * 64
 
 

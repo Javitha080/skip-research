@@ -14,6 +14,8 @@ Evidence: lab/snapshots/proc-enum-<stamp>.json
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import datetime as dt
 import json
@@ -26,7 +28,7 @@ import _common as C  # noqa: E402
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.os_trace import OsTraceService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 # services the escape repos need, grouped by which PoC they unblock
 SERVICE_PROBES = {

@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import re
@@ -18,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.syslog import SyslogService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 OUT = pathlib.Path("lab/logs/backlog-probe.log")
 
 LINE_RE = re.compile(r"\d+\s+\d\d:\d\d:\d\d\.\d\d\d\s+(.*)")

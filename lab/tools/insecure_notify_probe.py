@@ -10,6 +10,8 @@ change in the 2026-12-10 pass.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -23,7 +25,7 @@ from pymobiledevice3.exceptions import NotificationTimeoutError  # noqa: E402
 from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.notification_proxy import NotificationProxyService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 OBSERVE = [
     "com.apple.mobile.lockdown.activation_state",

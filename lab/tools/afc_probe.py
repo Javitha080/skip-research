@@ -1,10 +1,12 @@
 """Read-only AFC probe (async API)."""
+import os
+
 import asyncio
 
 from pymobiledevice3.lockdown import create_using_usbmux
 from pymobiledevice3.services.afc import AfcService
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 
 async def main():

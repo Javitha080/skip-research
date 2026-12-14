@@ -2,6 +2,8 @@
 path) to determine whether the content-write block is path-specific."""
 from __future__ import annotations
 
+import os
+
 import asyncio
 import pathlib
 import sys
@@ -11,7 +13,7 @@ import _common as C  # noqa: E402
 
 C.setup_console()
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 CANARY = b"AFCMATRIX-27.2.1-" + b"Z" * 48
 PATHS = [
     "/_mx_root.bin",

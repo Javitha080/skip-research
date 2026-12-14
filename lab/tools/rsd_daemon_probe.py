@@ -11,6 +11,8 @@ no MountImage/UploadImage.
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import hashlib
 import json
@@ -24,7 +26,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 MA = "com.apple.mobileactivationd.shim.remote"
 PB = "com.apple.preboardservice_v2.shim.remote"

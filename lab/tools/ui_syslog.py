@@ -19,6 +19,8 @@ Usage:
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import asyncio
 import json
@@ -34,7 +36,7 @@ from pymobiledevice3.lockdown import create_using_usbmux  # noqa: E402
 from pymobiledevice3.services.os_trace import OsTraceService  # noqa: E402
 from pymobiledevice3.services.syslog import SyslogService  # noqa: E402
 
-UDID = "<DEVICE_UDID>"  # iPhone 12, A14 -- pin, 2nd phone can hijack
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")  # iPhone 12, A14 -- pin, 2nd phone can hijack
 
 
 async def amain(seconds: int, out: str, proc_filter: str | None) -> int:

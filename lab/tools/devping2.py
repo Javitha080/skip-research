@@ -3,9 +3,11 @@
 2) connect pinned to our UDID, print udid actually used
 3) get_value() whole-dict + per-key with raw types
 """
+import os
+
 import asyncio, json, sys
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 async def main():
     try:

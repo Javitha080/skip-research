@@ -10,6 +10,8 @@ Non-destructive: the post only broadcasts a Darwin name.
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import asyncio
 import json
@@ -24,7 +26,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 NAMES = [
     "com.apple.mobile.lockdown.activation_state",
     "com.apple.mobile.lockdown.brick_state",

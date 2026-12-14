@@ -1,11 +1,13 @@
 """Live probe of IODeviceTree:/product properties via diagnostics_relay (read-only)."""
+import os
+
 import asyncio
 import json
 
 from pymobiledevice3.lockdown import create_using_usbmux
 from pymobiledevice3.services.diagnostics import DiagnosticsService
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 
 async def main():

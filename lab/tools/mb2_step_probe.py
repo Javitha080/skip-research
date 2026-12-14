@@ -1,4 +1,6 @@
 """Isolate which lockdown service blocks the backup flow on the unactivated device."""
+import os
+
 import asyncio
 import traceback
 
@@ -7,7 +9,7 @@ from pymobiledevice3.services.afc import AfcService
 from pymobiledevice3.services.mobilebackup2 import Mobilebackup2Service
 from pymobiledevice3.services.notification_proxy import NotificationProxyService
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 
 
 async def try_step(name, coro):

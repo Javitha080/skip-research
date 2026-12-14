@@ -22,6 +22,8 @@ Evidence: lab/logs/st-handle-<stamp>.jsonl (full payloads + responses)
 """
 from __future__ import annotations
 
+import os
+
 import asyncio
 import json
 import pathlib
@@ -40,7 +42,7 @@ import activation as act  # noqa: E402
 from cryptography.hazmat.primitives import hashes  # noqa: E402
 from cryptography.hazmat.primitives.asymmetric import padding  # noqa: E402
 
-PINNED = "<DEVICE_UDID>"
+PINNED = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 # live message has NO parens around actual (lib regex expects them — bug)
 RAND_RE = re.compile(
     r"Invalid Randomness \(actual, expected\):\s*([0-9A-Fa-f\-]{36})\s*,\s*([0-9A-Fa-f\-]{36})"

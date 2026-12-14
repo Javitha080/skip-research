@@ -1,5 +1,7 @@
 """Live probe: read current ApNonce + ActivationState from lockdown (USB, pinned serial).
 Handles async pymobiledevice3 API."""
+import os
+
 import asyncio
 
 
@@ -13,7 +15,7 @@ async def main():
     except ImportError:
         from pymobiledevice3.lockdown import create_using_usb as create_using_usbmux
 
-    SERIAL = '<DEVICE_UDID>'
+    SERIAL = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
     try:
         ld = await maybe(create_using_usbmux(serial=SERIAL))
     except TypeError:

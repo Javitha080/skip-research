@@ -1,11 +1,13 @@
 """Read-only: current activation state + whether any app-install surface exists."""
 from __future__ import annotations
 
+import os
+
 import asyncio
 
 from pymobiledevice3.lockdown import create_using_usbmux
 
-UDID = "<DEVICE_UDID>"
+UDID = os.environ.get("DEVICE_UDID", "<DEVICE_UDID>")
 SERVICES = [
     "com.apple.mobile.installation_proxy",
     "com.apple.springboardservices",

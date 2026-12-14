@@ -3,12 +3,21 @@
 Copies only the research documents, rewrites every device identifier and local
 path to a placeholder, and verifies that no sensitive token survives.
 
+Device literals are read from the environment rather than hardcoded: this file
+is committed, and literals written here would leak the exact identifiers it
+exists to remove. Export them before running:
+
+    export DEVICE_UDID=... ECID=... DEVICE_SERIAL=... IMEI=... IMEI2=...
+    export MEID=... MLB_SERIAL=... WIFI_ADDRESS=... BLUETOOTH_ADDRESS=...
+    export ETHERNET_ADDRESS=...
+    python scripts/sanitize_release.py
+
     python scripts/sanitize_release.py
 """
 from __future__ import annotations
 
+import os
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -23,24 +32,45 @@ for i in range(14):
         SOURCES.append((path, TARGET / "docs" / path.name))
 SOURCES.append((WORKSPACE / "docs" / "README.md", TARGET / "docs" / "README.md"))
 
+# Only non-empty entries are applied, so an unset variable degrades to "no rule"
+# rather than collapsing every identifier into one placeholder.
+DEVICE_LITERALS: dict[str, str] = {
+    key: os.environ.get(key, "")
+    for key in (
+        "DEVICE_UDID",
+        "ECID",
+        "DEVICE_SERIAL",
+        "IMEI",
+        "IMEI2",
+        "MEID",
+        "MLB_SERIAL",
+        "WIFI_ADDRESS",
+        "BLUETOOTH_ADDRESS",
+        "ETHERNET_ADDRESS",
+    )
+}
+
 REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"C:\\Users\\Xe0n0\\Downloads\\Compressed\\skip reaserch", re.I), "<workspace>"),
     (re.compile(r"C:/Users/Xe0n0/Downloads/Compressed/skip reaserch", re.I), "<workspace>"),
     (re.compile(r"D:\\Pentesting\\rea\\tmp\\opencode", re.I), "<analysis-cache>"),
     (re.compile(r"D:\\Pentesting\\ghidra_12\.1\.4_PUBLIC", re.I), "<ghidra>"),
     (re.compile(r"D:\\ios27", re.I), "<ipsw-cache>"),
-    (re.compile(r"<DEVICE_UDID>"), "<DEVICE_UDID>"),
-    (re.compile(r"<ECID>"), "<ECID>"),
     (re.compile(r"192\.168\.8\."), "192.0.2."),
     (re.compile(r"[\w.*…-]+@icloud\.com"), "<owner-apple-id>"),
     (re.compile(r"Xe0n0", re.I), "<user>"),
     (re.compile(r"skip reaserch", re.I), "workspace"),
 ]
+REPLACEMENTS.extend(
+    (re.compile(re.escape(value)), f"<{key}>")
+    for key, value in DEVICE_LITERALS.items()
+    if value
+)
 
 FORBIDDEN = [
-    "00008101", "001A20C201FA001E", "<ECID>", "@icloud",
-    "192.168.", "C:\\Users", "D:\\Pentesting", "Xe0n0",
+    "00008101", "@icloud", "192.168.", "C:\\Users", "D:\\Pentesting", "Xe0n0",
 ]
+FORBIDDEN.extend(v for v in DEVICE_LITERALS.values() if v)
 
 
 def main() -> int:
@@ -54,14 +84,21 @@ def main() -> int:
         text = src.read_text(encoding="utf-8", errors="replace")
         for pattern, repl in REPLACEMENTS:
             text = pattern.sub(repl, text)
-        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.parent.mkdir(exist_ok=True)
         dst.write_text(text, encoding="utf-8")
         copied += 1
         print(f"[+] {src.relative_to(WORKSPACE)} -> {dst.relative_to(TARGET)}")
 
+    # Check every copied file, not just *.md: a non-markdown source added later
+    # must not slip past the verification step.
     hits = []
-    for path in TARGET.rglob("*.md"):
-        body = path.read_text(encoding="utf-8", errors="replace")
+    for path in TARGET.rglob("*"):
+        if not path.is_file():
+            continue
+        try:
+            body = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
         for token in FORBIDDEN:
             if token.lower() in body.lower():
                 hits.append((path.relative_to(TARGET), token))
