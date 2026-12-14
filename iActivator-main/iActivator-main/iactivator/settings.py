@@ -1,0 +1,258 @@
+"""Saved Wi-Fi networks, last-used form values and program preferences.
+
+Network names and options live in settings.json; passwords go to the OS password
+store (Keychain on macOS, Credential Manager on Windows) via keyring.
+export_data()/import_data() move all of it to another computer in one JSON file.
+"""
+from __future__ import annotations
+
+import base64
+import functools
+import json
+import locale
+import re
+import subprocess
+import sys
+import threading
+from datetime import datetime
+
+import keyring
+
+from . import __version__, history
+from .core import app_data_dir
+from .i18n import t
+
+
+@functools.lru_cache(maxsize=1)
+def system_lang() -> str:
+    """The OS display language mapped to one of our UI languages (ru/uk/en).
+
+    Used as the default on first launch: a Russian system gets Russian, a
+    Ukrainian system Ukrainian, anything else English.
+    """
+    code = ""
+    try:
+        if sys.platform == "darwin":
+            out = subprocess.run(["defaults", "read", "-g", "AppleLanguages"],
+                                 capture_output=True, text=True, timeout=3).stdout
+            m = re.search(r'"([a-zA-Z]{2})', out)
+            code = m.group(1) if m else ""
+        elif sys.platform == "win32":
+            import ctypes
+            lcid = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+            code = locale.windows_locale.get(lcid, "")
+    except Exception:
+        pass
+    if not code:
+        try:
+            code = locale.getdefaultlocale()[0] or ""
+        except Exception:
+            code = ""
+    code = code.lower()
+    if code.startswith("uk"):
+        return "uk"
+    if code.startswith("ru"):
+        return "ru"
+    return "en"
+
+SERVICE = "iActivator Wi-Fi"
+THEMES = ("auto", "light", "dark", "night", "mint", "graphite")
+CLEANUP_DAYS = (0, 30, 90, 180, 365)  # 0 = keep everything
+LANGS = ("ru", "en", "uk")
+EXPORT_KIND = "iActivator settings"
+_lock = threading.Lock()
+
+
+def _path():
+    return app_data_dir() / "settings.json"
+
+
+def load() -> dict:
+    try:
+        data = json.loads(_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    data.setdefault("networks", [])
+    data.setdefault("last", {})
+    data.setdefault("ui", {})
+    data["ui"].setdefault("theme", "auto")
+    data["ui"].setdefault("lang", system_lang())
+    data["ui"].setdefault("notify", True)
+    data["ui"].setdefault("lite", False)
+    data["ui"].setdefault("gpu_accel", False)
+    data["ui"].setdefault("cleanup_days", 0)
+    data["ui"].setdefault("shop", {"name": "", "phone": "", "address": "", "warranty_months": 0})
+    data.setdefault("presets", {})
+    return data
+
+
+def _save(data: dict) -> None:
+    tmp = _path().with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(_path())
+
+
+def save_network(ssid: str, password: str, security: str, hidden: bool, nomac: bool) -> None:
+    ssid = ssid.strip()
+    with _lock:
+        data = load()
+        nets = [n for n in data["networks"] if n["ssid"] != ssid]
+        nets.insert(0, {"ssid": ssid, "security": security, "hidden": hidden, "nomac": nomac})
+        data["networks"] = nets
+        _save(data)
+    if password:
+        keyring.set_password(SERVICE, ssid, password)
+
+
+def get_password(ssid: str) -> str:
+    return keyring.get_password(SERVICE, ssid) or ""
+
+
+def delete_network(ssid: str) -> None:
+    with _lock:
+        data = load()
+        data["networks"] = [n for n in data["networks"] if n["ssid"] != ssid]
+        _save(data)
+    try:
+        keyring.delete_password(SERVICE, ssid)
+    except keyring.errors.PasswordDeleteError:
+        pass
+
+
+PRESET_KEYS = ("language", "region", "timezone", "h24", "activate", "skip_setup", "supervise",
+               "organization", "ssid", "auto")
+PRESET_MAX = 30
+NAME_MAX = 40
+
+
+def save_last(values: dict) -> None:
+    """Remember non-secret form values (language, region, …) for the next launch."""
+    with _lock:
+        data = load()
+        data["last"] = {k: values[k] for k in PRESET_KEYS if k in values}
+        _save(data)
+
+
+def save_preset(name: str, values: dict) -> str | None:
+    """A named setup the user can apply with one click (language, region, Wi-Fi name, mode…).
+    No Wi-Fi password is stored here — the network keeps its own. Returns the saved name, or
+    None if the name is empty."""
+    name = (name or "").strip()[:NAME_MAX]
+    if not name:
+        return None
+    with _lock:
+        data = load()
+        data["presets"][name] = {k: values[k] for k in PRESET_KEYS if k in values}
+        # Keep the newest PRESET_MAX if somehow over the limit.
+        if len(data["presets"]) > PRESET_MAX:
+            for extra in list(data["presets"])[:-PRESET_MAX]:
+                del data["presets"][extra]
+        _save(data)
+    return name
+
+
+def delete_preset(name: str) -> None:
+    with _lock:
+        data = load()
+        if data["presets"].pop(name, None) is not None:
+            _save(data)
+
+
+def save_ui(values: dict) -> None:
+    """Program preferences (theme, …)."""
+    with _lock:
+        data = load()
+        if values.get("theme") in THEMES:
+            data["ui"]["theme"] = values["theme"]
+        if values.get("lang") in LANGS:
+            data["ui"]["lang"] = values["lang"]
+        if isinstance(values.get("notify"), bool):
+            data["ui"]["notify"] = values["notify"]
+        if isinstance(values.get("lite"), bool):
+            data["ui"]["lite"] = values["lite"]
+        if isinstance(values.get("gpu_accel"), bool):
+            data["ui"]["gpu_accel"] = values["gpu_accel"]
+        if values.get("cleanup_days") in CLEANUP_DAYS:
+            data["ui"]["cleanup_days"] = values["cleanup_days"]
+        if isinstance(values.get("labels"), dict):
+            from .labels import options  # checks every value; unknown ones are dropped
+            data["ui"]["labels"] = options({"labels": {**data["ui"].get("labels", {}), **values["labels"]}})
+        if isinstance(values.get("shop"), dict):
+            shop = {**data["ui"].get("shop", {}), **values["shop"]}
+            data["ui"]["shop"] = {
+                "name": str(shop.get("name", ""))[:80], "phone": str(shop.get("phone", ""))[:40],
+                "address": str(shop.get("address", ""))[:120],
+                "warranty_months": int(shop["warranty_months"]) if str(shop.get("warranty_months", "")).strip().isdigit() else 0,
+            }
+        _save(data)
+
+
+def save_window(geom: dict) -> None:
+    """Remember the window size and position so it reopens where the user left it."""
+    with _lock:
+        data = load()
+        win = dict(data["ui"].get("window", {}))
+        for k in ("w", "h", "x", "y"):
+            if isinstance(geom.get(k), (int, float)):
+                win[k] = int(geom[k])
+        data["ui"]["window"] = win
+        _save(data)
+
+
+def get_window() -> dict:
+    return load()["ui"].get("window", {})
+
+
+def _keybag():
+    return app_data_dir() / "supervision_keybag.pem"
+
+
+def export_data(secrets: bool, include_history: bool) -> dict:
+    data = load()
+    nets = []
+    for n in data["networks"]:
+        n = dict(n)
+        if secrets:
+            n["password"] = get_password(n["ssid"])
+        nets.append(n)
+    out = {"kind": EXPORT_KIND, "version": __version__, "exported": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+           "networks": nets, "last": data["last"], "ui": data["ui"]}
+    if secrets and _keybag().exists():
+        out["supervision_keybag"] = base64.b64encode(_keybag().read_bytes()).decode()
+    if include_history:
+        out["history"] = history.export()
+    return out
+
+
+def import_data(src: dict) -> list[str]:
+    """Merge an exported file into this computer's settings; returns what was done, for the journal."""
+    if not isinstance(src, dict) or src.get("kind") != EXPORT_KIND:
+        raise ValueError(t("Это не файл настроек iActivator"))
+    done = []
+    nets = [n for n in src.get("networks", []) if isinstance(n, dict) and str(n.get("ssid", "")).strip()]
+    for n in reversed(nets):  # save_network puts each at the top; keep the file's order
+        save_network(n["ssid"], n.get("password", ""), n.get("security", "Any"), bool(n.get("hidden")), bool(n.get("nomac", True)))
+    if nets:
+        with_pass = sum(1 for n in nets if n.get("password"))
+        done.append(t("Сети Wi-Fi: {n}", n=len(nets)) + (t(" (с паролями: {n})", n=with_pass) if with_pass else t(" (без паролей)")))
+    with _lock:
+        data = load()
+        if isinstance(src.get("last"), dict):
+            data["last"] = src["last"]
+            done.append(t("Язык, регион и режимы"))
+        if isinstance(src.get("ui"), dict) and src["ui"].get("theme") in THEMES:
+            data["ui"]["theme"] = src["ui"]["theme"]
+        if isinstance(src.get("ui"), dict) and src["ui"].get("lang") in LANGS:
+            data["ui"]["lang"] = src["ui"]["lang"]
+            done.append(t("Тема оформления"))
+        _save(data)
+    if src.get("supervision_keybag"):
+        key = base64.b64decode(src["supervision_keybag"])
+        if not _keybag().exists():
+            _keybag().write_bytes(key)
+            done.append(t("Ключ контролируемого режима"))
+        elif _keybag().read_bytes() != key:
+            done.append(t("⚠ Ключ контролируемого режима не заменён: на этом компьютере уже есть свой"))
+    if isinstance(src.get("history"), dict):
+        done.append(t("История: устройств {n}", n=history.merge(src["history"])))
+    return done
