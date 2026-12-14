@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map Objective-C IMPs to Class/selector for Setup.app.
+"""Map Objective-C IMPs to Class/selector for Setup.app (instance + class methods).
 
 Same walk as objc_methods.py (24B156 mobileactivationd), pointed at Setup.app.
 
@@ -69,6 +69,29 @@ def cstr(m, a, n=256):
         return None
 
 
+def read_list(m, methods, methods_out, prefix):
+    ents = u32(m, methods)
+    cnt = u32(m, methods + 4)
+    if ents is None or cnt is None or cnt > 4000:
+        return
+    size = ents & 0xFFFF
+    for j in range(cnt):
+        e = methods + 8 + j * size
+        if size == 24:
+            sel = cstr(m, fixptr(m, e) or 0)
+            imp = fixptr(m, e + 16)
+        elif size == 12:
+            name_off = i32(m, e)
+            imp_off = i32(m, e + 8)
+            sel_slot = (e + name_off) if name_off is not None else 0
+            sel = cstr(m, fixptr(m, sel_slot) or 0) or cstr(m, sel_slot)
+            imp = (e + 8 + imp_off) if imp_off is not None else None
+        else:
+            continue
+        if sel and imp and m.vm_to_off(imp) is not None:
+            methods_out[f"{imp:#x}"] = f"{prefix} {sel}"
+
+
 def build():
     m = M.MachO(BIN)
     classlist = next((s for s in m.sections if s["name"] == "__objc_classlist"), None)
@@ -91,30 +114,22 @@ def build():
         ro &= ~7
         name = cstr(m, fixptr(m, ro + 24) or 0)
         methods = fixptr(m, ro + 32)
-        if not name or not methods:
-            skipped.append((slot, "name/methods"))
+        if not name:
+            skipped.append((slot, "name"))
             continue
         classes[name] = cs
-        ents = u32(m, methods)
-        cnt = u32(m, methods + 4)
-        if ents is None or cnt is None or cnt > 4000:
-            continue
-        size = ents & 0xFFFF
-        for j in range(cnt):
-            e = methods + 8 + j * size
-            if size == 24:
-                sel = cstr(m, fixptr(m, e) or 0)
-                imp = fixptr(m, e + 16)
-            elif size == 12:
-                name_off = i32(m, e)
-                imp_off = i32(m, e + 8)
-                sel_slot = (e + name_off) if name_off is not None else 0
-                sel = cstr(m, fixptr(m, sel_slot) or 0) or cstr(m, sel_slot)
-                imp = (e + 8 + imp_off) if imp_off is not None else None
-            else:
-                continue
-            if sel and imp and m.vm_to_off(imp) is not None:
-                methods_out[f"{imp:#x}"] = f"{name} {sel}"
+        if methods:
+            read_list(m, methods, methods_out, name)
+
+        meta = fixptr(m, cs)
+        if meta:
+            mro = fixptr(m, meta + 32)
+            if mro:
+                mro &= ~7
+                mmethods = fixptr(m, mro + 32)
+                if mmethods:
+                    read_list(m, mmethods, methods_out, "+" + name)
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump({"methods": methods_out,

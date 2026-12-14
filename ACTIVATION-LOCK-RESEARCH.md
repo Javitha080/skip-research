@@ -536,3 +536,89 @@ nothing and changes no state.
 Unchanged. The corrected surface and the falsified crash claim add no primitive. The wall is
 still the Apple-signed baseband ticket (L6) and the Find My record; the only routes remain
 the owner's Apple ID, Apple Support with proof of purchase, or the carrier.
+
+## Addendum - 2026-12-14: corpus gate, Setup.app inputs, and the Trust result
+
+### The iOS 27 exploit corpus is app-runtime-only
+
+Every artifact in the new corpus was gated against the live hello state (full table in
+`docs/13-ios27-corpus-triage.md`). The result is uniform: F1/AGX (natsuk1), airlift,
+`bad_query`/`worse_query`/`evenworse_query`, KAMUI, Filza/WQToolkit, m2scaler,
+AVETemporal, CVE-2026-112706 and the rest all need an installed app, an App Group, or a
+user client opened by an app. Pre-activation has no app runtime, `installation_proxy`,
+`streaming_zip_conduit` and `atc` are `InvalidService`, and no App Group exists. The
+sandbox escapes are downstream of a step this state cannot perform. airlift remains the
+closest miss and is still closed because its two sync daemons do not start.
+
+### Run state: SpringBoard plus Setup, not Setup alone
+
+The foreground app is Setup Assistant (`com.apple.purplebuddy-default`), but SpringBoard
+is running and owns the cover-sheet stack. The Locked-to-Owner pane is a CoverSheet above
+Setup; the home path stays suppressed by `purplebuddy`. There is no `installd` client
+surface and no third-party container in this state.
+
+### diagnostics_relay has no mode entry
+
+Twelve plausible mode/app-launch names (`GetUserInterfaceStatus`, `GetMode`,
+`DiagnosticsMode`, `EnterDiagnosticsMode`, `ExitDiagnosticsMode`, `Enter`, `Exit`, `Run`,
+`ProcessList`, `GetProcessList`, `LaunchApplication:`, `OpenApplication:`) all returned
+`UnknownRequest` with the read-only `MobileGestalt` request succeeding before and after
+(`lab/snapshots/diag-mode-20261214-110559.json`). No `InDiagnosticsMode` key, no new
+process. This closes the last service-side candidate for a second app runtime.
+
+### Setup.app's local inputs are closed
+
+The `FMIPLockChallenge` and `FMIPLockPasscode` names are object-model page names in the
+activation RemoteUI flow (`0x100083c84`, `0x10008384c`), so the pane's dismissal and
+credential check are the activation server's, not a local boolean. Demo/early-exit flags
+come from `DeviceConfigurationFlags` in the signed activation record
+(`0x10004dbdc`, `0x10004dd78`, `0x10004de38`). The debug restore-state file is real
+(`+[BuddyRestoreState _debugRestoreStateFileURL]` at `0x100030900`,
+`_loadDebugRestoreStateFileIfNeededIntoPreferences:` at `0x100030bdc`) but reads
+`DebugRestoreStateFile` from Setup's own preferences, which the host cannot write; the key
+is absent on this unit, and `SetupState` is `WaitForActivation`. There is no default path.
+
+### Trust pairing does not widen the surface
+
+The operator accepted "Trust This Computer" on 2026-12-14. The host is now paired
+(`paired=True`), and the measurement is unchanged: 13/25 services (same names),
+`installation_proxy`/`house_arrest`/`streaming_zip_conduit`/`atc` still `InvalidService`,
+AFC still rooted at `/var/mobile/Media` with `/var/mobile/Library/Preferences`
+unreachable, `ActivationState=Unactivated`, `BrickState=true`. Trust changes host
+authentication, not the activation-state allow-list. The post-trust daemon probes match the
+pre-trust runs: same 7 recognized `mobileactivationd` commands (only `NSError` pointer
+values differ) and the same ten-case Options matrix result (nine signature failures, one
+missing-token-XML).
+
+### FactoryActivation returns a device-signed blob without a session
+
+The dispatcher reads top-level `Options` at `0x1002e5944` but consumes only one key:
+`Options[FactoryActivation]` (`0x1002e598c`, `boolValue` at `0x1002e59e4`). In the
+`CreateActivationInfoRequest` / `CreateTunnel1ActivationInfoRequest` branches the bool
+selects `createActivationInfoWithCompletionBlock:` (`0x1002e5b94`) instead of the
+`Value`/`MissingActivationRecord` path. Live on 24B156, adding
+`Options={FactoryActivation:1}` changes both commands from
+`Failed to retrieve activation info. ... Failed to establish session.` to a `Value`:
+`ActivationInfoComplete=true`, `ActivationInfoXML` 2969 B, `FairPlayCertChain` 2812 B,
+`FairPlaySignature` 128 B, with no tunnel, DRM handshake, or network. State stays
+`Unactivated`/`BrickState=true`.
+
+The signature is a real device attestation: RSA-1024 PKCS#1 v1.5 / SHA-1 over the exact
+XML, verified by the device FairPlay leaf, chain `iPhone -> Apple FairPlay CA -> Apple Root
+CA`. Submitting the blob as the activation record reaches the factory-certificate path and
+`Failed to verify account token signature.` on the first submission (fresh nonce); later
+submissions return `Invalid activation nonce.` The verifier does not use the supplied
+FairPlay leaf as the token key. The host Options matrix is dead for a structural reason:
+`handleActivationInfo:withCompletionBlock:` (`0x10032cdc4`) allocates a fresh options dict,
+sets `UseFactoryCertificates=kCFBooleanTrue` (`0x10032d018`), adds the session nonce, and
+calls `_handle_activate` (`0x1002fce30`), which merges only that dict
+(`addEntriesFromDictionary:` `0x10034f780`). Host `Options` never enters it.
+
+### Bottom line
+
+Unchanged, and now with the local input surface enumerated: server page, server record,
+absent preference, no mode command, no trust effect. The factory-activation path is a new
+reachability primitive (device-signed activation info without a session) but not a skip.
+A durable unlock still requires the owner's Find My removal or a memory-safety bug in one
+of the 13 reachable daemons' host-facing parsers (least covered: `afcd` path
+canonicalization; highest value: `mobileactivationd`). No crash or parser bug in this pass.

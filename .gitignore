@@ -2,6 +2,7 @@
 lab/device-info.json
 lab/logs/
 lab/snapshots/
+lab/pulled/factory-activation-info-*
 *.shsh2
 *.shsh
 .playwright-mcp/

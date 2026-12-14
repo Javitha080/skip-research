@@ -1,11 +1,17 @@
 # The collection — reading guide
 
+> **Current note (2026-12-14):** start with
+> [13 - iOS 27 corpus triage](13-ios27-corpus-triage.md). It re-measures the
+> hello surface and closes every public iOS 27 sandbox escape for the
+> pre-activation state. The index below is the original seven-repository review.
+
 Seven extracted repositories, all in the activation-lock / Apple-account space. They are not
 variants of one tool: they attack different layers, and only one of them is honest about what
 works on iOS 27.
 
 Read this index first, then the docs in the order below. Every claim in the docs is tied to a
-file and line in this workspace, so you can open the source next to the text.
+file and line in the private lab workspace; the file references are kept as provenance for the
+measurements.
 
 ## The one-paragraph truth
 
