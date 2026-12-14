@@ -1,0 +1,344 @@
+name: Decrypt IPSW (AEA -> DMG)
+
+# Decrypts the AEA-wrapped rootfs out of an IPSW and publishes the raw DMG.
+#
+# The decrypted image for 24B156 is 9,804,185,600 bytes (9.13 GiB), which is
+# above every GitHub in-repo limit: 100 MB per git object, 2 GiB per release
+# asset, 1 GB free LFS.  The DMG is therefore never committed.  It is split
+# below the release-asset ceiling and attached to a tag, and only a small
+# manifest + reassembly script lands in the repo.
+# See docs/CI-DECRYPT.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      aea_url:
+        description: "Direct URL to the .dmg.aea rootfs. Prefer this over the full .ipsw - it is the only part we decrypt."
+        required: true
+        type: string
+      build:
+        description: "Build label used for the tag and manifest, e.g. 24B156"
+        required: true
+        type: string
+      target:
+        description: "Where to publish the decrypted image"
+        required: true
+        type: choice
+        options: [release, r2, none]
+        default: release
+      chunk_gib:
+        description: "Chunk size in GiB for release assets. Must stay under 2 (GitHub ceiling). Decimals allowed."
+        required: false
+        default: "1.9"
+      clusters:
+        description: "Decrypt only the first N clusters (0 = everything). 4 is a cheap end-to-end smoke test."
+        required: false
+        default: "0"
+      source_ipsw:
+        description: "Optional full .ipsw URL, recorded in the manifest for provenance only."
+        required: false
+        type: string
+        default: ""
+
+  # Same inputs, delivered under client_payload, for automation.
+  #   gh api repos/OWNER/REPO/dispatches -f event_type=decrypt-ipsw \
+  #     -f 'client_payload[aea_url]=...' -f 'client_payload[build]=24B156'
+  repository_dispatch:
+    types: [decrypt-ipsw]
+
+concurrency:
+  group: decrypt-${{ github.event.inputs.build || github.event.client_payload.build || 'adhoc' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  SMOKE: ${{ ((github.event.inputs.clusters || github.event.client_payload.clusters || '0') != '0') && 'true' || 'false' }}
+
+jobs:
+  decrypt:
+    name: Decrypt and publish
+    # GitHub-hosted ubuntu-latest has ~14 GB total SSD, which cannot hold an
+    # 8.4 GB AEA plus a 9.13 GiB DMG.  Set the DECRYPT_RUNNER repo variable to
+    # a self-hosted or larger runner for full builds; the default only fits
+    # `clusters` smoke tests.
+    runs-on: ${{ vars.DECRYPT_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 720
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Normalise workflow_dispatch and repository_dispatch into one set of
+      # env vars.  Values arrive through step-level env (GitHub escapes them)
+      # rather than being interpolated into the script, so a URL containing
+      # quotes or $( ) cannot break out.  The heredoc form keeps embedded
+      # newlines intact.
+      - name: Resolve inputs
+        shell: bash
+        env:
+          IN_AEA_URL: ${{ github.event.inputs.aea_url || github.event.client_payload.aea_url }}
+          IN_BUILD: ${{ github.event.inputs.build || github.event.client_payload.build }}
+          IN_TARGET: ${{ github.event.inputs.target || github.event.client_payload.target || 'release' }}
+          IN_CHUNK_GIB: ${{ github.event.inputs.chunk_gib || github.event.client_payload.chunk_gib || '1.9' }}
+          IN_CLUSTERS: ${{ github.event.inputs.clusters || github.event.client_payload.clusters || '0' }}
+          IN_SOURCE_IPSW: ${{ github.event.inputs.source_ipsw || github.event.client_payload.source_ipsw }}
+        run: |
+          set -euo pipefail
+          id="${GITHUB_RUN_ID}"
+          put() {
+            printf '%s<<%s\n%s\n%s\n' "$1" "EOF_$id" "$2" "EOF_$id" >> "$GITHUB_ENV"
+          }
+          put AEA_URL     "$IN_AEA_URL"
+          put BUILD       "$IN_BUILD"
+          put TARGET      "$IN_TARGET"
+          put CHUNK_GIB   "$IN_CHUNK_GIB"
+          put CLUSTERS    "$IN_CLUSTERS"
+          put SOURCE_IPSW "$IN_SOURCE_IPSW"
+          test -n "$AEA_URL" || { echo "::error::aea_url is required"; exit 1; }
+          test -n "$BUILD"   || { echo "::error::build is required"; exit 1; }
+          echo "build=$BUILD target=$TARGET clusters=$CLUSTERS chunk_gib=$CHUNK_GIB"
+
+      - name: Check runner free space
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          free_kb=$(df -Pk / | awk 'NR==2 {print $4}')
+          if [ "$CLUSTERS" = "0" ]; then
+            need_kb=$((22 * 1024 * 1024))     # AEA + DMG + chunk copies
+            if [ "$free_kb" -lt "$need_kb" ]; then
+              echo "::error::Runner has $((free_kb/1024/1024)) GiB free; a full build needs ~22 GiB. Point DECRYPT_RUNNER at a larger or self-hosted runner, or set clusters>0 for a smoke test."
+              exit 1
+            fi
+          fi
+          echo "Free space OK for CLUSTERS=$CLUSTERS"
+
+      - name: Reclaim space on GitHub-hosted runners
+        if: ${{ !vars.DECRYPT_RUNNER }}
+        shell: bash
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install cryptography
+          # lzfse is a C extension and is published under two project names
+          pip install lzfse || pip install python-lzfse
+          python -c "import lzfse, cryptography; print('deps OK')"
+
+      - name: Download AEA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          echo "Fetching $AEA_URL"
+          curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+               -C - --connect-timeout 30 \
+               -o work/rootfs.dmg.aea "$AEA_URL"
+          ls -l work/rootfs.dmg.aea
+          head -c 4 work/rootfs.dmg.aea | grep -q AEA1 \
+            || { echo "::error::downloaded file is not an AEA container"; exit 1; }
+
+      - name: Unwrap content key
+        shell: bash
+        env:
+          FCS_KEY_PEM: ${{ secrets.FCS_KEY_PEM }}
+        run: |
+          set -euo pipefail
+          python scripts/ci_unwrap_key.py \
+            --aea work/rootfs.dmg.aea \
+            --out work/symkey.hex \
+            --summary work/aea_summary.json
+          test -s work/symkey.hex
+          # never print the key itself
+          echo "symkey length: $(tr -d '\n' < work/symkey.hex | wc -c) hex chars"
+
+      - name: Decrypt
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY=$(tr -d '\n' < work/symkey.hex)
+          python scripts/aea_decrypt.py \
+            work/rootfs.dmg.aea \
+            work/rootfs.dmg \
+            --key "$KEY" \
+            --clusters "$CLUSTERS"
+
+      - name: Verify output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, sys
+          path = 'work/rootfs.dmg'
+          size = os.path.getsize(path)
+          expect = json.load(open('work/aea_summary.json'))['raw_size']
+          if int(os.environ['CLUSTERS']):
+              print(f'smoke test: wrote {size} bytes of {expect}')
+              sys.exit(0)
+          if size != expect:
+              sys.exit(f'size mismatch: {size} != {expect}')
+          with open(path, 'rb') as fh:
+              if b'NXSB' not in fh.read(4096):
+                  sys.exit('no APFS NXSB superblock in first 4 KiB')
+          h = hashlib.sha256()
+          with open(path, 'rb') as fh:
+              for chunk in iter(lambda: fh.read(1 << 22), b''):
+                  h.update(chunk)
+          digest = h.hexdigest()
+          open('work/rootfs.dmg.sha256', 'w').write(f'{digest}  rootfs.dmg\n')
+          print(f'sha256={digest} size={size}')
+          PY
+
+      - name: Chunk for release upload
+        if: ${{ env.TARGET == 'release' && env.SMOKE == 'false' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # bash arithmetic is integer-only; compute the byte count with awk
+          chunk_bytes=$(awk -v g="$CHUNK_GIB" 'BEGIN{printf "%d", g*1024*1024*1024}')
+          if [ "$chunk_bytes" -ge $((2 * 1024 * 1024 * 1024)) ]; then
+            echo "::error::chunk_gib=$CHUNK_GIB is at or above 2 GiB, the GitHub release-asset ceiling"
+            exit 1
+          fi
+          if [ "$chunk_bytes" -lt 1048576 ]; then
+            echo "::error::chunk_gib=$CHUNK_GIB is too small"; exit 1
+          fi
+          echo "chunking at $chunk_bytes bytes"
+          mkdir -p work/chunks
+          rm -f work/chunks/*
+          split -b "$chunk_bytes" -d -a 3 work/rootfs.dmg work/chunks/rootfs.dmg.
+          ls -l work/chunks/
+          ( cd work/chunks && sha256sum rootfs.dmg.* > ../chunks.sha256 )
+          cat work/chunks.sha256
+
+      - name: Publish to a GitHub Release
+        if: ${{ env.TARGET == 'release' && env.SMOKE == 'false' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v gh >/dev/null || { echo "::error::gh CLI not found on this runner"; exit 1; }
+          TAG="ipsw-${BUILD}"
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Decrypted rootfs ${BUILD}" \
+              --notes "Raw decrypted rootfs DMG for ${BUILD}.
+
+          Reassemble with:
+
+              ./scripts/fetch_decrypted.sh ${BUILD}"
+          fi
+          gh release upload "$TAG" work/chunks/rootfs.dmg.* \
+            --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Publish to R2 / S3-compatible storage
+        if: ${{ env.TARGET == 'r2' && env.SMOKE == 'false' }}
+        shell: bash
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          for v in R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
+            [ -n "${!v}" ] || { echo "::error::missing secret $v"; exit 1; }
+          done
+          pip install --quiet awscli
+          aws s3 cp work/rootfs.dmg \
+            "s3://${R2_BUCKET}/${BUILD}/rootfs.dmg" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --metadata "sha256=$(cut -d' ' -f1 work/rootfs.dmg.sha256)"
+
+      - name: Build manifest
+        if: ${{ env.TARGET != 'none' && env.SMOKE == 'false' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, hashlib, json, os
+          build, target = os.environ['BUILD'], os.environ['TARGET']
+          summary = json.load(open('work/aea_summary.json'))
+          digest = open('work/rootfs.dmg.sha256').read().split()[0]
+          size = os.path.getsize('work/rootfs.dmg')
+          parts = []
+          for p in sorted(glob.glob('work/chunks/rootfs.dmg.*')):
+              h = hashlib.sha256()
+              with open(p, 'rb') as fh:
+                  for c in iter(lambda: fh.read(1 << 22), b''):
+                      h.update(c)
+              parts.append({'name': os.path.basename(p),
+                            'size': os.path.getsize(p),
+                            'sha256': h.hexdigest()})
+          manifest = {
+              'build': build,
+              'target': target,
+              'raw_size': size,
+              'sha256': digest,
+              'source_ipsw': os.environ.get('SOURCE_IPSW') or None,
+              'aea_profile': summary['profile'],
+              'seg_size': summary['seg_size'],
+              'segs_per_cluster': summary['segs_per_cluster'],
+              'parts': parts,
+              'release_tag': f'ipsw-{build}' if target == 'release' else None,
+          }
+          os.makedirs('manifests', exist_ok=True)
+          path = f'manifests/{build}.json'
+          json.dump(manifest, open(path, 'w'), indent=2)
+          print(open(path).read())
+          PY
+
+      - name: Commit manifest to the repo
+        if: ${{ env.TARGET != 'none' && env.SMOKE == 'false' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add manifests/
+          if git diff --cached --quiet; then
+            echo "manifest unchanged"
+            exit 0
+          fi
+          git commit -m "chore: record decrypted rootfs manifest for ${BUILD}"
+          git push
+
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Decrypted rootfs ${BUILD:-?}"
+            echo ""
+            echo "- target: \`${TARGET:-n/a}\`"
+            echo "- smoke test: $SMOKE"
+            if [ -f work/rootfs.dmg.sha256 ]; then
+              echo "- sha256: \`$(cut -d' ' -f1 work/rootfs.dmg.sha256)\`"
+            fi
+            if [ -f work/rootfs.dmg ]; then
+              echo "- size: $(stat -c%s work/rootfs.dmg) bytes"
+            fi
+            if [ "${TARGET:-}" = "release" ] && [ "$SMOKE" = "false" ]; then
+              echo "- download: \`./scripts/fetch_decrypted.sh ${BUILD}\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Clean up large intermediates
+        if: always()
+        shell: bash
+        run: rm -f work/rootfs.dmg work/rootfs.dmg.aea work/chunks/* || true
