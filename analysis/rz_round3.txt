@@ -1,0 +1,50 @@
+==== AXT cfstr device-identifiers ====
+method.MobileActivationDaemon.issueClientCertificateWithReferenceKey:options:completion: 0x1003308a0 [DATA] ldr x25, [x8]
+method.MobileActivationDaemon.copyAttestationDictionaryWithCompletionBlock:options:completion: 0x100330ed4 [DATA] ldr x24, [x8]
+==== AXT cfstr network-security-disabled ====
+==== AXT cfstr AllowedProtectedKeys ====
+==== AXT cfstr attestation.access ====
+==== AXT cfstr keystore.sik ====
+==== AXT cfstr SkipCertificateValidation ====
+sym._storeDCRT 0x1002d8ce0 [DATA] ldr x19, [x8]
+sym._perform_sydro_data_migration_tasks 0x100305678 [DATA] ldr x10, [x10]
+==== AXT cfstr EnforceValidActivationRecord ====
+sym._shouldEnforceValidActivationRecord 0x1002f1eb8 [DATA] ldr x2, [x8]
+sym._shouldEnforceValidUCRT 0x1002f2050 [DATA] ldr x2, [x8]
+sym._handle_activate 0x1002fe1fc [DATA] ldr x2, [x8]
+==== AXT cfstr UseQACertificates ====
+sym._storeDCRT 0x1002d8ff0 [DATA] ldr x19, [x8]
+sym._verify_ucrt 0x1002da81c [DATA] ldr x23, [x8]
+sym._load_and_validate_activation_record 0x1002efe98 [DATA] ldr x26, [x28]
+sym._load_and_validate_activation_record 0x1002f0020 [DATA] ldr x3, [x28]
+sym.___issueClientCertificateWithReferenceKey_block_invoke_4 0x1002fb4f8 [DATA] ldr x20, [x8]
+sym._handle_activate 0x1002fcf4c [DATA] ldr x20, [x26]
+sym._handle_activate 0x1002fd1e0 [DATA] ldr x23, [x26]
+sym._handle_activate 0x1002fd350 [DATA] ldr x23, [x26]
+sym._verify_activation_record_certificates 0x100324108 [DATA] ldr x20, [x8]
+==== AXT cfstr UseFactoryCertificates ====
+sym._load_and_validate_activation_record 0x1002f000c [DATA] ldr x3, [x8]
+sym._handle_activate 0x1002fd168 [DATA] ldr x21, [x8]
+sym._verify_activation_record_certificates 0x100324080 [DATA] ldr x19, [x8]
+method.MobileActivationDaemon.handleActivationInfo:withCompletionBlock: 0x10032d01c [DATA] ldr x3, [x8]
+==== AXT cfstr EnforceValidActivationRecordOverrideValue ====
+sym._overrideEnforceValidActivationRecordValue 0x1002f1fb8 [DATA] ldr x2, [x8]
+==== AXT valueForEntitlement ====
+method.MobileActivationDaemon.isEntitled: 0x1003290cc [CALL] bl sym._objc_msgSend_valueForEntitlement:
+method.MobileActivationDaemon.valueForEntitlement: 0x10032919c [CALL] bl sym._objc_msgSend_valueForEntitlement:
+sym._isSupportedDeviceIdentityClient 0x100339b00 [CALL] bl sym._objc_msgSend_valueForEntitlement:
+==== AXT lockcrypto_create_pem ====
+sym._create_baseband_info 0x1002dfc9c [CALL] bl sym._lockcrypto_create_pem
+sym._create_baseband_info 0x1002dfce8 [CALL] bl sym._lockcrypto_create_pem
+sym._lockcrypto_create_pem_from_key 0x1002e83cc [CALL] bl sym._lockcrypto_create_pem
+sym._lockcrypto_create_cert_request 0x1002e9710 [CALL] bl sym._lockcrypto_create_pem
+sym._copy_keys_and_certs 0x1002efa6c [CALL] bl sym._lockcrypto_create_pem
+sym._perform_sydro_data_migration_tasks 0x100304ee4 [CALL] bl sym._lockcrypto_create_pem
+sym._perform_sydro_data_migration_tasks 0x100305358 [CALL] bl sym._lockcrypto_create_pem
+sym.____performUCRTHealingOOB_block_invoke_3 0x100309948 [CALL] bl sym._lockcrypto_create_pem
+sym.____performUCRTHealingOOB_block_invoke_3 0x1003099a4 [CALL] bl sym._lockcrypto_create_pem
+==== AXT xpc_connection_create_mach_service ====
+
+--- stderr ---
+[2KERROR: core: Invalid address (sym.imp.xpc_connection_create_mach_service)
+ERROR: core: Error while executing command: axt @ sym.imp.xpc_connection_create_mach_service

@@ -1,0 +1,30 @@
+== segments ==
+  __PAGEZERO           vm=0x0 size=0x100000000 file=0..0
+  __TEXT               vm=0x100000000 size=0x3d0000 file=0..3997696
+      __objc_stubs             0x10034f500 0x3260
+      __objc_methlist          0x100352760 0x113c
+      __const                  0x1003538a0 0x60b63
+      __cstring                0x1003b4403 0xf17e
+      __objc_methname          0x1003c3581 0x4084
+      __objc_classname__TEXT   0x1003c854c 0x1a4
+      __objc_methtype          0x1003c86f0 0x1061
+      __unwind_info            0x1003cb6c4 0x1250
+  __DATA_CONST         vm=0x1003d0000 size=0x2c000 file=3997696..4177920
+      __const                  0x1003d0000 0x1c528
+      __objc_classlist__DATA_CONST 0x1003f9bc8 0x50
+      __objc_catlist           0x1003f9c18 0x20
+      __objc_protolist__DATA_CONST 0x1003f9c38 0x48
+      __objc_imageinfo__DATA_CONST 0x1003f9c80 0x8
+      __objc_protorefs__DATA_CONST 0x1003f9c88 0x8
+      __objc_superrefs__DATA_CONST 0x1003f9c90 0x40
+      __objc_intobj            0x1003f9cd0 0x330
+      __objc_arraydata__DATA_CONST 0x1003fa000 0x608
+      __objc_arrayobj          0x1003fa608 0xa8
+  __DATA               vm=0x1003fc000 size=0x8000 file=4177920..4210688
+      __objc_const             0x1003fc000 0x1930
+      __objc_selrefs           0x1003fd930 0x10c8
+      __objc_ivar              0x1003fe9f8 0x100
+      __objc_data              0x1003feaf8 0x320
+  __LINKEDIT           vm=0x100404000 size=0x74000 file=4210688..4676944
+
+== objc classes (0) ==

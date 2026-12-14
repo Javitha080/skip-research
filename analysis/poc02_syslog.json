@@ -1,0 +1,14 @@
+{
+  "device": {
+    "ProductVersion": "27.2.1",
+    "BuildVersion": "24B156",
+    "ActivationState": "Unactivated",
+    "BrickState": true,
+    "DeviceClass": "iPhone",
+    "UniqueDeviceID": "<DEVICE_UDID>"
+  },
+  "bytes": 22493,
+  "framed": false,
+  "messages": 172,
+  "seconds": 3.0
+}

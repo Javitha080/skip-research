@@ -1,0 +1,87 @@
+--- walking rootfs (C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis\rootfs_extract) ---
+--- walking analysis (C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis) ---
+--- walking ipsw (C:\3uTools\iPhone13,2,iPhone13,3_27.2.1_24B156_Restore) ---
+
+scanned 3064 files, 2361.6 MB total
+
+=== PEM PRIVATE KEY blocks (1) ===
+  C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis\fcs_key.pem @0  type=PKCS#8 key=ECPrivateKey size=256
+
+=== DER private keys validated by cryptography (2) ===
+  C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis\kernelcache_release.bin @0xb8dac8  RSAPrivateKey size=2048
+  C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis\kernelcache_research.bin @0xb8dac8  RSAPrivateKey size=2048
+
+=== key-material file names (5) ===
+  .\analysis\authdata_141-08646-234.bin                                                                          625 B
+  .\analysis\authdata_141-10105-224.bin                                                                          622 B
+  .\analysis\authdata_inner.bin                                                                                  622 B
+  .\analysis\sakskey_141-08646-234.json                                                                          941 B
+  .\analysis\sakskey_141-10105-224.json                                                                          937 B
+
+=== symmetric-key/SEP markers (first 60) ===
+  .\analysis\rootfs_extract\Applications\Setup.app\Setup @0x40bb15  'keybag'
+  .\analysis\rootfs_extract\Applications\Setup.app\Setup @0x40f0b9  'keybag'
+  .\analysis\rootfs_extract\Applications\Setup.app\Setup @0x40f0f5  'keybag'
+  .\analysis\rootfs_extract\Applications\Setup.app\Setup @0x411cba  'keybag'
+  .\analysis\rootfs_extract\Applications\Setup.app\Setup @0x414247  'keybag'
+  .\analysis\rootfs_extract\Applications\Setup.app\Setup @0x414271  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0x9a0a4  'Keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xb4f41  'Keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe65be  'Keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe7a8d  'Keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xa1ffb  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe5eef  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe5f25  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe75e0  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe7607  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xdbd8d  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xdbd98  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe2c50  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\lockdownd @0xe2c5b  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x4573af  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x45c871  'keybag'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x40729b  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x4072a6  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x4072bc  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x4072d6  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x4072e9  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x4488b1  'kSecClass'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x3c3461  'AppleKeyStore'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x3c346f  'AppleKeyStore'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x40725c  'AppleKeyStore'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x448872  'AppleKeyStore'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x465eef  'AppleKeyStore'
+  .\analysis\rootfs_extract\usr\libexec\mobileactivationd @0x46605d  'AppleKeyStore'
+  .\analysis\FINDINGS.md @0xab5  'sakskey'
+  .\analysis\FINDINGS.md @0xc98  'sakskey'
+  .\analysis\FINDINGS.md @0x10f8  'sakskey'
+  .\analysis\FINDINGS.md @0xaab  'authdata'
+  .\analysis\FINDINGS.md @0x257c  'keybag'
+  .\analysis\ibec.bin @0x1a0f41  'keybag'
+  .\analysis\ibec.bin @0x1a0f53  'keybag'
+  .\analysis\ibec.bin @0x1a100f  'keybag'
+  .\analysis\ibec.bin @0x1a102e  'keybag'
+  .\analysis\iboot.bin @0x1a0f41  'keybag'
+  .\analysis\iboot.bin @0x1a0f53  'keybag'
+  .\analysis\iboot.bin @0x1a100f  'keybag'
+  .\analysis\iboot.bin @0x1a102e  'keybag'
+  .\analysis\ibss.bin @0x1a0f41  'keybag'
+  .\analysis\ibss.bin @0x1a0f53  'keybag'
+  .\analysis\ibss.bin @0x1a100f  'keybag'
+  .\analysis\ibss.bin @0x1a102e  'keybag'
+  .\analysis\imports_lockdownd.txt @0x36a2  'kSecClass'
+  .\analysis\imports_lockdownd.txt @0x36b1  'kSecClass'
+  .\analysis\imports_mobileactivationd.txt @0x2cf2  'kSecClass'
+  .\analysis\imports_mobileactivationd.txt @0x2d01  'kSecClass'
+  .\analysis\imports_mobileactivationd.txt @0x2d1b  'kSecClass'
+  .\analysis\imports_mobileactivationd.txt @0x2d39  'kSecClass'
+  .\analysis\imports_mobileactivationd.txt @0x2d50  'kSecClass'
+  .\analysis\imports_mobileactivationd.txt @0x2ca7  'AppleKeyStore'
+  .\analysis\kernelcache_release.bin @0x69c366  'Keybag'
+  .\analysis\kernelcache_release.bin @0x69c4f8  'Keybag'
+  ... total marker hits: 234
+
+=== PARTIAL coverage (files > 400 MB, only first 64 MB scanned) ===
+  .\analysis\OS_141-10105-224.dmg                                                                                9804185600 B
+  C:\3uTools\iPhone13,2,iPhone13,3_27.2.1_24B156_Restore\141-08646-234.dmg.aea                                   2415919104 B
+  C:\3uTools\iPhone13,2,iPhone13,3_27.2.1_24B156_Restore\141-10105-224.dmg.aea                                   8455716864 B

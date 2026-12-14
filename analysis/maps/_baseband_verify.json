@@ -1,0 +1,724 @@
+{
+ "bbfw_size": 79235709,
+ "bbfw_entries": [
+  {
+   "name": "acdb.mbn",
+   "compressed_size": 1842,
+   "uncompressed_size": 131112,
+   "crc32": "cbeac1db",
+   "compress_type": 8
+  },
+  {
+   "name": "aop.mbn",
+   "compressed_size": 74924,
+   "uncompressed_size": 150352,
+   "crc32": "81451d4b",
+   "compress_type": 8
+  },
+  {
+   "name": "apdp.mbn",
+   "compressed_size": 281,
+   "uncompressed_size": 13508,
+   "crc32": "f4f8bfbd",
+   "compress_type": 8
+  },
+  {
+   "name": "apps.mbn",
+   "compressed_size": 1158734,
+   "uncompressed_size": 2399608,
+   "crc32": "92ef4995",
+   "compress_type": 8
+  },
+  {
+   "name": "bbcfg.mbn",
+   "compressed_size": 32601790,
+   "uncompressed_size": 40358205,
+   "crc32": "0f1e92b4",
+   "compress_type": 8
+  },
+  {
+   "name": "devcfg.mbn",
+   "compressed_size": 15157,
+   "uncompressed_size": 38203,
+   "crc32": "7f89bf6b",
+   "compress_type": 8
+  },
+  {
+   "name": "hyp.mbn",
+   "compressed_size": 36346,
+   "uncompressed_size": 80320,
+   "crc32": "060fc6ee",
+   "compress_type": 8
+  },
+  {
+   "name": "qdsp6sw.mbn",
+   "compressed_size": 44445010,
+   "uncompressed_size": 76509284,
+   "crc32": "905e857f",
+   "compress_type": 8
+  },
+  {
+   "name": "restoresbl1.mbn",
+   "compressed_size": 259117,
+   "uncompressed_size": 504896,
+   "crc32": "70ee56b3",
+   "compress_type": 8
+  },
+  {
+   "name": "sbl1.mbn",
+   "compressed_size": 262047,
+   "uncompressed_size": 513088,
+   "crc32": "99b7f808",
+   "compress_type": 8
+  },
+  {
+   "name": "Info.plist",
+   "compressed_size": 349,
+   "uncompressed_size": 1144,
+   "crc32": "61e3599a",
+   "compress_type": 8
+  },
+  {
+   "name": "sec.elf",
+   "compressed_size": 325,
+   "uncompressed_size": 12368,
+   "crc32": "defeee1b",
+   "compress_type": 8
+  },
+  {
+   "name": "tz.mbn",
+   "compressed_size": 373003,
+   "uncompressed_size": 892928,
+   "crc32": "11aaeb98",
+   "compress_type": 8
+  },
+  {
+   "name": "multi_image.mbn",
+   "compressed_size": 1583,
+   "uncompressed_size": 12704,
+   "crc32": "db379c7d",
+   "compress_type": 8
+  },
+  {
+   "name": "multi_image_qti.mbn",
+   "compressed_size": 2809,
+   "uncompressed_size": 12616,
+   "crc32": "f1e545cb",
+   "compress_type": 8
+  },
+  {
+   "name": "Options.plist",
+   "compressed_size": 0,
+   "uncompressed_size": 0,
+   "crc32": "00000000",
+   "compress_type": 0
+  }
+ ],
+ "bbfw_info_plist": {
+  "CFBundleIdentifier": "com.apple.EmbeddedSoftwareRestore.Baseband",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "com.apple.EmbeddedSoftwareRestore.Baseband",
+  "CFBundlePackageType": "APPL",
+  "CFBundleShortVersionString": "1.0",
+  "CFBundleSignature": "com.apple.EmbeddedSoftwareRestore.Baseband",
+  "CFBundleVersion": "1.0",
+  "com.apple.EmbeddedSoftwareRestore.Baseband.Build": "",
+  "com.apple.EmbeddedSoftwareRestore.Baseband.ChipId": "0x000E50E1",
+  "com.apple.EmbeddedSoftwareRestore.Baseband.RestoreSBLVersion": "0xAA113C69",
+  "com.apple.EmbeddedSoftwareRestore.Baseband.SBLVersion": "0xAA013C69",
+  "com.apple.EmbeddedSoftwareRestore.Baseband.Version": "8.10.01"
+ },
+ "bbfw_options_plist": {
+  "__unparseable__": "Invalid file",
+  "__size__": 0
+ },
+ "identities": [
+  {
+   "index": 0,
+   "ApBoardID": "0x0C",
+   "ApChipID": "0x8101",
+   "BbActivationManifestKeyHash": {
+    "__bytes_hex__": "1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870"
+   },
+   "BbProvisioningManifestKeyHash": {
+    "__bytes_hex__": "238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392"
+   },
+   "BbFDRSecurityKeyHash": {
+    "__bytes_hex__": ""
+   },
+   "BbChipID": "0x000E50E1",
+   "BbSNUM": null,
+   "BbTAAddress": null,
+   "BbGoldwaterNumber": null,
+   "has_basebandfirmware_component": false
+  },
+  {
+   "index": 1,
+   "ApBoardID": "0x0E",
+   "ApChipID": "0x8101",
+   "BbActivationManifestKeyHash": {
+    "__bytes_hex__": "1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870"
+   },
+   "BbProvisioningManifestKeyHash": {
+    "__bytes_hex__": "238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392"
+   },
+   "BbFDRSecurityKeyHash": {
+    "__bytes_hex__": ""
+   },
+   "BbChipID": "0x000E50E1",
+   "BbSNUM": null,
+   "BbTAAddress": null,
+   "BbGoldwaterNumber": null,
+   "has_basebandfirmware_component": false
+  },
+  {
+   "index": 2,
+   "ApBoardID": "0x0C",
+   "ApChipID": "0x8101",
+   "BbActivationManifestKeyHash": {
+    "__bytes_hex__": "1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870"
+   },
+   "BbProvisioningManifestKeyHash": {
+    "__bytes_hex__": "238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392"
+   },
+   "BbFDRSecurityKeyHash": {
+    "__bytes_hex__": ""
+   },
+   "BbChipID": "0x000E50E1",
+   "BbSNUM": null,
+   "BbTAAddress": null,
+   "BbGoldwaterNumber": null,
+   "has_basebandfirmware_component": false
+  },
+  {
+   "index": 3,
+   "ApBoardID": "0x0E",
+   "ApChipID": "0x8101",
+   "BbActivationManifestKeyHash": {
+    "__bytes_hex__": "1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870"
+   },
+   "BbProvisioningManifestKeyHash": {
+    "__bytes_hex__": "238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392"
+   },
+   "BbFDRSecurityKeyHash": {
+    "__bytes_hex__": ""
+   },
+   "BbChipID": "0x000E50E1",
+   "BbSNUM": null,
+   "BbTAAddress": null,
+   "BbGoldwaterNumber": null,
+   "has_basebandfirmware_component": false
+  },
+  {
+   "index": 4,
+   "ApBoardID": "0x0C",
+   "ApChipID": "0x8101",
+   "BbActivationManifestKeyHash": {
+    "__bytes_hex__": "1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870"
+   },
+   "BbProvisioningManifestKeyHash": {
+    "__bytes_hex__": "238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392"
+   },
+   "BbFDRSecurityKeyHash": {
+    "__bytes_hex__": ""
+   },
+   "BbChipID": "0x000E50E1",
+   "BbSNUM": null,
+   "BbTAAddress": null,
+   "BbGoldwaterNumber": null,
+   "has_basebandfirmware_component": false
+  },
+  {
+   "index": 5,
+   "ApBoardID": "0x0C",
+   "ApChipID": "0x8101",
+   "BbActivationManifestKeyHash": {
+    "__bytes_hex__": "1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870"
+   },
+   "BbProvisioningManifestKeyHash": {
+    "__bytes_hex__": "238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392"
+   },
+   "BbFDRSecurityKeyHash": {
+    "__bytes_hex__": ""
+   },
+   "BbChipID": "0x000E50E1",
+   "BbSNUM": null,
+   "BbTAAddress": null,
+   "BbGoldwaterNumber": null,
+   "has_basebandfirmware_component": false
+  }
+ ],
+ "all_identities_identical": true,
+ "basebandfirmware_component": {
+  "ACDB-DownloadDigest": {
+   "type": "data",
+   "len": 48,
+   "hex": "8631dbd38b03c23c1c645c9f535ef20ab9afb8d2d722a5409df42ec103b90b1df78015e80cade54f163f0df9cb94aee9"
+  },
+  "BBCFG-DownloadDigest": {
+   "type": "data",
+   "len": 48,
+   "hex": "97ac3570cce81d58244aaa74bea0113e6c612d768d5990581be51cea023f90f2cd1770cb7e18cf762fd68f982501b74a"
+  },
+  "Info": {
+   "type": "dict",
+   "keys": [
+    "Path"
+   ]
+  },
+  "Misc-HashTableBody": {
+   "type": "data",
+   "len": 144,
+   "hex": "03c2f4e124b81de54a033c758946ed56385fb297f8f1c649e0da8c65e3661ff772d29e5bc2ccabf21d8d95533d771c400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005a4532f44b577489f80d6b3118a33e1801c0f1dc892fe25984d5cc1a1847c4c99fb7542db97646f261f28f5226d2c254"
+  },
+  "Misc-HashTableHeaderDefault": {
+   "type": "data",
+   "len": 168,
+   "hex": "00000000060000000000000000000000f810000090000000ffffffff68000000ffffffff001000000000000078000000000000000000000022000000e1500e0000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b7eb6fd8000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "Misc-PartialDigest": {
+   "type": "data",
+   "len": 72,
+   "hex": "a01100000020000075d109f48aaf8928a31d314afd0a67bdfe51892f924906ac4fc9d42c640fb34d7a2d7d8292e018ca95dbc42f15486dc3ffedc7a19fcf4cbdd177ec1d81c86454"
+  },
+  "RestoreSBL1-HashTableBody": {
+   "type": "data",
+   "len": 816,
+   "hex": "330697dbea69e34ea001f4a8ec2c8c7a9fc2cd377ab15fca6672d8472c8a4ddf7ac6c8c105e3289a91ef8750f0dee87d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d0b3d48f5340347108370bfc73a582c907cd88e2c17fb564e7d58ac37190b153c298e9f5d03fbf55dff91a935ab3703f348726dd1058db7e3b99e5baab73984d05b284ca8ec8bef6a80c5b8659b61bebb83ddca62bb42ddee99e372edeb52c470000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a4a93abf838953ec1947c0b1d537b0909f744e3960af4d44ce03045e37fb4243252a5c64f370d5b68a08b7943dd17863c3a91554b62a679388746d5b1cc0bc06d31218c35c72dc0231e04828fdbcaf9e7a4cf02997fc92dcd813d8c5e1da4f46205b9d0d2693cc9e0bdd3c65ab8f9f4c36b1040cadaf45c02ea08bd57aa69159e20334701b3fc32f45c0a383128fdb17493e4f85b2553524ff6ad489c169b746071587fecb922d6f73c63ddb6d9ca482ec687bc6554987d7b346e9e26f6bedafff9ae77dedfb2d739f57157b0bc282ad3dc765cf3359716a2b2150331d963ec982d3668682e1319043bf1bd7b64d3ad0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e909dbb3ad071bf5b9c0361a407844e9bce31d8338caac19d3b0fc0275f62a92523ed9f43e0c471fe5a48d2feab93a149e6969d2c51abe15c1848db2911b205df7fa29a168ea8816c8d4cb20da759d445b9f7b6d2c0061ec58ee9fd021e5c8850d8d93baabbbb296176554ac4ac1187bdbcd246a4b93612419e6ba193f7d87e588dc84e957627576bee24c00884f27049e6969d2c51abe15c1848db2911b205df7fa29a168ea8816c8d4cb20da759d445b9f7b6d2c0061ec58ee9fd021e5c889d458225450c629064923224d6399dbc3ded6e9beeb623657c49728d6b78d9ca28626e0b2bcfccbb7bd4b2d9cfc00d80971218d7a7cd8a4135e814f053af8d222907cc4bff1612980835a55f4a25ec8901ffb76b1caaf32e372cf08e9b2d763f"
+  },
+  "RestoreSBL1-HashTableHeaderDefault": {
+   "type": "data",
+   "len": 168,
+   "hex": "000000000600000000000000000000009813000030030000ffffffff68000000ffffffff001000000000000078000000000000000000000000000000e1500e0000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b7eb6fd8000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "RestoreSBL1-PartialDigest": {
+   "type": "data",
+   "len": 72,
+   "hex": "4014000000a007009928b5b189d5a7380ae837c0d9afcec10d4aa7a2c3cb5e23e28ffce956deec39554eacb86d4be2b796e7f115064e14d98cc3e2a212f5904818b83b7bc3a46183"
+  },
+  "RestoreSBL1-Version": {
+   "type": "int",
+   "value": "-1441710999"
+  },
+  "SBL1-HashTableBody": {
+   "type": "data",
+   "len": 816,
+   "hex": "b7ab5161ef93095bce4c77b733037b58885c5fa6cc83937329730fa1e0f531d1b3186f0ef711fd0f9908b1ff7e9a5974000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d0b3d48f5340347108370bfc73a582c907cd88e2c17fb564e7d58ac37190b153c298e9f5d03fbf55dff91a935ab3703f348726dd1058db7e3b99e5baab73984d05b284ca8ec8bef6a80c5b8659b61bebb83ddca62bb42ddee99e372edeb52c4700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044939c1f6954b11bb4059d990a46c9137ba21c230f255b5070ed054362728a608e63e311431b46159362b6dc6744d6ec03692259af5ad1a73e066a8b048665e189c5d339f1360ac5365f09c2c8c081eaedff2513e1950c6fcae8e5e1e222a19fad6d1f11199fc1e4381c8c3f90be8f04288e048122f9adae3a0b98934d92e4396d4ddf33b2edc17e368633650f91280cdb8eca9ec0b08196023e78307be2a92610aa3e4f4b2b5141ce2b51d7a5c7256f3eaad420bf96ffbe88b658a15e608500de004b71fd54ac8d65dec742be515c0ebe9af1e885f56668447a485dc182175884f61d8975d97ef47c5f0c49cd92eaca0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e909dbb3ad071bf5b9c0361a407844e9bce31d8338caac19d3b0fc0275f62a92523ed9f43e0c471fe5a48d2feab93a149e6969d2c51abe15c1848db2911b205df7fa29a168ea8816c8d4cb20da759d445b9f7b6d2c0061ec58ee9fd021e5c8850d8d93baabbbb296176554ac4ac1187bdbcd246a4b93612419e6ba193f7d87e588dc84e957627576bee24c00884f27049e6969d2c51abe15c1848db2911b205df7fa29a168ea8816c8d4cb20da759d445b9f7b6d2c0061ec58ee9fd021e5c889d458225450c629064923224d6399dbc3ded6e9beeb623657c49728d6b78d9ca28626e0b2bcfccbb7bd4b2d9cfc00d80971218d7a7cd8a4135e814f053af8d222907cc4bff1612980835a55f4a25ec8901ffb76b1caaf32e372cf08e9b2d763f"
+  },
+  "SBL1-HashTableHeaderDefault": {
+   "type": "data",
+   "len": 168,
+   "hex": "000000000600000000000000000000009813000030030000ffffffff68000000ffffffff001000000000000078000000000000000000000000000000e1500e0000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b7eb6fd8000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "SBL1-PartialDigest": {
+   "type": "data",
+   "len": 72,
+   "hex": "4014000000c00700e8c2427e09b1e750b1a55e65dab3ca2b3a748f9f06439375f0e9587d16d38156c606460a5eeca1ab84bb8e910d31934ee908d59053f02e677ea2efdf686a27c2"
+  },
+  "SBL1-Version": {
+   "type": "int",
+   "value": "-1442759575"
+  }
+ },
+ "master_key_hash_device": "1B41607650EBF11C6B39F41CB267DC64C121A9BCF44DBA5D28F55ACC86361BBA366554CD57B4C466055803E1EF81C870",
+ "activation_manifest_key_hash_bman": "1B41607650EBF11C6B39F41CB267DC64C121A9BCF44DBA5D28F55ACC86361BBA366554CD57B4C466055803E1EF81C870",
+ "provisioning_manifest_key_hash_bman": "238C5118DB979840969FB4DBA3AB2DB336ADCB9ECA3EA07BA7CD9D91C4BB18878DD7361570F6F10C1629E2A30E1DF392",
+ "master_equals_activation": true,
+ "master_equals_provisioning": false,
+ "misc_hashtablebody_len": 144,
+ "digest_tests": [
+  {
+   "candidate": "bbfw_bytes",
+   "algo": "sha1",
+   "digest_hex": "5f980a0b20b48d0b681d94d2c822fc01904ef3f5",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_bytes",
+   "algo": "sha224",
+   "digest_hex": "09aa29c8b90ca058d77bd113f211d48ab8e93c7e343229e797ed839f",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_bytes",
+   "algo": "sha256",
+   "digest_hex": "829f5387e06c74f640e8a621966f65fcdbf4895d7b9c9c44878a57b4c503c74a",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_bytes",
+   "algo": "sha384",
+   "digest_hex": "2937347e0fb4190d68386b33b3037628c27895b2ea19f9f35444852f9023c8a7b3d84bc0d56bff45ad824325555c9f23",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_bytes",
+   "algo": "sha512",
+   "digest_hex": "664a62fe21224719ef4f3b496891a7022c176298d9a5099065c160720b6c520179abcf68df97baa432348e72ca3fd99ab0b559f78aafeaa984d8c6cd0b0ec1a1",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_info_plist",
+   "algo": "sha1",
+   "digest_hex": "140a73cf0defba666ca8742bd1ea2e26a40ad0e0",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_info_plist",
+   "algo": "sha224",
+   "digest_hex": "db252632b130e3a82776120152c30310af288df8bc213be814005b07",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_info_plist",
+   "algo": "sha256",
+   "digest_hex": "8b3be6718b0c089b8a7384150e27fcc595f8b2fa6eb145ea152c717495233bda",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_info_plist",
+   "algo": "sha384",
+   "digest_hex": "918e84be273ae73fa4632b23bf0958847808824fd660d827e5504538718696d639b6a4e9c545b942d11e31fe196e7754",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_info_plist",
+   "algo": "sha512",
+   "digest_hex": "18fac86b1ea2b2fc0cd86255e8e4670eeab8efb47873472f79ab4da9751ac1b5b75a710ef0f6839c69a4606e4fdaacfc663432b677c8cde5e6e54d617774f6df",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_options_plist",
+   "algo": "sha1",
+   "digest_hex": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_options_plist",
+   "algo": "sha224",
+   "digest_hex": "d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_options_plist",
+   "algo": "sha256",
+   "digest_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_options_plist",
+   "algo": "sha384",
+   "digest_hex": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b",
+   "match": null
+  },
+  {
+   "candidate": "bbfw_options_plist",
+   "algo": "sha512",
+   "digest_hex": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_bytes",
+   "algo": "sha1",
+   "digest_hex": "28b49b2c1fe79606030648e8ffacd0ea792ab5f1",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_bytes",
+   "algo": "sha224",
+   "digest_hex": "bd3fdef9b3aec74ec931f953d8473fa8e5a06aadb680ec69d844d872",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_bytes",
+   "algo": "sha256",
+   "digest_hex": "dc95c8f695cd24372f54a0c3ce13aa86ea1c7250f240eeeb4fe451486f9be425",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_bytes",
+   "algo": "sha384",
+   "digest_hex": "7899b6cbfde9788e168dcbc64710e170139836a17247dcc29809d98a1dc1838161468d7d5ca9c266f8e8fa64730ec980",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_bytes",
+   "algo": "sha512",
+   "digest_hex": "0d0367b799ab87cd2188615b68a6805c2550d9b62f2e542f8ab8773a4ad8b2bcc1e37acf3f46565ce2a1e36d9c5ace2747fc5e3e4c4355480399adc606017270",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_xml",
+   "algo": "sha1",
+   "digest_hex": "449b80c7e338be59f438399b5bfd8f2955fd5184",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_xml",
+   "algo": "sha224",
+   "digest_hex": "6da53b9f20db1eb824cf95e6c76dfd96f72d3563529436a4b12398db",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_xml",
+   "algo": "sha256",
+   "digest_hex": "06edccfb564ac86348e325a631a3e322a5072723e8c0dd15373967706ddd6073",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_xml",
+   "algo": "sha384",
+   "digest_hex": "0f27e209395477d0ff36072e273e9a9c89d920aac224b2811419fb73d596f1200fb6842f94aeb80e01827479c4431511",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_xml",
+   "algo": "sha512",
+   "digest_hex": "bee901364b97d6862913abd2741d79c42e46c8ecd2df7002f6e5a9befa544b3822317b808d412f2ba172e4e50b42d79259176d74f741d5a58c1cbae2f48fe348",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_bin",
+   "algo": "sha1",
+   "digest_hex": "89ed8f70624fe38e48b6ed74d8aa5b1891c85904",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_bin",
+   "algo": "sha224",
+   "digest_hex": "4a36e0a2c4225817667bfe321a0d61455350b7d639176897534f5428",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_bin",
+   "algo": "sha256",
+   "digest_hex": "d9b1cac779ab4971fd795881fab54784171c2b17b8cbc67995711683d02a263a",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_bin",
+   "algo": "sha384",
+   "digest_hex": "fcb8f85e183818df1e9d26c3a0082e14f23d6672f2d69a7dee211f4c94cdf855eb88a2a48b3b2850dec23faf4719f42f",
+   "match": null
+  },
+  {
+   "candidate": "buildmanifest_basebandfirmware_plist_bin",
+   "algo": "sha512",
+   "digest_hex": "68fcec519e141b72a9a71250a42a94d2e3b159dfda626f9edefc44ac76e93836500d392e9fba2fd12fd09e16775444ef24f0602a28a82014473e72f048d9fbcf",
+   "match": null
+  },
+  {
+   "candidate": "misc_hashtablebody",
+   "algo": "sha1",
+   "digest_hex": "14d0d28608e53110eb16218185697ba338723b59",
+   "match": null
+  },
+  {
+   "candidate": "misc_hashtablebody",
+   "algo": "sha224",
+   "digest_hex": "c32fe976fef869be9f40b7aa4c66e47db806c39c63bf2ba56f4f0539",
+   "match": null
+  },
+  {
+   "candidate": "misc_hashtablebody",
+   "algo": "sha256",
+   "digest_hex": "e9df5c4475293527c14b1cd36e6c5dd695b67c0d07602d293eab33779ebbdf40",
+   "match": null
+  },
+  {
+   "candidate": "misc_hashtablebody",
+   "algo": "sha384",
+   "digest_hex": "2102a75800eb09fe6c21513fe3ad3ab8db639eea03d51b700a9e6c84d8228145a8ac1cf78c888cdb59912936d34db86e",
+   "match": null
+  },
+  {
+   "candidate": "misc_hashtablebody",
+   "algo": "sha512",
+   "digest_hex": "388e5a66874cee7e423840570c81457c4b56fd3be91ac5ada57b285cd8800f8a76fa87a9868237c588355da404405fe65c8708a48f8561c60b9efc4fb0d860c0",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_hashtableheaderdefault",
+   "algo": "sha1",
+   "digest_hex": "48679d85579a1962740c385b69dcdcd25bdd3c8f",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_hashtableheaderdefault",
+   "algo": "sha224",
+   "digest_hex": "6b1f5588e91965e628a7112f80d9980abc0c51069df7a316eff7a5ec",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_hashtableheaderdefault",
+   "algo": "sha256",
+   "digest_hex": "4ef52d319cd5e70136956a617f46e9a6c454d8cbbea70920bd75bdfa55a2beb6",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_hashtableheaderdefault",
+   "algo": "sha384",
+   "digest_hex": "fff15c6d4504262ba9729992c17b1e65ee2279e3293f3f2c00d15fcb7d55bfae37ac17f858a78dc8cae88398c3b7fa12",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_hashtableheaderdefault",
+   "algo": "sha512",
+   "digest_hex": "e703a5d9ec5ff0576a01af81774e1f30d382f79731c26dd6978f36ca0794dab394b5575d1ccc1ddd3ce7604a898d85ac48ce08cbd7873615bc4009dd2f96d0c0",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_partialdigest",
+   "algo": "sha1",
+   "digest_hex": "ca1cb51f579f55822ebfad6372b2486738739649",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_partialdigest",
+   "algo": "sha224",
+   "digest_hex": "1c8ce609d59035830506cbec754d0dc5cd19c9e089d7ba0df664f559",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_partialdigest",
+   "algo": "sha256",
+   "digest_hex": "19366a55deb0c664a5a8c02541ed9d7b56f08def37cd24f206ad8d30f3f9bc4c",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_partialdigest",
+   "algo": "sha384",
+   "digest_hex": "708d8dc4d915e00662c5569c896831d3bdd98afb052fe2b521e32a463c6a5d18e26c8524565f669c2269c57f6220e195",
+   "match": null
+  },
+  {
+   "candidate": "bf_misc_partialdigest",
+   "algo": "sha512",
+   "digest_hex": "37965fb3108626c7c05ab10600fa8ecb467a6eece5760801ecb9cb2026e4bdc972fc43527221991cc901290bac51e27063d929abb08574378eb72e38c31f7f9c",
+   "match": null
+  },
+  {
+   "candidate": "bf_sbl1_hashtablebody",
+   "algo": "sha1",
+   "digest_hex": "7fb3989c9c70530e8eb604d7eaacab9e1e143711",
+   "match": null
+  },
+  {
+   "candidate": "bf_sbl1_hashtablebody",
+   "algo": "sha224",
+   "digest_hex": "befa9861808f5663c645de3de17e059b7e5ba395cb277abe8251469c",
+   "match": null
+  },
+  {
+   "candidate": "bf_sbl1_hashtablebody",
+   "algo": "sha256",
+   "digest_hex": "78c43332a8cbae952e252298c65b49c43791dfe8b92611e55f03030f7d53194a",
+   "match": null
+  },
+  {
+   "candidate": "bf_sbl1_hashtablebody",
+   "algo": "sha384",
+   "digest_hex": "4d37daecf2331babc83c72913670d78e15274f12ac44b5517ac1f9cfe0f3680835dc9a6fc6aeb2ba10e6ae8807b012e4",
+   "match": null
+  },
+  {
+   "candidate": "bf_sbl1_hashtablebody",
+   "algo": "sha512",
+   "digest_hex": "ee9c2188206d2fc0aec5c493f64e8a3bbbad7dd9dc60a7bd48671ed2852cb32024874ac6c2dc2deeab0a70d20bba5dd53f6f1bdb6363eb10fde899ef3aa5faa4",
+   "match": null
+  },
+  {
+   "candidate": "bf_restoresbl1_hashtablebody",
+   "algo": "sha1",
+   "digest_hex": "70429f88d74d7dcfa0fc1f46465dbeb395385d8c",
+   "match": null
+  },
+  {
+   "candidate": "bf_restoresbl1_hashtablebody",
+   "algo": "sha224",
+   "digest_hex": "def4ed6d31a5d9ddc9b9596063e7d587f6799bbb4eeeb44084a776ce",
+   "match": null
+  },
+  {
+   "candidate": "bf_restoresbl1_hashtablebody",
+   "algo": "sha256",
+   "digest_hex": "723f28cc367bc05b2d68bb7328657c0f7e66ee631b546243262f57348171f6d3",
+   "match": null
+  },
+  {
+   "candidate": "bf_restoresbl1_hashtablebody",
+   "algo": "sha384",
+   "digest_hex": "ef541bbbf05f5f5a783e0d7e263bbab78385661ef5290d4a82ae74b514d60f21d7c76c89b52cea1557fed844886004b6",
+   "match": null
+  },
+  {
+   "candidate": "bf_restoresbl1_hashtablebody",
+   "algo": "sha512",
+   "digest_hex": "6bfe927b6d8e8a3dce43f9883b84285ce38ee005a2cdd3b1e8c16b0889e7d0c0fce71e972655efdba0e08546657f0b38ef1ad90d82f95f231f4f6e77cdd6a232",
+   "match": null
+  },
+  {
+   "candidate": "bf_acdb_downloaddigest",
+   "algo": "sha1",
+   "digest_hex": "ff2608022938306b7dc11ef3f56af7767341f6b3",
+   "match": null
+  },
+  {
+   "candidate": "bf_acdb_downloaddigest",
+   "algo": "sha224",
+   "digest_hex": "0ae85457b97b48c426c0ef79a15097c07aaebd81485854fa7a8fe03e",
+   "match": null
+  },
+  {
+   "candidate": "bf_acdb_downloaddigest",
+   "algo": "sha256",
+   "digest_hex": "69780cf366436f2a6567068f27c2075e89390ef0198ffd87065ec5a25d61636b",
+   "match": null
+  },
+  {
+   "candidate": "bf_acdb_downloaddigest",
+   "algo": "sha384",
+   "digest_hex": "809c55fd39fec5bda5d0a447ed437acc302e699b468cf699443bc7d7567ff2c486d630095eefaba62e0ea7a814abfd86",
+   "match": null
+  },
+  {
+   "candidate": "bf_acdb_downloaddigest",
+   "algo": "sha512",
+   "digest_hex": "dff792a9d309e4e80ca994494a7bd07d3440a5e20fd4c7b2e4d843dc99d723c5de1865cb0e8b22080e53bf15c340ae35d781eab38cd741e4586b6a6c795ce447",
+   "match": null
+  },
+  {
+   "candidate": "bf_bbcfg_downloaddigest",
+   "algo": "sha1",
+   "digest_hex": "8f421aed7741d8bb3c8331512d29334da1fea98b",
+   "match": null
+  },
+  {
+   "candidate": "bf_bbcfg_downloaddigest",
+   "algo": "sha224",
+   "digest_hex": "fbf43e8452007ff6a23c488e3a25065b3b6a76d025793e30d64ee371",
+   "match": null
+  },
+  {
+   "candidate": "bf_bbcfg_downloaddigest",
+   "algo": "sha256",
+   "digest_hex": "956b54e36df9087838a2e5b20dc1266d7ae200d405be81ee83f7de68045e80c2",
+   "match": null
+  },
+  {
+   "candidate": "bf_bbcfg_downloaddigest",
+   "algo": "sha384",
+   "digest_hex": "0e35aaf5f44645ddab40102f461134466ab396b2c7984da646c3910a323d1372171a37831876e8f47a6988d4de3f85aa",
+   "match": null
+  },
+  {
+   "candidate": "bf_bbcfg_downloaddigest",
+   "algo": "sha512",
+   "digest_hex": "ae95ad8d8c18da2ceb8095054acd4cef142cd323bc6456dca3c07b7b9cdd6205184d2aeb7d256e1c024f4cac8e4e0ca62031fa2c57f182f1c9d96abeaece5666",
+   "match": null
+  }
+ ],
+ "digest_matches": [],
+ "target_found_in_bbfw": false,
+ "target_found_in_buildmanifest": false
+}

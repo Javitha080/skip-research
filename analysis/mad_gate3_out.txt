@@ -1,0 +1,117 @@
+=== entitlement per isEntitled site (wide window) ===
+  0x10032a6bc PerformMigrationXPC                [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x10032d5f0 CopyUCRTXPC                        [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x10032dae4 CopyPCRTXPC                        [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x10032fdc8 IssueClientCertificateLegacyXPC    [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x1003307b8 IssueClientCertificateXPC          [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x1003308ac (inner issueClientCert)            [('0x1003d12c8', 'com.apple.mobileactivationd.spi'), ('0x1003d12d8', 'com.apple.mobileactivationd.device-identifiers'), ('0x1003d1120', 'com.apple.MobileActivation.ErrorDomain')]
+  0x100330dec CopyAttestationDictionaryXPC       [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x100330ee0 (inner copyAttestation)            [('0x1003d12c8', 'com.apple.mobileactivationd.spi'), ('0x1003d12d8', 'com.apple.mobileactivationd.device-identifiers')]
+  0x100331da8 CollectionPerformedXPC             [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x1003322e4 UpdateBasebandTicketXPC            [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x100334a08 CopyDCRTStateXPC                   [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x100335118 IssueDCRTXPC                       [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x1003357f0 (issueUCRT)                        [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x100335d04 IssueCollectionXPC                 [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x100336b98 CopyLegacyIdentityXPC              [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x1003373cc DeleteLegacyIdentityXPC            [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x1003378a8 CopyUCRTVersionInfoXPC             [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+  0x100337d14 CopySalvageStateXPC                [('0x1003d12c8', 'com.apple.mobileactivationd.spi')]
+
+=== fn containing createActivationInfo msgSend ===
+fn start: None
+
+=== .spi global 0x1003d12c8 xrefs ===
+  0x10032a6a8 adrp+add (x8 -> x8)
+      0x10032a690 add x0, x0, #0x308 ; '-[MobileActivationDaemon performMigrationWithCompletion:completion:]'
+      0x10032a6ac add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x10032a6f8 add x8, x8, #0x120 ; CFStr('com.apple.MobileActivation.ErrorDomain')
+      0x10032a73c add x0, x0, #0x308 ; '-[MobileActivationDaemon performMigrationWithCompletion:completion:]'
+  0x10032d5dc adrp+add (x8 -> x8)
+      0x10032d5e0 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x10032d670 add x8, x8, #0x7a0 ; CFStr('UCRTData')
+      0x10032d6ac add x8, x8, #0x120 ; CFStr('com.apple.MobileActivation.ErrorDomain')
+  0x10032dad0 adrp+add (x8 -> x8)
+      0x10032dad4 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x10032db2c add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x10032db70 add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x10032db90 add x8, x8, #0x348 ; CFStr('Activated')
+  0x10032fdb4 adrp+add (x8 -> x8)
+      0x10032fd9c add x0, x0, #0xf89 ; '-[MobileActivationDaemon issueClientCertificateLegacy:WithCompletionBl'
+      0x10032fdb8 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x10032fe14 add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x10032fe58 add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x10032fe6c add x8, x8, #0x348 ; CFStr('Activated')
+  0x1003307a4 adrp+add (x8 -> x8)
+      0x100330768 add x0, x0, #0x79 ; '-[MobileActivationDaemon issueClientCertificateWithReferenceKey:option'
+      0x1003307a8 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x1003307f0 add x8, x8, #0xee8 ; CFStr('OIDSToInclude')
+      0x10033084c add x8, x8, #0x70 ; CFStr('1.2.840.113635.100.10.1')
+      0x100330878 add x8, x8, #0x80 ; CFStr('1.2.840.113635.100.8.1')
+      0x10033089c add x8, x8, #0x2d8 ; CFStr('com.apple.mobileactivationd.device-identifiers')
+  0x100330dd8 adrp+add (x8 -> x8)
+      0x100330db8 add x0, x0, #0x10c ; '-[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:'
+      0x100330ddc add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100330e24 add x8, x8, #0xee8 ; CFStr('OIDSToInclude')
+      0x100330e80 add x8, x8, #0x70 ; CFStr('1.2.840.113635.100.10.1')
+      0x100330eac add x8, x8, #0x80 ; CFStr('1.2.840.113635.100.8.1')
+      0x100330ed0 add x8, x8, #0x2d8 ; CFStr('com.apple.mobileactivationd.device-identifiers')
+  0x100331d94 adrp+add (x8 -> x8)
+      0x100331d98 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100331e04 add x8, x8, #0x7c8 ; CFStr('CollectionLastPerformed')
+      0x100331e50 add x8, x8, #0x120 ; CFStr('com.apple.MobileActivation.ErrorDomain')
+  0x1003322d0 adrp+add (x8 -> x8)
+      0x1003322d4 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100332338 add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x100332398 add x9, x9, #0x340 ; CFStr('Unactivated')
+      0x1003323b4 add x8, x8, #0x348 ; CFStr('Activated')
+  0x1003349f4 adrp+add (x8 -> x8)
+      0x1003349f8 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100334a58 add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x100334a9c add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x100334ab0 add x8, x8, #0x348 ; CFStr('Activated')
+      0x100334ac8 add x8, x8, #0x878 ; CFStr('DCRTState')
+      0x100334ad8 add x8, x8, #0x3b8 ; CFStr('DCRTUnavailable')
+  0x100335104 adrp+add (x8 -> x8)
+      0x1003350ec add x0, x0, #0x5e2 ; '-[MobileActivationDaemon issueDCRT:withCompletionBlock:]'
+      0x100335108 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100335160 add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x1003351a4 add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x1003351c0 add x8, x8, #0x348 ; CFStr('Activated')
+  0x1003357d8 adrp+add (x8 -> x8)
+      0x1003357b8 add x0, x0, #0x63d ; '-[MobileActivationDaemon issueUCRT:withCompletionBlock:]'
+      0x1003357dc add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x10033583c add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x100335880 add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x100335894 add x8, x8, #0x348 ; CFStr('Activated')
+  0x100335cf0 adrp+add (x8 -> x8)
+      0x100335cd8 add x0, x0, #0x698 ; '-[MobileActivationDaemon issueCollection:withCompletionBlock:]'
+      0x100335cf4 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100335d4c add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x100335d90 add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x100335da4 add x8, x8, #0x348 ; CFStr('Activated')
+      0x100335dbc add x8, x8, #0x528 ; CFStr('scheduleCollectionForCurrentBuild')
+  0x100336b84 adrp+add (x8 -> x8)
+      0x100336b88 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100336bb8 add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x100336bfc add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x100336c10 add x8, x8, #0x348 ; CFStr('Activated')
+  0x1003373b8 adrp+add (x8 -> x8)
+      0x100337398 add x0, x0, #0x85e ; '-[MobileActivationDaemon deleteLegacyDeviceIdentityWithCompletionBlock'
+      0x1003373bc add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x1003373ec add x8, x8, #0x668 ; CFStr('ActivationState')
+      0x100337430 add x8, x8, #0x340 ; CFStr('Unactivated')
+      0x100337444 add x8, x8, #0x348 ; CFStr('Activated')
+      0x10033745c add x8, x8, #0x540 ; CFStr('UseSystemKeychainSharediPadOnly')
+      0x10033749c add x8, x8, #0x140 ; CFStr('lockdown-identities')
+      0x1003374a8 add x8, x8, #0x148 ; CFStr('com.apple.lockdown.identity.activation')
+  0x100337894 adrp+add (x8 -> x8)
+      0x100337898 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x1003378d8 add x8, x8, #0x970 ; CFStr('UCRTVersionInfo')
+      0x100337914 add x8, x8, #0x120 ; CFStr('com.apple.MobileActivation.ErrorDomain')
+      0x100337958 add x0, x0, #0x8d0 ; '-[MobileActivationDaemon copyUCRTVersionInfoWithCompletionBlock:]'
+  0x100337d00 adrp+add (x8 -> x8)
+      0x100337cd8 add x3, x3, #0x457 ; 'UCRT salvage state requested by %{public}@'
+      0x100337d04 add x8, x8, #0x2c8 ; CFStr('com.apple.mobileactivationd.spi')
+      0x100337d9c add x8, x8, #0x120 ; CFStr('com.apple.MobileActivation.ErrorDomain')
+      0x100337de0 add x0, x0, #0x912 ; '-[MobileActivationDaemon getUCRTSalvageStateWithCompletionBlock:]'

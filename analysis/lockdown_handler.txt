@@ -1,0 +1,381 @@
+0x1000206b8  pacibsp 
+0x1000206bc  sub    sp, sp, #0xa0
+0x1000206c0  stp    x28, x27, [sp, #0x40]
+0x1000206c4  stp    x26, x25, [sp, #0x50]
+0x1000206c8  stp    x24, x23, [sp, #0x60]
+0x1000206cc  stp    x22, x21, [sp, #0x70]
+0x1000206d0  stp    x20, x19, [sp, #0x80]
+0x1000206d4  stp    x29, x30, [sp, #0x90]
+0x1000206d8  add    x29, sp, #0x90
+0x1000206dc  mov    x19, x4
+0x1000206e0  stp    xzr, xzr, [sp, #0x30]
+0x1000206e4  cbz    x0, #0x10002079c
+0x1000206e8  mov    x21, x3
+0x1000206ec  mov    x23, x2
+0x1000206f0  mov    x25, x1
+0x1000206f4  mov    x22, x0
+0x1000206f8  adrp   x0, #0x1000ca000
+0x1000206fc  add    x0, x0, #0x900   ; 0x1000ca900 = CFStr(b'StartService')
+0x100020700  bl     #0x100001e64
+0x100020704  mov    x20, x0
+0x100020708  cbz    x0, #0x1000207bc
+0x10002070c  mov    x0, x23
+0x100020710  bl     #0x1000108d4
+0x100020714  adrp   x8, #0x1000ca000
+0x100020718  add    x8, x8, #0xba0   ; 0x1000caba0 = CFStr(b'unknown')
+0x10002071c  cmp    x0, #0
+0x100020720  csel   x23, x8, x23, eq
+0x100020724  mov    x0, x25
+0x100020728  bl     #0x10001085c
+0x10002072c  cbz    x0, #0x1000207dc
+0x100020730  adrp   x1, #0x1000cb000
+0x100020734  add    x1, x1, #0x4e0   ; 0x1000cb4e0 = CFStr(b'Service')
+0x100020738  mov    x0, x25
+0x10002073c  bl     #0x100093f38
+0x100020740  mov    x24, x0
+0x100020744  bl     #0x1000108d4
+0x100020748  cbz    x0, #0x100020800
+0x10002074c  ldr    x0, [x22, #0x18]
+0x100020750  bl     #0x100002d10
+0x100020754  cmp    w0, #1
+0x100020758  b.eq   #0x10002076c
+0x10002075c  ldr    x0, [x22, #0x18]
+0x100020760  bl     #0x100002d10
+0x100020764  cmp    w0, #2
+0x100020768  b.ne   #0x100020828
+0x10002076c  adrp   x1, #0x1000cb000
+0x100020770  add    x1, x1, #0x520   ; 0x1000cb520 = CFStr(b'com.apple.mobile.insecure_notification_proxy')
+0x100020774  mov    x0, x24
+0x100020778  bl     #0x100093f68
+0x10002077c  cbnz   w0, #0x100020794
+0x100020780  adrp   x1, #0x1000cb000
+0x100020784  add    x1, x1, #0x540   ; 0x1000cb540 = CFStr(b'com.apple.preboardservice_v2')
+0x100020788  mov    x0, x24
+0x10002078c  bl     #0x100093f68
+0x100020790  cbz    w0, #0x100020828
+0x100020794  mov    w8, #0
+0x100020798  b      #0x10002082c
+0x10002079c  adrp   x1, #0x1000a0000
+0x1000207a0  add    x1, x1, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x1000207a4  adrp   x2, #0x1000c3000
+0x1000207a8  add    x2, x2, #0x740   ; 0x1000c3740 = CFStr(b'Invalid input.')
+0x1000207ac  bl     #0x10001b668
+0x1000207b0  mov    x26, #0
+0x1000207b4  mov    x20, #0
+0x1000207b8  b      #0x1000207d4
+0x1000207bc  adrp   x1, #0x1000a0000
+0x1000207c0  add    x1, x1, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x1000207c4  adrp   x2, #0x1000cb000
+0x1000207c8  add    x2, x2, #0x4c0   ; 0x1000cb4c0 = CFStr(b'Failed to create response.')
+0x1000207cc  bl     #0x10001b668
+0x1000207d0  mov    x26, #0
+0x1000207d4  mov    x21, #0
+0x1000207d8  b      #0x1000209d8
+0x1000207dc  adrp   x21, #0x1000a0000
+0x1000207e0  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x1000207e4  adrp   x2, #0x1000ca000
+0x1000207e8  add    x2, x2, #0xca0   ; 0x1000caca0 = CFStr(b'Invalid message.')
+0x1000207ec  mov    x1, x21
+0x1000207f0  bl     #0x10001b668
+0x1000207f4  adrp   x8, #0x1000bd000
+0x1000207f8  add    x8, x8, #0xcd0
+0x1000207fc  b      #0x1000209a0
+0x100020800  adrp   x21, #0x1000a0000
+0x100020804  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020808  str    x23, [sp]
+0x10002080c  adrp   x2, #0x1000cb000
+0x100020810  add    x2, x2, #0x500   ; 0x1000cb500 = CFStr(b'%@ did not specify a service to launch.')
+0x100020814  mov    x1, x21
+0x100020818  bl     #0x10001b668
+0x10002081c  adrp   x8, #0x1000bd000
+0x100020820  add    x8, x8, #0xd70
+0x100020824  b      #0x1000209a0
+0x100020828  mov    w8, #1
+0x10002082c  ldr    x9, [x22, #0x20]
+0x100020830  cmp    x9, #0
+0x100020834  cset   w28, ne
+0x100020838  csel   w26, wzr, w8, ne
+0x10002083c  bl     #0x1000946a8
+0x100020840  cbz    w0, #0x100020968
+0x100020844  bl     #0x10000cbf8
+0x100020848  tbz    w0, #0, #0x10002097c
+0x10002084c  adrp   x1, #0x1000cb000
+0x100020850  add    x1, x1, #0x4e0   ; 0x1000cb4e0 = CFStr(b'Service')
+0x100020854  mov    x0, x20
+0x100020858  mov    x2, x24
+0x10002085c  bl     #0x100093f58
+0x100020860  adrp   x8, #0x1000d6000
+0x100020864  add    x8, x8, #0xa0   ; 0x1000d60a0 = slot(0x300000001)
+0x100020868  ldr    w8, [x8]
+0x10002086c  cbz    w8, #0x10002088c
+0x100020870  adrp   x1, #0x1000a0000
+0x100020874  add    x1, x1, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020878  stp    x23, x24, [sp]
+0x10002087c  adrp   x2, #0x1000cb000
+0x100020880  add    x2, x2, #0x5a0   ; 0x1000cb5a0 = CFStr(b'%@ attempting to spawn %@ service.')
+0x100020884  mov    w0, #0
+0x100020888  bl     #0x10001b668
+0x10002088c  cbz    w26, #0x100020a40
+0x100020890  ldr    x8, [x22, #0x30]
+0x100020894  cbz    x8, #0x100020abc
+0x100020898  ldr    x0, [x22, #0x28]
+0x10002089c  cbz    x0, #0x100020ae4
+0x1000208a0  adrp   x1, #0x1000c9000
+0x1000208a4  add    x1, x1, #0xa00   ; 0x1000c9a00 = CFStr(b'HostName')
+0x1000208a8  bl     #0x100093f38
+0x1000208ac  mov    x8, x0
+0x1000208b0  cbz    x0, #0x1000208c8
+0x1000208b4  mov    x0, x8
+0x1000208b8  mov    x26, x8
+0x1000208bc  bl     #0x1000108d4
+0x1000208c0  mov    x8, x26
+0x1000208c4  cbz    x0, #0x100020c2c
+0x1000208c8  str    x8, [sp, #0x28]
+0x1000208cc  ldr    x0, [x22, #0x28]
+0x1000208d0  adrp   x1, #0x1000c3000
+0x1000208d4  add    x1, x1, #0x600   ; 0x1000c3600 = CFStr(b'HostID')
+0x1000208d8  bl     #0x100093f38
+0x1000208dc  cmp    x0, #0
+0x1000208e0  cset   w28, ne
+0x1000208e4  ldr    x0, [x22, #0x18]
+0x1000208e8  bl     #0x100002d10
+0x1000208ec  cmp    w0, #3
+0x1000208f0  b.ne   #0x100020b00
+0x1000208f4  ldr    x0, [x22]
+0x1000208f8  adrp   x8, #0x1000bd000
+0x1000208fc  add    x8, x8, #0x5c8
+0x100020900  ldr    x2, [x8]
+0x100020904  mov    x1, #0
+0x100020908  bl     #0x10000e764
+0x10002090c  mov    x26, x0
+0x100020910  ldr    x0, [x22, #0x28]
+0x100020914  adrp   x1, #0x1000cb000
+0x100020918  add    x1, x1, #0x220   ; 0x1000cb220 = CFStr(b'DeviceCertificate')
+0x10002091c  bl     #0x100093f38
+0x100020920  str    x0, [sp, #0x20]
+0x100020924  ldr    x0, [x22, #0x28]
+0x100020928  adrp   x1, #0x1000c9000
+0x10002092c  add    x1, x1, #0x820   ; 0x1000c9820 = CFStr(b'RootCertificate')
+0x100020930  bl     #0x100093f38
+0x100020934  mov    x27, x0
+0x100020938  mov    x0, x26
+0x10002093c  bl     #0x100010910
+0x100020940  cbz    x0, #0x100020c40
+0x100020944  ldr    x0, [sp, #0x20]
+0x100020948  bl     #0x100010910
+0x10002094c  cbz    x0, #0x100020c64
+0x100020950  mov    x0, x27
+0x100020954  bl     #0x100010910
+0x100020958  cbz    x0, #0x100020c78
+0x10002095c  ldp    x7, x3, [sp, #0x20]
+0x100020960  cbnz   w28, #0x100020a54
+0x100020964  b      #0x100020b78
+0x100020968  adrp   x21, #0x1000a0000
+0x10002096c  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020970  adrp   x2, #0x1000cb000
+0x100020974  add    x2, x2, #0x560   ; 0x1000cb560 = CFStr(b'Device not unlocked since boot.')
+0x100020978  b      #0x100020990
+0x10002097c  adrp   x21, #0x1000a0000
+0x100020980  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020984  adrp   x2, #0x1000cb000
+0x100020988  add    x2, x2, #0x580   ; 0x1000cb580 = CFStr(b'Device not unlocked within required time.')
+0x10002098c  mov    w0, #0
+0x100020990  mov    x1, x21
+0x100020994  bl     #0x10001b668
+0x100020998  adrp   x8, #0x1000bd000
+0x10002099c  add    x8, x8, #0xd10
+0x1000209a0  ldr    x3, [x8]
+0x1000209a4  mov    w0, #1
+0x1000209a8  mov    x1, x21
+0x1000209ac  mov    x2, x20
+0x1000209b0  bl     #0x100001ec0
+0x1000209b4  mov    x26, #0
+0x1000209b8  adrp   x1, #0x1000c3000
+0x1000209bc  add    x1, x1, #0x160   ; 0x1000c3160 = CFStr(b'Error')
+0x1000209c0  mov    x0, x20
+0x1000209c4  bl     #0x100093f38
+0x1000209c8  mov    x21, x0
+0x1000209cc  cbz    x0, #0x1000209d8
+0x1000209d0  mov    x0, x21
+0x1000209d4  bl     #0x100094128
+0x1000209d8  cbz    x19, #0x1000209e4
+0x1000209dc  str    x20, [x19]
+0x1000209e0  mov    x20, #0
+0x1000209e4  ldr    x0, [sp, #0x30]
+0x1000209e8  cbz    x0, #0x1000209f0
+0x1000209ec  bl     #0x100094118
+0x1000209f0  str    xzr, [sp, #0x30]
+0x1000209f4  cbz    x26, #0x100020a00
+0x1000209f8  mov    x0, x26
+0x1000209fc  bl     #0x100094118
+0x100020a00  ldr    x0, [sp, #0x38]
+0x100020a04  cbz    x0, #0x100020a0c
+0x100020a08  bl     #0x100094118
+0x100020a0c  str    xzr, [sp, #0x38]
+0x100020a10  cbz    x20, #0x100020a1c
+0x100020a14  mov    x0, x20
+0x100020a18  bl     #0x100094118
+0x100020a1c  mov    x0, x21
+0x100020a20  ldp    x29, x30, [sp, #0x90]
+0x100020a24  ldp    x20, x19, [sp, #0x80]
+0x100020a28  ldp    x22, x21, [sp, #0x70]
+0x100020a2c  ldp    x24, x23, [sp, #0x60]
+0x100020a30  ldp    x26, x25, [sp, #0x50]
+0x100020a34  ldp    x28, x27, [sp, #0x40]
+0x100020a38  add    sp, sp, #0xa0
+0x100020a3c  retab  
+0x100020a40  mov    x26, #0
+0x100020a44  mov    x7, #0
+0x100020a48  mov    x27, #0
+0x100020a4c  mov    x3, #0
+0x100020a50  cbz    w28, #0x100020b78
+0x100020a54  stp    x7, x3, [sp, #0x20]
+0x100020a58  adrp   x8, #0x1000bd000
+0x100020a5c  add    x8, x8, #0x6d8
+0x100020a60  ldr    x1, [x8]
+0x100020a64  mov    x0, x25
+0x100020a68  bl     #0x100093f38
+0x100020a6c  mov    x25, x0
+0x100020a70  bl     #0x100010910
+0x100020a74  cbz    x0, #0x100020af8
+0x100020a78  add    x1, sp, #0x30
+0x100020a7c  mov    x0, x22
+0x100020a80  bl     #0x100020cac
+0x100020a84  cbz    x0, #0x100020b84
+0x100020a88  mov    x28, x0
+0x100020a8c  adrp   x21, #0x1000a0000
+0x100020a90  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020a94  adrp   x2, #0x1000cb000
+0x100020a98  add    x2, x2, #0x700   ; 0x1000cb700 = CFStr(b'Failed to copy escrow secret.')
+0x100020a9c  mov    w0, #0
+0x100020aa0  mov    x1, x21
+0x100020aa4  bl     #0x10001b668
+0x100020aa8  mov    w0, #1
+0x100020aac  mov    x1, x21
+0x100020ab0  mov    x2, x20
+0x100020ab4  mov    x3, x28
+0x100020ab8  b      #0x100020bec
+0x100020abc  adrp   x21, #0x1000a0000
+0x100020ac0  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020ac4  adrp   x2, #0x1000cb000
+0x100020ac8  add    x2, x2, #0x5c0   ; 0x1000cb5c0 = CFStr(b'The connection is not within a session. We cannot start services.')
+0x100020acc  mov    w0, #0
+0x100020ad0  mov    x1, x21
+0x100020ad4  bl     #0x10001b668
+0x100020ad8  adrp   x8, #0x1000bd000
+0x100020adc  add    x8, x8, #0xd58
+0x100020ae0  b      #0x1000209a0
+0x100020ae4  adrp   x21, #0x1000a0000
+0x100020ae8  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020aec  adrp   x2, #0x1000c3000
+0x100020af0  add    x2, x2, #0x5e0   ; 0x1000c35e0 = CFStr(b'Invalid pair record.')
+0x100020af4  b      #0x100020814
+0x100020af8  mov    x5, #0
+0x100020afc  b      #0x100020b88
+0x100020b00  adrp   x1, #0x1000cb000
+0x100020b04  add    x1, x1, #0x600   ; 0x1000cb600 = CFStr(b'com.apple.afc')
+0x100020b08  mov    x0, x24
+0x100020b0c  bl     #0x100093f68
+0x100020b10  cbnz   w0, #0x100020b64
+0x100020b14  adrp   x1, #0x1000cb000
+0x100020b18  add    x1, x1, #0x620   ; 0x1000cb620 = CFStr(b'com.apple.afc.unrestricted')
+0x100020b1c  mov    x0, x24
+0x100020b20  bl     #0x100093f68
+0x100020b24  cbnz   w0, #0x100020b64
+0x100020b28  adrp   x1, #0x1000cb000
+0x100020b2c  add    x1, x1, #0x640   ; 0x1000cb640 = CFStr(b'com.apple.mobile.installation_proxy')
+0x100020b30  mov    x0, x24
+0x100020b34  bl     #0x100093f68
+0x100020b38  cbnz   w0, #0x100020b64
+0x100020b3c  adrp   x1, #0x1000cb000
+0x100020b40  add    x1, x1, #0x660   ; 0x1000cb660 = CFStr(b'com.apple.mobile.file_relay')
+0x100020b44  mov    x0, x24
+0x100020b48  bl     #0x100093f68
+0x100020b4c  cbnz   w0, #0x100020b64
+0x100020b50  adrp   x1, #0x1000cb000
+0x100020b54  add    x1, x1, #0x680   ; 0x1000cb680 = CFStr(b'com.apple.mobile.FactoryServices')
+0x100020b58  mov    x0, x24
+0x100020b5c  bl     #0x100093f68
+0x100020b60  cbz    w0, #0x1000208f4
+0x100020b64  mov    x26, #0
+0x100020b68  mov    x7, #0
+0x100020b6c  mov    x27, #0
+0x100020b70  ldr    x3, [sp, #0x28]
+0x100020b74  cbnz   w28, #0x100020a54
+0x100020b78  mov    x5, #0
+0x100020b7c  mov    x25, #0
+0x100020b80  b      #0x100020b8c
+0x100020b84  ldr    x5, [sp, #0x30]
+0x100020b88  ldp    x7, x3, [sp, #0x20]
+0x100020b8c  add    x8, sp, #0x38
+0x100020b90  str    x8, [sp, #0x10]
+0x100020b94  str    w21, [sp, #8]
+0x100020b98  str    x27, [sp]
+0x100020b9c  mov    x0, x22
+0x100020ba0  mov    x1, x24
+0x100020ba4  mov    x2, x23
+0x100020ba8  mov    x4, x25
+0x100020bac  mov    x6, x26
+0x100020bb0  bl     #0x10001fd04
+0x100020bb4  cbz    x0, #0x100020bf4
+0x100020bb8  mov    x21, x0
+0x100020bbc  adrp   x22, #0x1000a0000
+0x100020bc0  add    x22, x22, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020bc4  str    x24, [sp]
+0x100020bc8  adrp   x2, #0x1000cb000
+0x100020bcc  add    x2, x2, #0x720   ; 0x1000cb720 = CFStr(b'Failed to spawn %@.')
+0x100020bd0  mov    w0, #0
+0x100020bd4  mov    x1, x22
+0x100020bd8  bl     #0x10001b668
+0x100020bdc  mov    w0, #1
+0x100020be0  mov    x1, x22
+0x100020be4  mov    x2, x20
+0x100020be8  mov    x3, x21
+0x100020bec  bl     #0x100001ec0
+0x100020bf0  b      #0x1000209b8
+0x100020bf4  ldr    x2, [sp, #0x38]
+0x100020bf8  adrp   x1, #0x1000cb000
+0x100020bfc  add    x1, x1, #0x740   ; 0x1000cb740 = CFStr(b'Port')
+0x100020c00  mov    x0, x20
+0x100020c04  bl     #0x100093f58
+0x100020c08  cbz    x26, #0x1000209b8
+0x100020c0c  adrp   x8, #0x1000d1000
+0x100020c10  ldr    x8, [x8, #0xdd0]
+0x100020c14  ldr    x2, [x8]
+0x100020c18  adrp   x1, #0x1000cb000
+0x100020c1c  add    x1, x1, #0x760   ; 0x1000cb760 = CFStr(b'EnableServiceSSL')
+0x100020c20  mov    x0, x20
+0x100020c24  bl     #0x100093f58
+0x100020c28  b      #0x1000209b8
+0x100020c2c  adrp   x21, #0x1000a0000
+0x100020c30  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020c34  adrp   x2, #0x1000cb000
+0x100020c38  add    x2, x2, #0x5e0   ; 0x1000cb5e0 = CFStr(b'Invalid hostname.')
+0x100020c3c  b      #0x1000207ec
+0x100020c40  adrp   x21, #0x1000a0000
+0x100020c44  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020c48  adrp   x2, #0x1000cb000
+0x100020c4c  add    x2, x2, #0x6a0   ; 0x1000cb6a0 = CFStr(b'Missing private key.')
+0x100020c50  mov    x1, x21
+0x100020c54  bl     #0x10001b668
+0x100020c58  adrp   x8, #0x1000bd000
+0x100020c5c  add    x8, x8, #0xcc8
+0x100020c60  b      #0x100020c98
+0x100020c64  adrp   x21, #0x1000a0000
+0x100020c68  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020c6c  adrp   x2, #0x1000cb000
+0x100020c70  add    x2, x2, #0x6c0   ; 0x1000cb6c0 = CFStr(b'Missing certificate.')
+0x100020c74  b      #0x100020c88
+0x100020c78  adrp   x21, #0x1000a0000
+0x100020c7c  add    x21, x21, #0x575   ; 0x1000a0575 = str(b'handle_start_service_with_socket')
+0x100020c80  adrp   x2, #0x1000cb000
+0x100020c84  add    x2, x2, #0x6e0   ; 0x1000cb6e0 = CFStr(b'Missing root certificate.')
+0x100020c88  mov    x1, x21
+0x100020c8c  bl     #0x10001b668
+0x100020c90  adrp   x8, #0x1000bd000
+0x100020c94  add    x8, x8, #0xcd0
+0x100020c98  ldr    x3, [x8]
+0x100020c9c  mov    w0, #1
+0x100020ca0  mov    x1, x21
+0x100020ca4  mov    x2, x20
+0x100020ca8  b      #0x100020bec

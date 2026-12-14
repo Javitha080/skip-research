@@ -1,0 +1,21 @@
+dyld_shared_cache_arm64e.01  com.apple.siri.VoiceShortcuts.xpc x1, PhotosFileProvider x6
+dyld_shared_cache_arm64e.03  PhotosFileProvider x1
+dyld_shared_cache_arm64e.07  PhotosFileProvider x2
+dyld_shared_cache_arm64e.11  PhotosFileProvider x2
+dyld_shared_cache_arm64e.13  com.apple.siri.VoiceShortcuts.xpc x1, PhotosFileProvider x11
+dyld_shared_cache_arm64e.21  PhotosFileProvider x4
+dyld_shared_cache_arm64e.44  resolveBookmarkData x1, VCVoiceShortcutManagerAccessWrapper x22, com.apple.siri.VoiceShortcuts.xpc x1, resolveFilePath x2
+    [resolveBookmarkData] etch upcoming media query | v16@?0@"MRMediaSuggestionRequest<MRMediaSuggestionRequestConfigurable>"8 | v16@?0@"MRMediaSuggestionRequestOptions<MRMediaSuggestionRequestOptionsConfigurable>"8 | Failed to fetch upcoming media query | intent | @24@?0@"MRMediaSuggestion"8Q16 | -[VCVoiceShortcutManagerAccessWrapper resolveFilePath:workflowID:completion:] | No bookmark found for file. | -[VCVoiceShortcutManagerAccessWrapper resolveFilePath:workflowID:completion:]_block_invoke | v16@?0@"NSURL"8 | -[VCVoiceShortcutManagerAccessWrapper resolveBookmarkData:completion:]_block_invoke | -[VCVoiceShortcutManagerAccessWrapper resolveCrossDeviceItemID:completion:] | -[VCVoiceShortcutManagerAccessWrapper resolveCrossDeviceItemID:completion:]_block_invoke | v24@?0^{__CFURL=}8^{__CFError=}16 | -[VCVoiceShortcutManagerAccessWrapper createBookmarkWithURL:workflowID:completion:] | -[VCVoiceShortcutManagerAccessWrapper createBookmarkWithURL:workflowID:completion:]_block_invoke | Could not create bookmark for file. | -[VCVoiceShortcutManagerAccessWrapper createBookmarkWithBookmarkableString:path:workflowID:completion:]_block_invoke | -[VCVoiceShortcutManagerAccessWrapper userHasAutomationsWithCompletion:] | -[VCVoiceShortcutManagerAccessWrapper resetAutomationConfirmationStatusWithCompletion:] | -[VCVoiceShortcutManagerAccessWrapper requestSandboxExtensionForToolKitIndexingWithCompletion:] | Library | -[VCVoiceShortcutManagerAccessWrapper loadFileURLWithItemProviderRequestMetadata:type:openInPlace:completion:] | v24@?0@"LNValue"8@"NSError"16
+dyld_shared_cache_arm64e.50  PhotosFileProvider x1
+dyld_shared_cache_arm64e.52  PhotosFileProvider x1
+dyld_shared_cache_arm64e.73  resolveBookmarkData x4, PhotosFileProvider x1
+
+== TOTALS ==
+  resolveBookmarkData                           5
+  allowFileBookmarksAccess                      0
+  VCVoiceShortcutManagerAccessWrapper           22
+  VCVoiceShortcutManagerXPCInterface            0
+  com.apple.siri.VoiceShortcuts.xpc             3
+  resolveFilePath                               2
+  PhotosFileProvider                            29
+  wf_fileIsWritable                             0

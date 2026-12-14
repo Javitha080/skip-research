@@ -1,0 +1,177 @@
+PoC #02 syslog impact demo - com.apple.syslog_relay on Unactivated device
+device: {"ProductVersion": "27.2.1", "BuildVersion": "24B156", "ActivationState": "Unactivated", "BrickState": true, "DeviceClass": "iPhone", "UniqueDeviceID": "<DEVICE_UDID>"}
+captured: 22493 bytes in 3.0s, framed=False, messages=172
+
+Dec 12 03:00:49 iPhone locationd[79] <Notice>: #altimeter,switch to wet behavior due to large uncertainty,altitude,<private>,absAltUnc,<private>,timestamp,<private>,now,<private>
+Dec 12 03:00:49 iPhone SpringBoard(SpringBoardUIServices)[37] <Notice>: => Transitioning to state: Coaching: No Condition
+Dec 12 03:00:49 iPhone wifid(WiFiPolicy)[56] <Notice>: -[WiFiUserInteractionMonitor isSetupCompleted]: Setup is not completed
+Dec 12 03:00:49 iPhone wifid(WiFiPolicy)[56] <Notice>: -[WiFiUserInteractionMonitor runPeriodicTasks]: cellular data did 0 bytes (0 packets) over 5.000 seconds
+Dec 12 03:00:49 iPhone wifid(WiFiPolicy)[56] <Notice>: -[WiFiUserInteractionMonitor runPeriodicTasks]: WiFi data did 0(input:0 output:0) bytes, 0(input:0 output:0) packets over 5.000 seconds
+Dec 12 03:00:49 iPhone wifid(WiFiPolicy)[56] <Notice>: __WiFiManagerRunDataUsageCheck: MIS not enabled.
+Dec 12 03:00:49 iPhone wifid(WiFiPolicy)[56] <Notice>: -[WiFiUserInteractionMonitor isSetupCompleted]: Setup is not completed
+Dec 12 03:00:49 iPhone wifid(IO80211)[56] <Notice>: Apple80211GetWithIOCTL:14560 @[4192.327468] ifname['en0'] IOCTL type 103/'APPLE80211_IOC_CURRENT_NETWORK' return -528342013/0xe0822403
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192402916833: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403035541: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403674583: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403681250: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403684458: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403686916: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403688708: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403690416: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403692083: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403693583: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403695125: <private>
+Dec 12 03:00:50 iPhone watchdogd[64] <Notice>: 4192403696791: <private>
+Dec 12 03:00:50 iPhone SpringBoard(MediaToolbox)[37] <Notice>: <<<< FigVirtualDisplayProcessor >>>><private> fvdp_statsReport: stats/sec: | Submits  0 | Encodes  0 | EncDrops  0 | IdlEncodes  0 | EncIdlDrops  0 | EncQDrops  0 | SinkODrops  0 | Bytes  0 | Clears  0 |
+Dec 12 03:00:50 iPhone ptpd[89] <Notice>:             PTPGroup | New uncollected groups present (0/2) -- notifying
+Dec 12 03:00:50 iPhone SpringBoard(SpringBoardUIServices)[37] <Notice>: => Transitioning to state: Coaching: No Condition
+Dec 12 03:00:50 iPhone locationd[79] <Notice>: #altimeter,switch to wet behavior due to large uncertainty,altitude,<private>,absAltUnc,<private>,timestamp,<private>,now,<private>
+Dec 12 03:00:51 iPhone SpringBoard(MediaToolbox)[37] <Notice>: <<<< FigVirtualDisplayProcessor >>>><private> fvdp_statsReport: stats/sec: | Submits  0 | Encodes  0 | EncDrops  0 | IdlEncodes  0 | EncIdlDrops  0 | EncQDrops  0 | SinkODrops  0 | Bytes  0 | Clears  0 |
+Dec 12 03:00:51 iPhone ptpd[89] <Notice>:             [0xc004] | <event> PTPEventCodeAppleGroupAdded
+Dec 12 03:00:51 iPhone SpringBoard(SpringBoardUIServices)[37] <Notice>: => Transitioning to state: Coaching: No Condition
+Dec 12 03:00:51 iPhone searchpartyd[210] <Notice>: In progress fetch task started.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Notice>: In progress fetch task started.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Notice>: In progress fetch task started.
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: activeLocationSharingDevice cached: false
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: activeLocationSharingDevice cached: false
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: activeLocationSharingDevice cached: false
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: verifyDataManagerStatus() DataManager is not ready. Retry initClient.
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: verifyDataManagerStatus() DataManager is not ready. Retry initClient.
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: verifyDataManagerStatus() DataManager is not ready. Retry initClient.
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: resendAccountAvailable()
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: resendAccountAvailable()
+Dec 12 03:00:51 iPhone findmylocated[229] <Notice>: resendAccountAvailable()
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() Sending account .available state to retry initClient
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() Account is nil!
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() failed due to .missingPrimaryAccount
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() Sending account .available state to retry initClient
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() Account is nil!
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() failed due to .missingPrimaryAccount
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() Sending account .available state to retry initClient
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() Account is nil!
+Dec 12 03:00:51 iPhone findmylocated[229] <Error>: resendAccountAvailable() failed due to .missingPrimaryAccount
+Dec 12 03:00:51 iPhone searchpartyd[210] <Error>: Failed to read me device state: Error Domain=FindMyLocate.ClientSessionError Code=9 "An error has occurred with settings service in findmylocated" UserInfo={NSLocalizedDescription=An error has occurred with settings service in findmylocated}.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Notice>: Scheduling ME device read retry attempt 7/25 after <private>.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Error>: Failed to read me device state: Error Domain=FindMyLocate.ClientSessionError Code=9 "An error has occurred with settings service in findmylocated" UserInfo={NSLocalizedDescription=An error has occurred with settings service in findmylocated}.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Notice>: Scheduling ME device read retry attempt 7/25 after <private>.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Error>: Failed to read me device state: Error Domain=FindMyLocate.ClientSessionError Code=9 "An error has occurred with settings service in findmylocated" UserInfo={NSLocalizedDescription=An error has occurred with settings service in findmylocated}.
+Dec 12 03:00:51 iPhone searchpartyd[210] <Notice>: Scheduling ME device read retry attempt 7/25 after <private>.
+Dec 12 03:00:51 iPhone locationd[79] <Notice>: #altimeter,switch to wet behavior due to large uncertainty,altitude,<private>,absAltUnc,<private>,timestamp,<private>,now,<private>
+Dec 12 03:00:52 iPhone SpringBoard(MediaToolbox)[37] <Notice>: <<<< FigVirtualDisplayProcessor >>>><private> fvdp_statsReport: stats/sec: | Submits  0 | Encodes  0 | EncDrops  0 | IdlEncodes  0 | EncIdlDrops  0 | EncQDrops  0 | SinkODrops  0 | Bytes  0 | Clears  0 |
+Dec 12 03:00:52 iPhone kernel(Sandbox)[0] <Notice>: /System/Library/PrivateFrameworks/Stickers.framework/Support/stickersd[808] ==> (apply-protobox)
+Dec 12 03:00:52 iPhone stickersd[808] <Notice>: stickersd launching
+Dec 12 03:00:52 iPhone wifid(libxpc.dylib)[56] <Notice>: [0x75baa01a40] activating connection: mach=true listener=false peer=false name=com.apple.security.octagon
+Dec 12 03:00:52 iPhone stickersd(libMobileGestalt.dylib)[808] <Notice>: Cache loaded with 6480 pre-cached in CacheData and 80 items in CacheExtra.
+Dec 12 03:00:52 iPhone stickersd[808] <Notice>: Waiting until setup completes to start services
+Dec 12 03:00:52 iPhone stickersd[808] <Notice>: Waiting for device to become available before starting services
+Dec 12 03:00:52 iPhone securityd(libxpc.dylib)[117] <Notice>: [0x772118dcc0] activating connection: mach=false listener=false peer=true name=com.apple.security.octagon.peer[56].0x772118dcc0
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: Unable to find Apple account matching persona FEEDEEEE-DDDD-CCCC-BBBB-5555000001F5
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: Received a fetchUserControllableViewsSyncStatus:reply: RPC for arguments (<OTControlArguments: container:com.apple.security.keychain, context:defaultContext, altDSID:(null), flowID: (null), deviceSessionID: (null), canSendMetrics: 0>)
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: No CK account present(defaultContext). Attempting to refetch CK account status...
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: received CK Account info(altDSID: (null)): <CKAccountInfo: identifier=(null), accountStatus=No account, accountPartition=Prod, deviceToDeviceEncryptionAvailability=(bypassPCSEncryption), hasValidCredentials=false, walrus=bypassPCSEncryption, needsToVerifyTerms=false, accountAccessAuthorization=Yes, validationCounter=3>
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: After refetch, CK account status(defaultContext) is missing
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: No cloudkit account present: Error Domain=com.apple.security.octagon Code=25 "User is not signed into iCloud." UserInfo={NSLocalizedDescription=User is not signed into iCloud.}
+Dec 12 03:00:52 iPhone securityd[117] <Notice>: octagon-user-controllable-views: error fetching status: Error Domain=com.apple.security.octagon Code=25 "User is not signed into iCloud." UserInfo={NSLocalizedDescription=User is not signed into iCloud.}
+Dec 12 03:00:52 iPhone wifid(Security)[56] <Notice>: fetching user-controllable-sync status errored: Error Domain=com.apple.security.octagon Code=25 "User is not signed into iCloud." UserInfo={NSLocalizedDescription=User is not signed into iCloud.}
+Dec 12 03:00:52 iPhone wifid(libxpc.dylib)[56] <Notice>: [0x75baa01a40] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+Dec 12 03:00:52 iPhone securityd(libxpc.dylib)[117] <Notice>: [0x772118dcc0] invalidated because the client process (pid 56) either cancelled the connection or exited
+Dec 12 03:00:52 iPhone wifid(CoreWiFi)[56] <Error>: [corewifi] -[CWFNearbySyncManager __isCloudKeychainEnabled] (CWFNearbySyncManager.m:1099) [nearbysync] [OTClique fetchUserControllableViewsSyncingEnabled] returned error (Error Domain=com.apple.security.octagon Code=25 UserInfo={NSLocalizedDescription=<private>})
+Dec 12 03:00:52 iPhone wifid(CoreWiFi)[56] <Notice>: [corewifi] [nearbysync] Failed to query cloud keychain state, will retry in 5 seconds
+Dec 12 03:00:52 iPhone SpringBoard(SpringBoardUIServices)[37] <Notice>: => Transitioning to state: Coaching: No Condition
+Dec 12 03:00:52 iPhone ptpd[89] <Notice>:             PTPGroup | New uncollected groups present (0/2) -- notifying
+Dec 12 03:00:52 iPhone CommCenter(libBasebandCommandDriversQMI.dylib)[104] <Notice>: Update for SubId=0 -> <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(0) directionMask(2:downlink) centerFreq(1830000) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(1) directionMask(2:downlink) centerFreq(1828200) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(2) directionMask(2:downlink) centerFreq(936800) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(3) directionMask(2:downlink) centerFreq(935800) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(4) directionMask(2:downlink) centerFreq(936000) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(5) directionMask(2:downlink) centerFreq(937400) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: index(6) directionMask(2:downlink) centerFreq(1828800) bandwidth(200000.000000) carrierId(0) bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: GSM Network Config PCC Band=0 UL(freq=0.000000 bw=nan) DL(freq=1830.000000, bw=0.200000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: LTE/NR total valid entries =7
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 0 ..UL(freq=0.000000 bw=nan) DL(freq=1830.000000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 1 ..UL(freq=0.000000 bw=0.000000) DL(freq=1828.200000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 2 ..UL(freq=0.000000 bw=0.000000) DL(freq=936.800000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 3 ..UL(freq=0.000000 bw=0.000000) DL(freq=935.800000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 4 ..UL(freq=0.000000 bw=0.000000) DL(freq=936.000000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 5 ..UL(freq=0.000000 bw=0.000000) DL(freq=937.400000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0: Entry index 6 ..UL(freq=0.000000 bw=0.000000) DL(freq=1828.800000, bw=0.200000), carrierId(0), bandInfoType(GSM), band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(1829.900000 ~ 1830.100000) uplink(nan ~ nan) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(1829.900000 ~ 1830.100000) uplink(nan ~ nan)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(1828.100000 ~ 1828.300000) uplink(0.000000 ~ 0.000000) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(1828.100000 ~ 1828.300000) uplink(0.000000 ~ 0.000000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(936.700000 ~ 936.900000) uplink(0.000000 ~ 0.000000) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(936.700000 ~ 936.900000) uplink(0.000000 ~ 0.000000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(935.700000 ~ 935.900000) uplink(0.000000 ~ 0.000000) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(935.700000 ~ 935.900000) uplink(0.000000 ~ 0.000000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(935.900000 ~ 936.100000) uplink(0.000000 ~ 0.000000) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(935.900000 ~ 936.100000) uplink(0.000000 ~ 0.000000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(937.300000 ~ 937.500000) uplink(0.000000 ~ 0.000000) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(937.300000 ~ 937.500000) uplink(0.000000 ~ 0.000000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x4) downlink(1828.700000 ~ 1828.900000) uplink(0.000000 ~ 0.000000) wifiChannel(0) gpsRadioActive(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: findWiFiVictimCoexIssueByCellBandInfoType: Try to get coex issue of WiFi victim  bandinfoType(0x4) downlink(1828.700000 ~ 1828.900000) uplink(0.000000 ~ 0.000000)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: handleNetworkConfig: SUB0 critical carrier: UL(freq=0.000000 bw=nan) DL(freq=1830.000000, bw=0.200000), carrierId(0), bandInfoType(GSM), Band(0)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: NewCoexBandCheck-- Checking if the following cell freq match a row in policy table: bandinfoType(0x4) downlink(1829.900000 ~ 1830.100000) uplink(nan ~ nan)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: WCI2_V2: Try to get WiFi channels to enable WCI2 on bandinfoType(0x4) downlink(1829.900000 ~ 1830.100000) uplink(nan ~ nan)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: 2.4GHzWiFi_Type7(extended from LTEMB only): Try to get WiFi channels to enable WCI2 Type7 on bandinfoType(0x4) downlink(1829.900000 ~ 1830.100000) uplink(nan ~ nan)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: DLDebug_: (WiFi_Type7) Try to get WiFi channels to enable WiFi_Type7 on bandinfoType(0x4) downlink(1829.900000 ~ 1830.100000) uplink(nan ~ nan)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: CoexDisableOCL_: WiFi 2G/5G channels to disable OCL (V1): (
+)
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: <private>
+Dec 12 03:00:52 iPhone WirelessRadioManagerd[54] <Notice>: Current radio states are BT on, not HFP, WiFi off, FT off

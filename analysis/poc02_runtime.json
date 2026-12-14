@@ -1,0 +1,40 @@
+{
+  "_device": {
+    "ProductVersion": "27.2.1",
+    "BuildVersion": "24B156",
+    "ActivationState": "Unactivated",
+    "TrustedHostAttached": true
+  },
+  "com.apple.pcapd": {
+    "started": true,
+    "detail": "<pymobiledevice3.service_connection.ServiceConnection object at 0x0000015E32A9B4D0>"
+  },
+  "com.apple.syslog_relay": {
+    "started": true,
+    "detail": "<pymobiledevice3.service_connection.ServiceConnection object at 0x0000015E32BC8910>"
+  },
+  "com.apple.os_trace_relay": {
+    "started": true,
+    "detail": "<pymobiledevice3.service_connection.ServiceConnection object at 0x0000015E32B56190>"
+  },
+  "com.apple.mobile.notification_proxy": {
+    "started": true,
+    "detail": "<pymobiledevice3.service_connection.ServiceConnection object at 0x0000015E32B56780>"
+  },
+  "com.apple.afc": {
+    "started": true,
+    "detail": "<pymobiledevice3.service_connection.ServiceConnection object at 0x0000015E32B95FD0>"
+  },
+  "com.apple.mobile.installation_proxy": {
+    "started": false,
+    "error": "InvalidServiceError: The device does not offer the requested service."
+  },
+  "com.apple.webinspector": {
+    "started": false,
+    "error": "InvalidServiceError: The device does not offer the requested service."
+  },
+  "com.apple.afc2": {
+    "started": false,
+    "error": "InvalidServiceError: The device does not offer the requested service."
+  }
+}

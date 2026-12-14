@@ -1,0 +1,90 @@
+scanning 80 cache files
+  hit in dyld_shared_cache_arm64e: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.01: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.02: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.03: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.04: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.05: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.06: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.07: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.08: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.09: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.10: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.11: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.12: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.13: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.14: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.15: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.16: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.17: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.18: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.19: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.20: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.21: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.22: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.23: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.24: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.27: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.28: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.29: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.30: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.31: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.32: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.33: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.34: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.35: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.36: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.37: ['MobileActivation.framework']
+  hit in dyld_shared_cache_arm64e.38: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.39: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.40: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.41: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.42: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.43: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.44: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.45: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.46: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.47: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.48: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.49: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.50: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.51: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.52: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.53: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.56: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.57: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.58: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.59: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.60: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.61: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.62: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.63: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.64: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.65: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.66: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.67: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.68: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.69: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.70: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.71: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.72: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.73: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.74: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.75: ['MobileActivation.framework', 'com.apple.MobileActivation']
+  hit in dyld_shared_cache_arm64e.76: ['MobileActivation.framework', 'com.apple.MobileActivation']
+Traceback (most recent call last):
+  File "C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\scripts\dsc_scan.py", line 109, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\scripts\dsc_scan.py", line 71, in main
+    chunk = st.read(8 << 20)
+  File "C:\Users\Xe0n0\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\dissect\util\stream.py", line 162, in read
+    r.append(self._read(self._pos, read_len))
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Xe0n0\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\dissect\apfs\stream.py", line 195, in _read
+    chunk = chunk[1:] if chunk[0] & 0x0F == 0x0F else lzbitmap.decompress(chunk)
+                                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Xe0n0\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\dissect\util\compression\lzbitmap.py", line 81, in decompress
+    if (repeat := next(tokens)) != 0xF:
+                  ~~~~^^^^^^^^
+StopIteration

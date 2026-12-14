@@ -1,0 +1,90 @@
+2ef2653625d80f08f2b5cd2fd2793c66826c0246e90cbed0f10fde578420e6d6
+  subject=C=US,O=Apple Inc.,CN=Apple Secure Boot Root CA - G6
+  issuer=C=US,O=Apple Inc.,CN=Apple Secure Boot Root CA - G6
+  valid=2019-08-21..2044-08-21
+  where=ibec:DER@2061992,iboot:DER@2061992,ibss:DER@2061992,kernelcache_release:DER@5227688,kernelcache_release:DER@7111120,kernelcache_release:DER@9559456,kernelcache_research:DER@5227688,kernelcache_research:DER@7111120,kernelcache_research:DER@9559456,llb:DER@2061992
+b0b1730ecbc7ff4505142c49f1295e6eda6bcaed7e2c68c5be91b5a11001f024
+  subject=CN=Apple Root CA,OU=Apple Certification Authority,O=Apple Inc.,C=US
+  issuer=CN=Apple Root CA,OU=Apple Certification Authority,O=Apple Inc.,C=US
+  valid=2006-04-25..2035-02-09
+  where=kernelcache_release:DER@5234344,kernelcache_release:DER@7117768,kernelcache_release:DER@9565480,kernelcache_research:DER@5234344,kernelcache_research:DER@7117768,kernelcache_research:DER@9565480
+7ab128577c7e62e913f8e3fb2772cd56370c35543252fc82cf8df687362eef05
+  subject=ST=California,O=Apple Inc.,CN=TEST UCRT ATTESTATION ROOT CA
+  issuer=ST=California,O=Apple Inc.,CN=TEST UCRT ATTESTATION ROOT CA
+  valid=2017-03-17..2032-03-17
+  where=kernelcache_release:DER@5242016,kernelcache_release:DER@7125440,kernelcache_research:DER@5242016,kernelcache_research:DER@7125440
+1e9e2a8108f55c012c7eda067efef56e18ce27c1c52f3db99d907e550582bda5
+  subject=C=Fake US,O=Fake Apple Inc.,CN=Fake Apple DDI Secure Boot Root CA - G1
+  issuer=C=Fake US,O=Fake Apple Inc.,CN=Fake Apple DDI Secure Boot Root CA - G1
+  valid=2021-11-17..2022-03-17
+  where=kernelcache_release:DER@5242568,kernelcache_release:DER@7125992,kernelcache_research:DER@5242568,kernelcache_research:DER@7125992
+fd0c9975379fa8f8f6e7abd5cb58e166439846222b7b701de57c868966739940
+  subject=ST=California,O=Apple Inc.,CN=AVP Secure Boot Root CA - G1
+  issuer=ST=California,O=Apple Inc.,CN=AVP Secure Boot Root CA - G1
+  valid=2023-01-19..2048-01-16
+  where=kernelcache_release:DER@5244072,kernelcache_release:DER@7127496,kernelcache_release:DER@9569896,kernelcache_research:DER@5244072,kernelcache_research:DER@7127496,kernelcache_research:DER@9569896
+07c7071046bb7ef70242c228950081ad080a388c35c73c57f6ddaff77b70e377
+  subject=C=Fake US,O=Fake Apple Inc.,CN=Fake Apple Extra Content Global Root CA - G1
+  issuer=C=Fake US,O=Fake Apple Inc.,CN=Fake Apple Extra Content Global Root CA - G1
+  valid=2021-11-17..2022-03-17
+  where=kernelcache_release:DER@5245512,kernelcache_release:DER@7128936,kernelcache_research:DER@5245512,kernelcache_research:DER@7128936
+6428665d0b97c1ecb876d2d5a93257d467ffc188df66305dfd21f488e79c94ec
+  subject=C=US,O=Apple Inc.,CN=Apple Secure Boot Root CA - G2
+  issuer=C=US,O=Apple Inc.,CN=Apple Secure Boot Root CA - G2
+  valid=2014-12-19..2034-12-14
+  where=ibec:DER@2064432,iboot:DER@2064432,ibss:DER@2064432,kernelcache_release:DER@5246960,kernelcache_release:DER@7130384,kernelcache_release:DER@9571336,kernelcache_research:DER@5246960,kernelcache_research:DER@7130384,kernelcache_research:DER@9571336,llb:DER@2064432
+90816069386977fdd0877f76492fedc1a9437862cea0a37c9cd94071716c73b7
+  subject=C=US,O=Apple Inc.,CN=Apple Extra Content Global Root CA - G1
+  issuer=C=US,O=Apple Inc.,CN=Apple Extra Content Global Root CA - G1
+  valid=2021-11-17..2046-11-14
+  where=kernelcache_release:DER@5248344,kernelcache_release:DER@7131768,kernelcache_release:DER@9572720,kernelcache_research:DER@5248344,kernelcache_research:DER@7131768,kernelcache_research:DER@9572720
+2e60e8d994bb35b85cfb39936b4eb741f6066db23fbe012023c61165da9ab799
+  subject=ST=California,O=Apple\, Inc.,CN=img4 test secp256r1 Root Certificate Authority
+  issuer=ST=California,O=Apple\, Inc.,CN=img4 test secp256r1 Root Certificate Authority
+  valid=2015-08-27..2025-08-24
+  where=kernelcache_release:DER@5262448,kernelcache_release:DER@7145872,kernelcache_research:DER@5262448,kernelcache_research:DER@7145872
+99a2c9800a967ba05fd09a73235f1934ccc00211466a757fd2f59215b9c959bb
+  subject=C=US,O=Apple Inc.,CN=Process Escape Detection Root CA - G1
+  issuer=C=US,O=Apple Inc.,CN=Process Escape Detection Root CA - G1
+  valid=2023-02-16..2048-02-20
+  where=kernelcache_release:DER@5263008,kernelcache_release:DER@7146432,kernelcache_research:DER@5263008,kernelcache_research:DER@7146432
+53c7a49659706983ceff54274ff0ab0c521098126acb560c5dd88cccc2a3d2ed
+  subject=CN=Local rsa4K Root Certificate Authority,O=Apple\, Inc.,ST=California
+  issuer=CN=Local rsa4K Root Certificate Authority,O=Apple\, Inc.,ST=California
+  valid=2019-09-19..2029-09-16
+  where=kernelcache_release:DER@5264416,kernelcache_release:DER@7147840,kernelcache_research:DER@5264416,kernelcache_research:DER@7147840
+8213c55e2ad8002e1a8f5677f4fb5f5a85dd187d31bea82074a1198383f9af3c
+  subject=ST=California,O=Apple\, Inc.,CN=img4 test secp384r1 Root Certificate Authority
+  issuer=ST=California,O=Apple\, Inc.,CN=img4 test secp384r1 Root Certificate Authority
+  valid=2015-08-27..2025-08-24
+  where=kernelcache_release:DER@5265872,kernelcache_release:DER@7149296,kernelcache_release:DER@9578400,kernelcache_research:DER@5265872,kernelcache_research:DER@7149296,kernelcache_research:DER@9578400
+0b9a296b6d659598e723d1c7fc4af4e979382167b4a9785b210d4887064956da
+  subject=C=US,O=Apple Inc.,CN=Apple Secure Boot Root CA - G3
+  issuer=C=US,O=Apple Inc.,CN=Apple Secure Boot Root CA - G3
+  valid=2016-08-16..2036-08-11
+  where=kernelcache_release:DER@5266496,kernelcache_release:DER@7149920,kernelcache_release:DER@9579024,kernelcache_research:DER@5266496,kernelcache_research:DER@7149920,kernelcache_research:DER@9579024
+ce3d34694fe1fc28a2c17378399723ca50ac288c80c1131bee973b85c131fed4
+  subject=C=US,O=Apple Inc.,CN=Apple Wireless Secure Boot Root CA - G1
+  issuer=C=US,O=Apple Inc.,CN=Apple Wireless Secure Boot Root CA - G1
+  valid=2020-11-18..2045-11-15
+  where=kernelcache_release:DER@5273912,kernelcache_release:DER@7157336,kernelcache_research:DER@5273912,kernelcache_research:DER@7157336
+03751c80fcbe5819d170d267ce1ad6d094407c91d873d7a6562de3666d3594c6
+  subject=ST=California,O=Apple Inc.,CN=Basic Attestation User Root CA
+  issuer=ST=California,O=Apple Inc.,CN=Basic Attestation User Root CA
+  valid=2017-04-19..2032-03-22
+  where=ibec:DER@2065816,iboot:DER@2065816,ibss:DER@2065816,kernelcache_release:DER@5275328,kernelcache_release:DER@7158752,kernelcache_release:DER@9586440,kernelcache_research:DER@5275328,kernelcache_research:DER@7158752,kernelcache_research:DER@9586440,llb:DER@2065816
+f4f2cbd3fa6516a2b70fb1d7e8c88e2a526d612deb14e3fd656475a4fcaece2b
+  subject=C=US,O=Apple Inc.,CN=Apple DDI Secure Boot Root CA - G1
+  issuer=C=US,O=Apple Inc.,CN=Apple DDI Secure Boot Root CA - G1
+  valid=2020-11-18..2045-11-15
+  where=kernelcache_release:DER@5275880,kernelcache_release:DER@7159304,kernelcache_release:DER@9586992,kernelcache_research:DER@5275880,kernelcache_research:DER@7159304,kernelcache_research:DER@9586992
+ef4e4b368694cce627aeccdb55486e4f9603e52492377da80aae9011e96bcff6
+  subject=C=US,O=Apple Inc.,CN=Apple X86 Secure Boot Root CA - G1
+  issuer=C=US,O=Apple Inc.,CN=Apple X86 Secure Boot Root CA - G1
+  valid=2017-03-22..2017-03-23
+  where=ibec:DER@2066368,iboot:DER@2066368,ibss:DER@2066368,kernelcache_release:DER@5277288,kernelcache_release:DER@7160712,kernelcache_release:DER@9588400,kernelcache_research:DER@5277288,kernelcache_research:DER@7160712,kernelcache_research:DER@9588400,llb:DER@2066368
+35d164759c91aa953ddb1039f3454bf58a97f8b6124ae9f0adb0dc38877ae24c
+  subject=C=US,O=Apple Inc.,CN=DP2700A0.ACI
+  issuer=C=US,O=Apple Inc.,CN=Magnetite CA
+  valid=2013-05-15..2016-05-14
+  where=restore_ramdisk:DER@144343427,update_ramdisk:DER@147644803

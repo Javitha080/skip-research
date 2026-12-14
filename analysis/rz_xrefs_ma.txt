@@ -1,0 +1,56 @@
+==== XREF SecTaskCreateFromSelf ====
+sym._isSupportedDeviceIdentityClient 0x100339b5c [CALL] bl sym.imp.SecTaskCreateFromSelf
+==== XREF SecTaskCopyValueForEntitlement ====
+sym._isSupportedDeviceIdentityClient 0x100339b74 [CALL] bl sym.imp.SecTaskCopyValueForEntitlement
+==== XREF SecTrustSetAnchorCertificates ====
+sym._lockcrypto_verify_device_cert 0x1002e9fa0 [CALL] bl sym.imp.SecTrustSetAnchorCertificates
+sym._lockcrypto_verify_factory_ucrt 0x1002ea158 [CALL] bl sym.imp.SecTrustSetAnchorCertificates
+==== XREF SecTrustEvaluate ====
+sym._lockcrypto_extract_public_with_intermediate 0x1002e93f8 [CALL] bl sym.imp.SecTrustEvaluate
+sym._lockcrypto_verify_device_cert 0x1002e9dc4 [CALL] bl sym.imp.SecTrustEvaluate
+sym._lockcrypto_verify_factory_ucrt 0x1002ea264 [CALL] bl sym.imp.SecTrustEvaluate
+method.MANetworkServiceClientVersion.URLSession:didReceiveChallenge:completionHandler: 0x1002f07ec [CALL] bl sym.imp.SecTrustEvaluate
+==== XREF strcpy ====
+sym._lockcrypto_create_pem 0x1002e85fc [CALL] bl sym.imp.strcpy
+sym._lockcrypto_create_pem 0x1002e8620 [CALL] bl sym.imp.strcpy
+==== XREF memcpy ====
+sym.func.1000065d4 0x1000065d4 [CODE] b sym.imp.memcpy
+sym._aks_copy_packed_data 0x10033fcfc [CALL] bl sym.imp.memcpy
+sym._aks_copy_packed_data 0x10033fd34 [CALL] bl sym.imp.memcpy
+sym.__aks_operation 0x10034cfb8 [CALL] bl sym.imp.memcpy
+sym.__set_blob 0x10034d114 [CALL] bl sym.imp.memcpy
+==== XREF __memcpy_chk ====
+sym.__merge_dict_cb 0x10033fa44 [CALL] bl sym.imp.__memcpy_chk
+sym._validateSignatureRSA 0x10034218c [CALL] bl sym.imp.__memcpy_chk
+sym._validateSignerInfo 0x1003447c4 [CALL] bl sym.imp.__memcpy_chk
+sym._X509TimeConvert 0x1003491a4 [CALL] bl sym.imp.__memcpy_chk
+==== XREF xpc_dictionary_get_string ====
+sym.___register_for_darwin_notifications_block_invoke 0x10033caa0 [CALL] bl sym.imp.xpc_dictionary_get_string
+==== XREF xpc_dictionary_get_value ====
+sym.___bridge_init_server_block_invoke_2 0x1002ed4f8 [CALL] bl sym.imp.xpc_dictionary_get_value
+sym._bridge_call_and_response_internal 0x10033d744 [CALL] bl sym.imp.xpc_dictionary_get_value
+==== XREF reloc.kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1 ====
+sym._lockcrypto_verify 0x1002e8f00 [DATA] ldr x8, reloc.kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1
+==== XREF reloc.kSecKeyParameterSETokenAttestationNonce ====
+sym._security_create_system_key_attestation 0x100322998 [DATA] ldr x8, reloc.kSecKeyParameterSETokenAttestationNonce
+==== XREF SecKeyCreateAttestation ====
+sym._security_create_system_key_attestation 0x1003229c0 [CALL] bl sym.imp.SecKeyCreateAttestation
+sym._security_create_attestation 0x100322af8 [CALL] bl sym.imp.SecKeyCreateAttestation
+==== XREF SecKeyVerifySignature ====
+sym._lockcrypto_verify 0x1002e8f18 [CALL] bl sym.imp.SecKeyVerifySignature
+==== XREF SecKeyCreateSignature ====
+sym.func.1001a7ac8 0x1001a7b20 [CALL] bl sym.imp.SecKeyCreateSignature
+sym._create_ucrt_info 0x1002dc188 [CALL] bl sym.imp.SecKeyCreateSignature
+sym._create_activation_info 0x1002deaf4 [CALL] bl sym.imp.SecKeyCreateSignature
+sym._create_baseband_info 0x1002dfeac [CALL] bl sym.imp.SecKeyCreateSignature
+method.MACollectionInterface.signatureForData:error: 0x1002e31fc [CALL] bl sym.imp.SecKeyCreateSignature
+sym.____performUCRTHealingOOB_block_invoke_3 0x100309adc [CALL] bl sym.imp.SecKeyCreateSignature
+sym._create_baa_info 0x100319850 [CALL] bl sym.imp.SecKeyCreateSignature
+sym._security_valid_security_enclave_reference_key 0x100323050 [CALL] bl sym.imp.SecKeyCreateSignature
+==== XREF SecTrustCreateWithCertificates ====
+sym._lockcrypto_extract_public 0x1002e91a0 [CALL] bl sym.imp.SecTrustCreateWithCertificates
+sym._lockcrypto_extract_public_with_intermediate 0x1002e9330 [CALL] bl sym.imp.SecTrustCreateWithCertificates
+sym._lockcrypto_verify_device_cert 0x1002e9db0 [CALL] bl sym.imp.SecTrustCreateWithCertificates
+sym._lockcrypto_verify_device_cert 0x1002e9ee0 [CALL] bl sym.imp.SecTrustCreateWithCertificates
+sym._lockcrypto_verify_factory_ucrt 0x1002ea0a8 [CALL] bl sym.imp.SecTrustCreateWithCertificates
+==== DONE ====

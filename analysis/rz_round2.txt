@@ -1,0 +1,369 @@
+==== PDF isSupportedDeviceIdentityClient ====
+            ; CALL XREF from method.MobileActivationDaemon.issueClientCertificateWithReferenceKey:options:completion: @ 0x10033078c
+            ;-- func.100339a04:
+┌ sym._isSupportedDeviceIdentityClient(int64_t arg1, int64_t arg2);
+│           ; arg int64_t arg1 @ x0
+│           ; arg int64_t arg2 @ x1
+│           ; var int64_t var_50h @ stack - 0x50
+│           ; var int64_t var_40h @ stack - 0x40
+│           ; var int64_t var_30h @ stack - 0x30
+│           ; var int64_t var_20h @ stack - 0x20
+│           ; var int64_t var_10h @ stack - 0x10
+│           0x100339a04      pacibsp
+│           0x100339a08      sub   sp, sp, 0x60
+│           0x100339a0c      stp   x26, x25, [var_50h]
+│           0x100339a10      stp   x24, x23, [var_40h]
+│           0x100339a14      stp   x22, x21, [var_30h]
+│           0x100339a18      stp   x20, x19, [var_20h]
+│           0x100339a1c      stp   fp, lr, [var_10h]
+│           0x100339a20      add   fp, sp, 0x50
+│           0x100339a24      mov   x21, x1                             ; arg2
+│           0x100339a28      mov   x22, x0                             ; arg1
+│           0x100339a2c      adrp  x8, sym._der_key_remote_session_signing_key_certificate ; 0x100400000
+│           0x100339a30      ldr   x8, [x8, 0xe78]                     ; [0x100400e78:4]=0
+│                                                                      ; sym._isSupportedDeviceIdentityClient.onceToken
+│           0x100339a34      cmn   x8, 1
+│       ┌─< 0x100339a38      b.ne  0x100339ca4
+│       │   ; CODE XREF from sym._isSupportedDeviceIdentityClient @ 0x100339ca8
+│      ┌──> 0x100339a3c      mov   x0, x22                             ; int64_t arg1
+│      ╎│   0x100339a40      bl    sym._copy_process_name
+│      ╎│   0x100339a44      mov   fp, fp
+│      ╎│   0x100339a48      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│      ╎│   0x100339a4c      mov   x19, x0
+│     ┌───< 0x100339a50      cbz   x0, 0x100339a94
+│     │╎│   0x100339a54      bl    sym._is_virtual_machine
+│     │╎│   0x100339a58      adrp  x8, sym._der_key_remote_session_signing_key_certificate ; 0x100400000
+│     │╎│   0x100339a5c      add   x8, x8, 0xe70                       ; 0x100400e70
+│     │╎│                                                              ; sym._isSupportedDeviceIdentityClient.virtualDeviceSupportedList
+│     │╎│   0x100339a60      adrp  x9, sym._der_key_remote_session_signing_key_certificate ; 0x100400000
+│     │╎│   0x100339a64      add   x9, x9, 0xe68                       ; 0x100400e68
+│     │╎│                                                              ; sym._isSupportedDeviceIdentityClient.physicalDeviceSupportedList
+│     │╎│   0x100339a68      cmp   w0, 0
+│     │╎│   0x100339a6c      csel  x8, x8, x9, ne
+│     │╎│   0x100339a70      ldr   x0, [x8]                            ; [0x100400e68:4]=0
+│     │╎│                                                              ; sym._isSupportedDeviceIdentityClient.physicalDeviceSupportedList ; void *instance
+│     │╎│   0x100339a74      bl    sym.imp.objc_retain                 ; void objc_retain(void *instance)
+│     │╎│   0x100339a78      mov   x20, x0
+│     │╎│   0x100339a7c      mov   x2, x19
+│     │╎│   0x100339a80      bl    sym._objc_msgSend_containsObject:
+│    ┌────< 0x100339a84      tbz   w0, 0, 0x100339ad8
+│    ││╎│   ; CODE XREF from sym._isSupportedDeviceIdentityClient @ 0x100339bd4
+│  ┌┌─────> 0x100339a88      mov   x22, 0
+│  ╎╎││╎│   0x100339a8c      mov   w23, 1
+│ ┌───────< 0x100339a90      b     0x100339c6c
+│ │╎╎│└───> 0x100339a94      adrp  x8, data.1003d1000                  ; 0x1003d1000
+│ │╎╎│ ╎│   0x100339a98      add   x8, x8, 0x120                       ; 0x1003d1120
+│ │╎╎│ ╎│                                                              ; sym._MobileActivationErrorDomain
+│ │╎╎│ ╎│   0x100339a9c      ldr   x2, [x8]                            ; [0x1003d1120:4]=0x3f19c8 ; sym._MobileActivationErrorDomain ; int64_t arg3
+│ │╎╎│ ╎│   0x100339aa0      adrp  x0, data.1003c2000                  ; 0x1003c2000
+│ │╎╎│ ╎│   0x100339aa4      add   x0, x0, 0x895                       ; 0x1003c2895 ; "isSupportedDeviceIdentityClient" ; int64_t arg1
+│ │╎╎│ ╎│   0x100339aa8      adrp  x5, data.1003f9000                  ; 0x1003f9000
+│ │╎╎│ ╎│   0x100339aac      add   x5, x5, 0x1e8                       ; 0x1003f91e8
+│ │╎╎│ ╎│                                                              ; reloc.__CFConstantStringClassReference.1003f91e8 ; int64_t arg6
+│ │╎╎│ ╎│   0x100339ab0      mov   w1, 0x17b
+│ │╎╎│ ╎│   0x100339ab4      mov   x3, -1                              ; void *arg4
+│ │╎╎│ ╎│   0x100339ab8      mov   x4, 0                               ; void *arg5
+│ │╎╎│ ╎│   0x100339abc      bl    sym._createMobileActivationError
+│ │╎╎│ ╎│   0x100339ac0      mov   fp, fp
+│ │╎╎│ ╎│   0x100339ac4      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│ │╎╎│ ╎│   0x100339ac8      mov   x22, x0
+│ │╎╎│ ╎│   0x100339acc      mov   x20, 0
+│ │╎╎│┌───< 0x100339ad0      cbnz  x21, 0x100339c48
+│ ────────< 0x100339ad4      b     0x100339c68
+│ ───└────> 0x100339ad8      cbz   w22, 0x100339b50
+│ │╎╎ │╎│   0x100339adc      adrp  x8, reloc.xpc_dictionary_set_string ; 0x1003fb000
+│ │╎╎ │╎│   0x100339ae0      ldr   x0, [x8, 0x268]                     ; [0x1003fb268:4]=0x478da8 ; reloc.NSXPCConnection
+│ │╎╎ │╎│   0x100339ae4      bl    sym._objc_msgSend_currentConnection
+│ │╎╎ │╎│   0x100339ae8      mov   fp, fp
+│ │╎╎ │╎│   0x100339aec      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│ │╎╎┌────< 0x100339af0      cbz   x0, 0x100339bf4
+│ │╎╎││╎│   0x100339af4      mov   x22, x0
+│ │╎╎││╎│   0x100339af8      adrp  x2, data.1003f7000                  ; 0x1003f7000
+│ │╎╎││╎│   0x100339afc      add   x2, x2, 0xf88                       ; 0x1003f7f88
+│ │╎╎││╎│                                                              ; reloc.__CFConstantStringClassReference.1003f7f88
+│ │╎╎││╎│   0x100339b00      bl    sym._objc_msgSend_valueForEntitlement:
+│ │╎╎││╎│   0x100339b04      mov   fp, fp
+│ │╎╎││╎│   0x100339b08      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│ │╎╎││╎│   0x100339b0c      mov   x23, x0
+│ │╎╎││╎│   0x100339b10      bl    sym._isNSNumber
+│ │╎╎││╎│   0x100339b14      mov   fp, fp
+│ │╎╎││╎│   0x100339b18      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│ ────────< 0x100339b1c      cbz   x0, 0x100339bd8
+│ │╎╎││╎│   0x100339b20      mov   x24, x0
+│ │╎╎││╎│   0x100339b24      mov   x0, x23
+│ │╎╎││╎│   0x100339b28      bl    sym._objc_msgSend_boolValue
+│ │╎╎││╎│   0x100339b2c      mov   x25, x0
+│ │╎╎││╎│   0x100339b30      mov   x0, x24                             ; void *instance
+│ │╎╎││╎│   0x100339b34      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ │╎╎││╎│   0x100339b38      mov   x0, x23                             ; void *instance
+│ │╎╎││╎│   0x100339b3c      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ │╎╎││╎│   0x100339b40      mov   x0, x22                             ; void *instance
+│ │╎╎││╎│   0x100339b44      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ ────────< 0x100339b48      tbnz  w25, 0, 0x100339bb8
+│ ────────< 0x100339b4c      b     0x100339bf4
+│ ────────> 0x100339b50      adrp  x8, reloc.xpc_dictionary_set_string ; 0x1003fb000
+│ │╎╎││╎│   0x100339b54      ldr   x8, [x8, 0x1a0]                     ; [0x1003fb1a0:4]=0x478ce0 ; reloc.kCFAllocatorDefault
+│ │╎╎││╎│   0x100339b58      ldr   x0, [x8]                            ; [0x100478ce0:4]=0
+│ │╎╎││╎│                                                              ; str.LINKEDIT
+│ │╎╎││╎│   0x100339b5c      bl    sym.imp.SecTaskCreateFromSelf
+│ ────────< 0x100339b60      cbz   x0, 0x100339bf4
+│ │╎╎││╎│   0x100339b64      mov   x23, x0
+│ │╎╎││╎│   0x100339b68      adrp  x1, data.1003f7000                  ; 0x1003f7000
+│ │╎╎││╎│   0x100339b6c      add   x1, x1, 0xf88                       ; 0x1003f7f88
+│ │╎╎││╎│                                                              ; reloc.__CFConstantStringClassReference.1003f7f88
+│ │╎╎││╎│   0x100339b70      mov   x2, 0
+│ │╎╎││╎│   0x100339b74      bl    sym.imp.SecTaskCopyValueForEntitlement
+│ │╎╎││╎│   0x100339b78      mov   x22, x0
+│ │╎╎││╎│   0x100339b7c      bl    sym._isNSNumber
+│ │╎╎││╎│   0x100339b80      mov   fp, fp
+│ │╎╎││╎│   0x100339b84      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│ ────────< 0x100339b88      cbz   x0, 0x100339be4
+│ │╎╎││╎│   0x100339b8c      mov   x24, x0
+│ │╎╎││╎│   0x100339b90      mov   x0, x22
+│ │╎╎││╎│   0x100339b94      bl    sym._objc_msgSend_boolValue
+│ │╎╎││╎│   0x100339b98      mov   x25, x0
+│ │╎╎││╎│   0x100339b9c      mov   x0, x24                             ; void *instance
+│ │╎╎││╎│   0x100339ba0      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ │╎╎││╎│   0x100339ba4      mov   x0, x23
+│ │╎╎││╎│   0x100339ba8      bl    sym.imp.CFRelease
+│ │╎╎││╎│   0x100339bac      mov   x0, x22                             ; void *instance
+│ │╎╎││╎│   0x100339bb0      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ ────────< 0x100339bb4      cbz   w25, 0x100339bf4
+│ ────────> 0x100339bb8      adrp  x0, reloc.xpc_dictionary_set_string ; 0x1003fb000
+│ │╎╎││╎│   0x100339bbc      ldr   x0, [x0, 0x4c0]                     ; [0x1003fb4c0:4]=0x479000 ; reloc._os_log_default
+│ │╎╎││╎│   0x100339bc0      mov   w1, 2
+│ │╎╎││╎│   0x100339bc4      bl    sym.imp.os_log_type_enabled
+│ │└──────< 0x100339bc8      cbz   w0, 0x100339a88
+│ │ ╎││╎│   0x100339bcc      mov   x0, x19                             ; int64_t arg1
+│ │ ╎││╎│   0x100339bd0      bl    sym._isSupportedDeviceIdentityClient.cold.2
+│ │ └─────< 0x100339bd4      b     0x100339a88
+│ ────────> 0x100339bd8      mov   x0, x23                             ; void *instance
+│ │  ││╎│   0x100339bdc      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ │ ┌─────< 0x100339be0      b     0x100339bec
+│ ────────> 0x100339be4      mov   x0, x23
+│ │ │││╎│   0x100339be8      bl    sym.imp.CFRelease
+│ │ │││╎│   ; CODE XREF from sym._isSupportedDeviceIdentityClient @ 0x100339be0
+│ │ └─────> 0x100339bec      mov   x0, x22                             ; void *instance
+│ │  ││╎│   0x100339bf0      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│ │  ││╎│   ; CODE XREF from sym._isSupportedDeviceIdentityClient @ 0x100339b4c
+│ ───└────> 0x100339bf4      adrp  x8, data.1003d1000                  ; 0x1003d1000
+│ │   │╎│   0x100339bf8      add   x8, x8, 0x120                       ; 0x1003d1120
+│ │   │╎│                                                              ; sym._MobileActivationErrorDomain
+│ │   │╎│   0x100339bfc      ldr   x2, [x8]                            ; [0x1003d1120:4]=0x3f19c8 ; sym._MobileActivationErrorDomain ; int64_t arg3
+│ │   │╎│   0x100339c00      str   x19, [sp]
+│ │   │╎│   0x100339c04      adrp  x0, data.1003c2000                  ; 0x1003c2000
+│ │   │╎│   0x100339c08      add   x0, x0, 0x895                       ; 0x1003c2895 ; "isSupportedDeviceIdentityClient" ; int64_t arg1
+│ │   │╎│   0x100339c0c      adrp  x5, data.1003f9000                  ; 0x1003f9000
+│ │   │╎│   0x100339c10      add   x5, x5, 0x208                       ; 0x1003f9208
+│ │   │╎│                                                              ; reloc.__CFConstantStringClassReference.1003f9208 ; int64_t arg6
+│ │   │╎│   0x100339c14      mov   w1, 0x185
+│ │   │╎│   0x100339c18      mov   x3, -0x19                           ; void *arg4
+│ │   │╎│   0x100339c1c      mov   x4, 0                               ; void *arg5
+│ │   │╎│   0x100339c20      bl    sym._createMobileActivationError
+│ │   │╎│   0x100339c24      mov   fp, fp
+│ │   │╎│   0x100339c28      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│ │   │╎│   0x100339c2c      mov   x22, x0
+│ │   │╎│   0x100339c30      adrp  x0, reloc.xpc_dictionary_set_string ; 0x1003fb000
+│ │   │╎│   0x100339c34      ldr   x0, [x0, 0x4c0]                     ; [0x1003fb4c0:4]=0x479000 ; reloc._os_log_default
+│ │   │╎│   0x100339c38      mov   w1, 0x11
+│ │   │╎│   0x100339c3c      bl    sym.imp.os_log_type_enabled
+│ │  ┌────< 0x100339c40      cbnz  w0, 0x100339c5c
+│ │ ┌─────< 0x100339c44      cbz   x21, 0x100339c68
+│ │┌──└───> 0x100339c48      mov   x0, x22
+│ │╎││ ╎│   0x100339c4c      bl    sym.imp.objc_retainAutorelease
+│ │╎││ ╎│   0x100339c50      mov   w23, 0
+│ │╎││ ╎│   0x100339c54      str   x22, [x21]
+│ │╎││┌───< 0x100339c58      b     0x100339c6c
+│ │╎│└────> 0x100339c5c      mov   x0, x22
+│ │╎│ │╎│   0x100339c60      bl    sym._isSupportedActivationLockClient.cold.2
+│ │└──────< 0x100339c64      cbnz  x21, 0x100339c48
+│ │ │ │╎│   ; CODE XREF from sym._isSupportedDeviceIdentityClient @ 0x100339ad4
+│ ──└─────> 0x100339c68      mov   w23, 0
+│ │   │╎│   ; CODE XREFS from sym._isSupportedDeviceIdentityClient @ 0x100339a90, 0x100339c58
+│ └───└───> 0x100339c6c      mov   x0, x20                             ; void *instance
+│      ╎│   0x100339c70      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│      ╎│   0x100339c74      mov   x0, x22                             ; void *instance
+│      ╎│   0x100339c78      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│      ╎│   0x100339c7c      mov   x0, x19                             ; void *instance
+│      ╎│   0x100339c80      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│      ╎│   0x100339c84      mov   x0, x23
+│      ╎│   0x100339c88      ldp   fp, lr, [var_10h]
+│      ╎│   0x100339c8c      ldp   x20, x19, [var_20h]
+│      ╎│   0x100339c90      ldp   x22, x21, [var_30h]
+│      ╎│   0x100339c94      ldp   x24, x23, [var_40h]
+│      ╎│   0x100339c98      ldp   x26, x25, [var_50h]
+│      ╎│   0x100339c9c      add   sp, sp, 0x60
+│      ╎│   0x100339ca0      retab
+│      ╎└─> 0x100339ca4      bl    sym._isSupportedDeviceIdentityClient.cold.1
+└      └──< 0x100339ca8      b     0x100339a3c
+==== AXT isSupportedDeviceIdentityClient ====
+method.MobileActivationDaemon.issueClientCertificateWithReferenceKey:options:completion: 0x10033078c [CALL] bl sym._isSupportedDeviceIdentityClient
+==== STRING XREFS ====
+-- device-identifiers --
+-- attestation.access --
+-- MobileGestalt.AllowedProtectedKeys --
+-- keystore.sik.access --
+-- SkipCertificateValidation --
+-- UseFactoryCertificates --
+-- UseQACertificates --
+-- EnforceValidActivationRecord --
+-- EnforceValidActivationRecordOverrideValue --
+-- IgnoreNetworkCertificateErrors --
+-- network-security-disabled --
+==== PDF lockcrypto_verify ====
+            ; CALL XREF from sym._verify_activation_record_certificates @ 0x100324a10
+            ;-- func.1002e8e7c:
+┌ sym._lockcrypto_verify(int64_t arg1, void *instance, int64_t arg3, int64_t arg4);
+│           ; arg int64_t arg1 @ x0
+│           ; arg void *instance @ x1
+│           ; arg int64_t arg3 @ x2
+│           ; arg int64_t arg4 @ x3
+│           ; var void *var_60h @ stack - 0x60
+│           ; var int64_t var_58h @ stack - 0x58
+│           ; var int64_t var_50h @ stack - 0x50
+│           ; var int64_t var_40h @ stack - 0x40
+│           ; var int64_t var_30h @ stack - 0x30
+│           ; var int64_t var_20h @ stack - 0x20
+│           ; var int64_t var_10h @ stack - 0x10
+│           0x1002e8e7c      pacibsp
+│           0x1002e8e80      sub   sp, sp, 0x60
+│           0x1002e8e84      stp   x26, x25, [var_50h]
+│           0x1002e8e88      stp   x24, x23, [var_40h]
+│           0x1002e8e8c      stp   x22, x21, [var_30h]
+│           0x1002e8e90      stp   x20, x19, [var_20h]
+│           0x1002e8e94      stp   fp, lr, [var_10h]
+│           0x1002e8e98      add   fp, sp, 0x50
+│           0x1002e8e9c      mov   x21, x3                             ; arg4
+│           0x1002e8ea0      mov   x20, x2                             ; arg3
+│           0x1002e8ea4      mov   x24, x0                             ; arg1
+│           0x1002e8ea8      mov   x0, x1                              ; void *instance
+│           0x1002e8eac      bl    sym.imp.objc_retain                 ; void objc_retain(void *instance)
+│           0x1002e8eb0      mov   x19, x0
+│           0x1002e8eb4      mov   x0, x20                             ; void *instance
+│           0x1002e8eb8      bl    sym.imp.objc_retain                 ; void objc_retain(void *instance)
+│           0x1002e8ebc      mov   x20, x0
+│           ; STRING XREF from str.nY @ +0x7c
+│           0x1002e8ec0      str   xzr, [var_58h]
+│       ┌─< 0x1002e8ec4      cbz   x24, 0x1002e8f40
+│      ┌──< 0x1002e8ec8      cbz   x19, 0x1002e8f40
+│     ┌───< 0x1002e8ecc      cbz   x20, 0x1002e8f40
+│     │││   0x1002e8ed0      str   xzr, [sp]
+│     │││   0x1002e8ed4      mov   x1, sp                              ; int64_t arg2
+│     │││   0x1002e8ed8      mov   x0, x20                             ; void *instance
+│     │││   0x1002e8edc      bl    sym._lockcrypto_digest_data
+│     │││   0x1002e8ee0      mov   fp, fp
+│     │││   0x1002e8ee4      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│     │││   0x1002e8ee8      mov   x23, x0
+│     │││   0x1002e8eec      ldr   x0, [sp]                            ; void *instance
+│     │││   0x1002e8ef0      bl    sym.imp.objc_retain                 ; void objc_retain(void *instance)
+│     │││   0x1002e8ef4      mov   x22, x0
+│    ┌────< 0x1002e8ef8      cbz   x23, 0x1002e8f94
+│    ││││   0x1002e8efc      adrp  x8, reloc.xpc_dictionary_set_string ; 0x1003fb000
+│    ││││   0x1002e8f00      ldr   x8, [x8, 0x388]                     ; [0x1003fb388:4]=0x478ec8 ; reloc.kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1
+│    ││││   0x1002e8f04      ldr   x1, [x8]                            ; [0x100478ec8:4]=0
+│    ││││                                                              ; str.rk_CoreTelephony
+│    ││││   0x1002e8f08      add   x4, var_58h
+│    ││││   0x1002e8f0c      mov   x0, x24
+│    ││││   0x1002e8f10      mov   x2, x23
+│    ││││   0x1002e8f14      mov   x3, x19
+│    ││││   0x1002e8f18      bl    sym.imp.SecKeyVerifySignature
+│    ││││   0x1002e8f1c      mov   x24, x0
+│    ││││   0x1002e8f20      ldr   x25, [var_58h]                      ; [0x8:4]=-1 ; 8
+│   ┌─────< 0x1002e8f24      cbz   x25, 0x1002e8f34
+│   │││││   0x1002e8f28      mov   x0, x22                             ; void *instance
+│   │││││   0x1002e8f2c      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│   │││││   0x1002e8f30      mov   x22, x25
+│  ┌└─────> 0x1002e8f34      cbz   w24, 0x1002e8fb8
+│  │ ││││   0x1002e8f38      mov   w24, 1
+│  │┌─────< 0x1002e8f3c      b     0x1002e9004
+│  │││└└└─> 0x1002e8f40      adrp  x8, data.1003d1000                  ; 0x1003d1000
+│  │││      0x1002e8f44      add   x8, x8, 0x120                       ; 0x1003d1120
+│  │││                                                                 ; sym._MobileActivationErrorDomain
+│  │││      0x1002e8f48      ldr   x2, [x8]                            ; [0x1003d1120:4]=0x3f19c8 ; sym._MobileActivationErrorDomain ; int64_t arg3
+│  │││      0x1002e8f4c      adrp  x0, data.1003b6000                  ; 0x1003b6000
+│  │││      0x1002e8f50      add   x0, x0, 0x964                       ; 0x1003b6964 ; "lockcrypto_verify" ; int64_t arg1
+│  │││      0x1002e8f54      adrp  x5, reloc.ccsha256_di               ; 0x1003ec000
+│  │││      0x1002e8f58      add   x5, x5, 0xea8                       ; 0x1003ecea8
+│  │││                                                                 ; reloc.__CFConstantStringClassReference.1003ecea8 ; int64_t arg6
+│  │││      0x1002e8f5c      mov   w1, 0x3b8
+│  │││      0x1002e8f60      mov   x3, -2                              ; void *arg4
+│  │││      0x1002e8f64      mov   x4, 0                               ; void *arg5
+│  │││      0x1002e8f68      bl    sym._createMobileActivationError
+│  │││      0x1002e8f6c      mov   fp, fp
+│  │││      0x1002e8f70      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│  │││      0x1002e8f74      mov   x22, x0
+│  │││      0x1002e8f78      mov   x23, 0
+│  │││  ┌─< 0x1002e8f7c      cbz   x21, 0x1002e9000
+│  │││ ┌──> 0x1002e8f80      mov   x0, x22
+│  │││ ╎│   0x1002e8f84      bl    sym.imp.objc_retainAutorelease
+│  │││ ╎│   0x1002e8f88      mov   w24, 0
+│  │││ ╎│   0x1002e8f8c      str   x22, [x21]
+│  │││┌───< 0x1002e8f90      b     0x1002e9004
+│  ││└────> 0x1002e8f94      adrp  x8, data.1003d1000                  ; 0x1003d1000
+│  ││ │╎│   0x1002e8f98      add   x8, x8, 0x120                       ; 0x1003d1120
+│  ││ │╎│                                                              ; sym._MobileActivationErrorDomain
+│  ││ │╎│   0x1002e8f9c      ldr   x2, [x8]                            ; [0x1003d1120:4]=0x3f19c8 ; sym._MobileActivationErrorDomain
+│  ││ │╎│   0x1002e8fa0      adrp  x0, data.1003b6000                  ; 0x1003b6000
+│  ││ │╎│   0x1002e8fa4      add   x0, x0, 0x964                       ; 0x1003b6964 ; "lockcrypto_verify"
+│  ││ │╎│   0x1002e8fa8      adrp  x5, data.1003ee000                  ; 0x1003ee000
+│  ││ │╎│   0x1002e8fac      add   x5, x5, 0x588                       ; 0x1003ee588
+│  ││ │╎│                                                              ; reloc.__CFConstantStringClassReference.1003ee588
+│  ││ │╎│   0x1002e8fb0      mov   w1, 0x3c0
+│  ││┌────< 0x1002e8fb4      b     0x1002e8fd8
+│  └──────> 0x1002e8fb8      adrp  x8, data.1003d1000                  ; 0x1003d1000
+│   │││╎│   0x1002e8fbc      add   x8, x8, 0x120                       ; 0x1003d1120
+│   │││╎│                                                              ; sym._MobileActivationErrorDomain
+│   │││╎│   0x1002e8fc0      ldr   x2, [x8]                            ; [0x1003d1120:4]=0x3f19c8 ; sym._MobileActivationErrorDomain
+│   │││╎│   0x1002e8fc4      adrp  x0, data.1003b6000                  ; 0x1003b6000
+│   │││╎│   0x1002e8fc8      add   x0, x0, 0x964                       ; 0x1003b6964 ; "lockcrypto_verify"
+│   │││╎│   0x1002e8fcc      adrp  x5, data.1003ee000                  ; 0x1003ee000
+│   │││╎│   0x1002e8fd0      add   x5, x5, 0x5a8                       ; 0x1003ee5a8
+│   │││╎│                                                              ; reloc.__CFConstantStringClassReference.1003ee5a8
+│   │││╎│   0x1002e8fd4      mov   w1, 0x3cc
+│   │││╎│   ; CODE XREF from sym._lockcrypto_verify @ 0x1002e8fb4
+│   │└────> 0x1002e8fd8      mov   x3, -1                              ; void *arg4
+│   │ │╎│   0x1002e8fdc      mov   x4, x22                             ; void *arg5
+│   │ │╎│   0x1002e8fe0      bl    sym._createMobileActivationError
+│   │ │╎│   0x1002e8fe4      mov   fp, fp
+│   │ │╎│   0x1002e8fe8      bl    sym.imp.objc_retainAutoreleasedReturnValue ; void objc_retainAutoreleasedReturnValue(void *instance)
+│   │ │╎│   0x1002e8fec      mov   x24, x0
+│   │ │╎│   0x1002e8ff0      mov   x0, x22                             ; void *instance
+│   │ │╎│   0x1002e8ff4      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│   │ │╎│   0x1002e8ff8      mov   x22, x24
+│   │ │└──< 0x1002e8ffc      cbnz  x21, 0x1002e8f80
+│   │ │ │   ; STRING XREF from sym.__OBJC___INSTANCE_METHODS_MATelephonyInfo @ +0xc4
+│   │ │ └─> 0x1002e9000      mov   w24, 0
+│   │ │     ; CODE XREFS from sym._lockcrypto_verify @ 0x1002e8f3c, 0x1002e8f90
+│   └─└───> 0x1002e9004      mov   x0, x23                             ; void *instance
+│           0x1002e9008      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│           0x1002e900c      mov   x0, x22                             ; void *instance
+│           0x1002e9010      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│           0x1002e9014      mov   x0, x20                             ; void *instance
+│           0x1002e9018      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│           0x1002e901c      mov   x0, x19                             ; void *instance
+│           0x1002e9020      bl    sym.imp.objc_release                ; void objc_release(void *instance)
+│           0x1002e9024      mov   x0, x24
+│           0x1002e9028      ldp   fp, lr, [var_10h]
+│           0x1002e902c      ldp   x20, x19, [var_20h]
+│           0x1002e9030      ldp   x22, x21, [var_30h]
+│           0x1002e9034      ldp   x24, x23, [var_40h]
+│           0x1002e9038      ldp   x26, x25, [var_50h]
+│           0x1002e903c      add   sp, sp, 0x60
+└           0x1002e9040      retab
+==== AXT verify funcs ====
+sym._verify_activation_record_certificates 0x10032467c [CALL] bl sym._lockcrypto_verify_device_cert
+sym._verify_activation_record_certificates 0x100324a10 [CALL] bl sym._lockcrypto_verify
+==== AXT xpc_get_type ====
+sym.___bridge_init_server_block_invoke 0x1002ed170 [CALL] bl sym.imp.xpc_get_type
+sym.___bridge_init_server_block_invoke_2 0x1002ed2ac [CALL] bl sym.imp.xpc_get_type
+sym.___bridge_init_server_block_invoke_2 0x1002ed2c4 [CALL] bl sym.imp.xpc_get_type
+sym._copyBridgeKey 0x10033d06c [CALL] bl sym.imp.xpc_get_type
+sym._bridge_call_and_response_internal 0x10033d480 [CALL] bl sym.imp.xpc_get_type
+==== AXT xpc_dictionary_get_bool ====
+sym.___register_xpc_activities_block_invoke.731 0x100307918 [CALL] bl sym.imp.xpc_dictionary_get_bool
+sym.___register_xpc_activities_block_invoke.732 0x100307a08 [CALL] bl sym.imp.xpc_dictionary_get_bool
+==== AXT __CFXPCCreateCFObjectFromXPCObject ====
+
+--- stderr ---
+[2KERROR: core: Invalid address (sym.imp.__CFXPCCreateCFObjectFromXPCObject)
+ERROR: core: Error while executing command: axt @ sym.imp.__CFXPCCreateCFObjectFromXPCObject

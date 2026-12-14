@@ -1,0 +1,110 @@
+== segments ==
+  __TEXT               vm=0x0 size=0xc000 file=0..49152
+      __objc_stubs             0x3da0 0x860
+      __objc_methlist          0x4600 0x334
+      __cstring                0x4934 0x34dd
+      __objc_classname__TEXT   0x7e11 0x47
+      __objc_methname          0x7e58 0xcad
+      __objc_methtype          0x8b05 0x2da
+      __const                  0x8de0 0x38
+      __unwind_info            0x8e98 0x140
+  __DATA_CONST         vm=0xc000 size=0x8000 file=49152..81920
+      __const                  0xc000 0x1088
+      __objc_classlist__DATA_CONST 0x123e8 0x10
+      __objc_protolist__DATA_CONST 0x123f8 0x10
+      __objc_imageinfo__DATA_CONST 0x12408 0x8
+      __objc_protorefs__DATA_CONST 0x12410 0x8
+      __objc_arraydata__DATA_CONST 0x12418 0x5a8
+      __objc_arrayobj          0x129c0 0x60
+  __DATA               vm=0x14000 size=0x4000 file=81920..98304
+      __objc_const             0x14000 0x330
+      __objc_selrefs           0x14330 0x3e0
+      __objc_data              0x14710 0xa0
+  __LINKEDIT           vm=0x18000 size=0x18000 file=98304..186320
+
+== imports (85) ==
+   _CFPreferencesSynchronize
+   _CFRelease
+   _DMGetUserDataDisposition
+   _MGCopyAnswer
+   _NSLocalizedDescriptionKey
+   _NSURLCreationDateKey
+   _NSUnderlyingErrorKey
+   _OBJC_CLASS_$_DataClassMigrator
+   _OBJC_CLASS_$_NSArray
+   _OBJC_CLASS_$_NSCalendar
+   _OBJC_CLASS_$_NSConstantArray
+   _OBJC_CLASS_$_NSData
+   _OBJC_CLASS_$_NSDate
+   _OBJC_CLASS_$_NSDictionary
+   _OBJC_CLASS_$_NSError
+   _OBJC_CLASS_$_NSFileManager
+   _OBJC_CLASS_$_NSHTTPURLResponse
+   _OBJC_CLASS_$_NSMutableArray
+   _OBJC_CLASS_$_NSMutableDictionary
+   _OBJC_CLASS_$_NSMutableString
+   _OBJC_CLASS_$_NSNumber
+   _OBJC_CLASS_$_NSObject
+   _OBJC_CLASS_$_NSPropertyListSerialization
+   _OBJC_CLASS_$_NSString
+   _OBJC_CLASS_$_NSURL
+   _OBJC_CLASS_$_NSUserDefaults
+   _OBJC_CLASS_$_NSXPCConnection
+   _OBJC_CLASS_$_NSXPCInterface
+   _OBJC_METACLASS_$_DataClassMigrator
+   _OBJC_METACLASS_$_NSObject
+   _SecTaskCopyValueForEntitlement
+   _SecTaskCreateFromSelf
+   __Block_object_assign
+   __Block_object_dispose
+   __NSConcreteGlobalBlock
+   __NSConcreteStackBlock
+   __Unwind_Resume
+   ___CFConstantStringClassReference
+   ___chkstk_darwin
+   ___error
+   ___objc_personality_v0
+   ___stack_chk_fail
+   ___stack_chk_guard
+   ___strlcpy_chk
+   __objc_empty_cache
+   __os_feature_enabled_impl
+   __os_log_debug_impl
+   __os_log_default
+   __os_log_fault_impl
+   __os_log_impl
+   _bzero
+   _chmod
+   _close
+   _dispatch_once
+   _geteuid
+   _getpid
+   _kCFAllocatorDefault
+   _kCFPreferencesAnyUser
+   _kCFPreferencesCurrentHost
+   _objc_alloc
+   _objc_alloc_init
+   _objc_autoreleaseReturnValue
+   _objc_enumerationMutation
+   _objc_msgSend
+   _objc_opt_class
+   _objc_opt_isKindOfClass
+   _objc_opt_new
+   _objc_release
+   _objc_retain
+   _objc_retainAutorelease
+   _objc_retainAutoreleaseReturnValue
+   _objc_retainAutoreleasedReturnValue
+   _objc_storeStrong
+   _open_dprotected_np
+   _os_log_type_enabled
+   _os_unfair_lock_lock
+   _os_unfair_lock_unlock
+   _os_variant_allows_internal_security_policies
+   _os_variant_is_darwinos
+   _proc_pidpath
+   _strerror
+   _strlen
+   _sysctlbyname
+   _write
+   _xpc_user_sessions_enabled

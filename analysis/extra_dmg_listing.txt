@@ -1,0 +1,460 @@
+=== 141-08824-252.dmg  (Cryptex1,AppOS, skip=0x0) ===
+container: block_size=4096 block_count=4096 (16777216 bytes)
+volume: 'AppCryptex'  sealed=True encrypted=False
+    System/
+      Library/
+        Accounts/
+        Assistant/
+        CacheDelete/
+        DataClassMigrators/
+        PreferenceBundles/
+        PreferencesSyncBundles/
+        Trial/
+        UsageBundles/
+        UserNotifications/
+    usr/
+      libexec/
+        AuthenticationServicesAgent  (738288)
+        SafariBookmarksSyncAgent  (3594864)
+        browserkitd  (407488)
+        com.apple.Safari.History  (138544)
+        guidedbrowsingd  (178496)
+        passwordbreachd  (138576)
+        safarifetcherd  (400128)
+        webbookmarksd  (594256)
+        webinspectord  (173776)
+        webpushd  (136016)
+      share/
+        man/
+
+=== 141-09491-250.dmg  (RestoreRamDisk (variant ids 2/3/5), skip=0x1b) ===
+container: block_size=4096 block_count=60416 (247463936 bytes)
+volume: 'ramdisk'  sealed=False encrypted=False
+    AppleInternal/
+      CoreOS/
+        HeimdalASN1/
+      Library/
+        Frameworks/
+    System/
+      AppleInternal/
+      DriverKit/
+        System/
+        usr/
+      Library/
+        AppleUSBDevice/
+        CoreServices/
+        DarwinDirectory/
+        DriverExtensions/
+        Extensions/
+        FDR/
+        FeatureFlags/
+        Filesystems/
+        Frameworks/
+        LaunchDaemons/
+        Preferences/
+        PrivateFrameworks/
+    bin/
+      cat  (53392)
+      expr  (52784)
+      ln  (52976)
+      mkdir  (52256)
+      mv  (53872)
+      rm  (53600)
+    dev/
+    etc
+    mnt1/
+    mnt10/
+    mnt11/
+    mnt12/
+    mnt2/
+    mnt3/
+    mnt4/
+    mnt5/
+    mnt6/
+    mnt7/
+    mnt8/
+    mnt9/
+    private/
+      etc/
+        group  (2717)
+        master.passwd  (3850)
+      var/
+        logs/
+        tmp/
+    sbin/
+      apfs_hfs_convert
+      fsck  (70992)
+      fsck_apfs
+      fsck_hfs
+      halt  (53664)
+      launchd  (639568)
+      mount  (113216)
+      mount_apfs
+      mount_hfs
+      mount_tmpfs
+      newfs_apfs
+      newfs_hfs
+      reboot  (53664)
+      umount  (53888)
+    usr/
+      appleinternal/
+        sbin/
+      bin/
+        TiSerialFlasher  (68496)
+        ampctl  (90928)
+        nvmefwupdater  (108448)
+        orionmicroupdate  (53568)
+        peppytool  (72048)
+        sed  (88352)
+        update_mcdp29xx  (98592)
+        usbcfwflasher  (72416)
+      lib/
+        dyld  (1446480)
+        libAHTRestore.dylib  (114096)
+        libARI.dylib  (6100400)
+        libATCommandStudioDynamic.dylib  (812784)
+        libAppleArchive.dylib  (851616)
+        libAppleHIDSWDFlash.dylib  (2379824)
+        libAppleSSE.dylib  (206240)
+        libBBUpdaterDynamic.dylib  (3045008)
+        libBasebandSharedServices.dylib  (54496)
+        libCRFSuite.dylib  (428336)
+        libCoreEntitlements.dylib  (135632)
+        libETLDIAGLoggingDynamic.dylib  (116848)
+        libETLDLFDynamic.dylib  (68416)
+        libETLDLOADCoreDumpDynamic.dylib  (53136)
+        libETLDLOADDynamic.dylib  (72880)
+        libETLDMCDynamic.dylib  (268048)
+        libETLDynamic.dylib  (516176)
+        libETLEFSDumpDynamic.dylib  (165952)
+        libETLSAHDynamic.dylib  (73152)
+        libFDR.dylib  (1348800)
+        libFDRDecode.dylib  (179552)
+        libHDLCDynamic.dylib  (69184)
+        libHSFilerDynamic.dylib  (559248)
+        libIOABP.dylib  (112768)
+        libIOACIPC.dylib  (134992)
+        libIOACIPCBB.dylib  (85008)
+        libIOAccessoryManager.dylib  (146304)
+        libIOReport.dylib  (121840)
+        libImage4_V2.dylib  (464784)
+        libKTLDynamic.dylib  (417232)
+        libMobileGestalt.dylib  (1245216)
+        libNFC_Comet.dylib  (1402720)
+        libNFC_HAL.dylib  (260176)
+        libPCDSUpdater.dylib  (200608)
+        libPCITransport.dylib  (347936)
+        libPN548_API.dylib  (538144)
+        libParallelCompression.dylib  (613152)
+        libQMIParserDynamic.dylib  (293776)
+        libReverseProxyDevice.dylib  (138096)
+        libRoseBooter.dylib  (368432)
+        libSMC.dylib  (1030544)
+        libSystem.B.dylib  (92928)
+        libTLE.dylib  (166064)
+        libTelephonyBasebandDynamic.dylib  (185488)
+        libTelephonyCapabilities.dylib  (519936)
+        libTelephonyDebugDynamic.dylib  (82576)
+        libTelephonyIOKitDynamic.dylib  (309872)
+        libTelephonyUSBDynamic.dylib  (79136)
+        libTelephonyUtilDynamic.dylib  (1613968)
+        libTiSerialFlasher.dylib  (111152)
+        libUSBCfwflasher.dylib  (463728)
+        libVinylNonUpdater.dylib  (983840)
+        libamsupport.dylib  (349488)
+        libapple_nghttp2.dylib  (208640)
+        libarchive.2.dylib  (1492864)
+        libauthinstall.dylib  (1912576)
+        libboringssl.dylib  (1724848)
+        libbsm.0.dylib  (175664)
+        libbz2.1.0.dylib  (137552)
+        libc++.1.dylib  (1177776)
+        libc++.dylib
+        libc++abi.dylib  (340896)
+        libcharset.1.dylib  (103184)
+        libcmark-gfm.dylib  (385584)
+        libcompression.dylib  (1049888)
+        libcoretls.dylib  (206784)
+        libcoretls_cfhelpers.dylib  (75024)
+        libcryptex_interface.dylib  (187616)
+        libcryptex_trampoline.dylib  (88032)
+        libdpfu.dylib  (93312)
+        libenergytrace.dylib  (69600)
+        libextension.dylib
+        libheimdal-asn1.dylib  (112432)
+        libheimdalasn1.dylib  (113760)
+        libiconv.2.dylib  (130592)
+        libicucore.A.dylib  (4385744)
+        libicucore.dylib
+        libimage4.dylib  (635680)
+        libimg4.dylib
+        liblangid.dylib  (87680)
+        liblzma.5.dylib  (204192)
+        libmav_ipc_router_dynamic.dylib  (184224)
+        libmis.dylib  (701856)
+        libnetwork.dylib
+        libnfrestore.dylib  (183728)
+        libnfshared.dylib  (469360)
+        libobjc-trampolines.dylib  (68176)
+        libobjc.A.dylib  (551680)
+        libpartition2_dynamic.dylib  (214560)
+        libsbuf.dylib  (70192)
+        libsqlite3.0.dylib
+        libsqlite3.dylib  (2064224)
+        libstdc++.6.0.9.dylib  (841008)
+        libstdc++.6.dylib
+        libusrtcp.dylib  (655728)
+        libutil.dylib  (77840)
+        libutil1.0.dylib
+        libxml2.2.dylib  (1309216)
+        libxml2.dylib
+        libxo.dylib  (189024)
+        libxpc_datastores.dylib  (115376)
+        libz.1.2.5.dylib
+        libz.1.dylib  (123856)
+        log/
+        objc/
+        swift/
+        system/
+        updaters/
+      libexec/
+        DumpPanic  (356320)
+        PurpleReverseProxy  (111744)
+        SavageUtil  (71184)
+        YonkersUtil  (71344)
+        diskimagesiod  (2966416)
+        driverkitd  (1419680)
+        restorecameraispd  (6269824)
+        seputil  (204336)
+        xpcproxy  (133600)
+      local/
+        bin/
+        lib/
+        share/
+      sbin/
+        asr  (380192)
+        dietappleh13camerad  (2716720)
+        dietappleh16camerad  (3973472)
+        hdik  (58480)
+        ioreg  (75152)
+        mtree  (108432)
+        nvram  (57408)
+        syslogd  (183456)
+      share/
+        progressui/
+      standalone/
+        firmware/
+    var
+
+=== 141-10399-248.dmg  (RestoreRamDisk (production id 0), skip=0x1b) ===
+container: block_size=4096 block_count=59904 (245366784 bytes)
+volume: 'ramdisk'  sealed=False encrypted=False
+    System/
+      AppleInternal/
+      DriverKit/
+        System/
+        usr/
+      Library/
+        AppleUSBDevice/
+        CoreServices/
+        DarwinDirectory/
+        DriverExtensions/
+        Extensions/
+        FDR/
+        FeatureFlags/
+        Filesystems/
+        Frameworks/
+        LaunchDaemons/
+        Preferences/
+        PrivateFrameworks/
+    bin/
+      cat  (53392)
+      expr  (52784)
+      ln  (52976)
+      mkdir  (52256)
+      mv  (53872)
+      rm  (53600)
+    dev/
+    etc
+    mnt1/
+    mnt10/
+    mnt11/
+    mnt12/
+    mnt2/
+    mnt3/
+    mnt4/
+    mnt5/
+    mnt6/
+    mnt7/
+    mnt8/
+    mnt9/
+    private/
+      etc/
+        group  (2717)
+        master.passwd  (3850)
+      var/
+        logs/
+        tmp/
+    sbin/
+      apfs_hfs_convert
+      fsck  (70992)
+      fsck_apfs
+      fsck_hfs
+      halt  (53664)
+      launchd  (639568)
+      mount  (113216)
+      mount_apfs
+      mount_hfs
+      mount_tmpfs
+      newfs_apfs
+      newfs_hfs
+      reboot  (53664)
+    usr/
+      appleinternal/
+        sbin/
+      bin/
+        TiSerialFlasher  (68496)
+        ampctl  (90928)
+        nvmefwupdater  (108448)
+        orionmicroupdate  (53568)
+        peppytool  (72048)
+        sed  (88352)
+        update_mcdp29xx  (98592)
+        usbcfwflasher  (72416)
+      lib/
+        dyld  (1446480)
+        libAHTRestore.dylib  (114096)
+        libARI.dylib  (6100400)
+        libATCommandStudioDynamic.dylib  (812784)
+        libAppleArchive.dylib  (851616)
+        libAppleHIDSWDFlash.dylib  (2379824)
+        libAppleSSE.dylib  (206240)
+        libBBUpdaterDynamic.dylib  (3045008)
+        libBasebandSharedServices.dylib  (54496)
+        libCRFSuite.dylib  (428336)
+        libCoreEntitlements.dylib  (135632)
+        libETLDIAGLoggingDynamic.dylib  (116848)
+        libETLDLFDynamic.dylib  (68416)
+        libETLDLOADCoreDumpDynamic.dylib  (53136)
+        libETLDLOADDynamic.dylib  (72880)
+        libETLDMCDynamic.dylib  (268048)
+        libETLDynamic.dylib  (516176)
+        libETLEFSDumpDynamic.dylib  (165952)
+        libETLSAHDynamic.dylib  (73152)
+        libFDR.dylib  (1348800)
+        libFDRDecode.dylib  (179552)
+        libHDLCDynamic.dylib  (69184)
+        libHSFilerDynamic.dylib  (559248)
+        libIOABP.dylib  (112768)
+        libIOACIPC.dylib  (134992)
+        libIOACIPCBB.dylib  (85008)
+        libIOAccessoryManager.dylib  (146304)
+        libIOReport.dylib  (121840)
+        libImage4_V2.dylib  (464784)
+        libKTLDynamic.dylib  (417232)
+        libMobileGestalt.dylib  (1245216)
+        libNFC_Comet.dylib  (1402720)
+        libNFC_HAL.dylib  (260176)
+        libPCDSUpdater.dylib  (200608)
+        libPCITransport.dylib  (347936)
+        libPN548_API.dylib  (538144)
+        libParallelCompression.dylib  (613152)
+        libQMIParserDynamic.dylib  (293776)
+        libReverseProxyDevice.dylib  (138096)
+        libRoseBooter.dylib  (368432)
+        libSMC.dylib  (1030544)
+        libSystem.B.dylib  (92928)
+        libTLE.dylib  (166064)
+        libTelephonyBasebandDynamic.dylib  (185488)
+        libTelephonyCapabilities.dylib  (519936)
+        libTelephonyDebugDynamic.dylib  (82576)
+        libTelephonyIOKitDynamic.dylib  (309872)
+        libTelephonyUSBDynamic.dylib  (79136)
+        libTelephonyUtilDynamic.dylib  (1613968)
+        libTiSerialFlasher.dylib  (111152)
+        libUSBCfwflasher.dylib  (463728)
+        libVinylNonUpdater.dylib  (983840)
+        libamsupport.dylib  (349488)
+        libapple_nghttp2.dylib  (208640)
+        libarchive.2.dylib  (1492864)
+        libauthinstall.dylib  (1912576)
+        libboringssl.dylib  (1724848)
+        libbsm.0.dylib  (175664)
+        libbz2.1.0.dylib  (137552)
+        libc++.1.dylib  (1177776)
+        libc++.dylib
+        libc++abi.dylib  (340896)
+        libcharset.1.dylib  (103184)
+        libcmark-gfm.dylib  (385584)
+        libcompression.dylib  (1049888)
+        libcoretls.dylib  (206784)
+        libcoretls_cfhelpers.dylib  (75024)
+        libcryptex_interface.dylib  (187616)
+        libcryptex_trampoline.dylib  (88032)
+        libdpfu.dylib  (93312)
+        libenergytrace.dylib  (69600)
+        libextension.dylib
+        libheimdal-asn1.dylib  (112432)
+        libheimdalasn1.dylib  (113760)
+        libiconv.2.dylib  (130592)
+        libicucore.A.dylib  (4385744)
+        libicucore.dylib
+        libimage4.dylib  (635680)
+        libimg4.dylib
+        liblangid.dylib  (87680)
+        liblzma.5.dylib  (204192)
+        libmav_ipc_router_dynamic.dylib  (184224)
+        libmis.dylib  (701856)
+        libnetwork.dylib
+        libnfrestore.dylib  (183728)
+        libnfshared.dylib  (469360)
+        libobjc-trampolines.dylib  (68176)
+        libobjc.A.dylib  (551680)
+        libpartition2_dynamic.dylib  (214560)
+        libsbuf.dylib  (70192)
+        libsqlite3.0.dylib
+        libsqlite3.dylib  (2064224)
+        libstdc++.6.0.9.dylib  (841008)
+        libstdc++.6.dylib
+        libusrtcp.dylib  (655728)
+        libutil.dylib  (77840)
+        libutil1.0.dylib
+        libxml2.2.dylib  (1309216)
+        libxml2.dylib
+        libxo.dylib  (189024)
+        libxpc_datastores.dylib  (115376)
+        libz.1.2.5.dylib
+        libz.1.dylib  (123856)
+        log/
+        objc/
+        swift/
+        system/
+        updaters/
+      libexec/
+        DumpPanic  (356320)
+        PurpleReverseProxy  (111744)
+        SavageUtil  (71184)
+        YonkersUtil  (71344)
+        diskimagesiod  (2966416)
+        driverkitd  (1419680)
+        restorecameraispd  (6269824)
+        seputil  (204336)
+        xpcproxy  (133600)
+      local/
+        bin/
+        share/
+      sbin/
+        asr  (380192)
+        dietappleh13camerad  (2716720)
+        dietappleh16camerad  (3973472)
+        hdik  (58480)
+        ioreg  (75152)
+        mtree  (108432)
+        nvram  (57408)
+        syslogd  (183456)
+      share/
+        progressui/
+      standalone/
+        firmware/
+    var
+

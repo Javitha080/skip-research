@@ -1,0 +1,37 @@
+=== entitlement globals ===
+  0x1003d12c8 raw 0x80000003f3688 -> 0x1003f3688 '\\'
+  0x1003d1120 raw 0x80000003f19c8 -> 0x1003f19c8 '\\'
+  0x1003d17a0 raw 0x80000003f4908 -> 0x1003f4908 '\\'
+  0x1003d1348 raw 0x80000003f3868 -> 0x1003f3868 '\\'
+  0x1003d1668 raw 0x80000003f4468 -> 0x1003f4468 '\\'
+  0x1003d1558 raw 0x80000003f4068 -> 0x1003f4068 '\\'
+  0x1003d1570 raw 0x80000003f40c8 -> 0x1003f40c8 '\\'
+  0x1003d1648 raw 0x80000003f43e8 -> 0x1003f43e8 '\\'
+  0x1003d1278 raw 0x0 -> ? None
+
+=== class walk ===
+
+=== isEntitled call-site inventory ===
+  0x10032a6bc: ['PerformMigrationXPC', ' enableTelemetry=YES ', '-[MobileActivationDaemon performMigrationWithCompletion:completion:]']
+  0x10032d5f0: ['CopyUCRTXPC']
+  0x10032dae4: ['CopyPCRTXPC']
+  0x10032fdc8: ['IssueClientCertificateLegacyXPC', '-[MobileActivationDaemon issueClientCertificateLegacy:WithCompletionBlock:]']
+  0x1003307b8: ['IssueClientCertificateXPC', ' enableTelemetry=YES ', '-[MobileActivationDaemon issueClientCertificateWithReferenceKey:options:completion:]']
+  0x1003308ac: ['-[MobileActivationDaemon issueClientCertificateWithReferenceKey:options:completion:]']
+  0x100330dec: ['CopyAttestationDictionaryXPC', '-[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:options:completion:]']
+  0x100330ee0: ['-[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:options:completion:]']
+  0x100331da8: ['CollectionPerformedXPC']
+  0x1003322e4: ['UpdateBasebandTicketXPC', ' enableTelemetry=YES ']
+  0x100334a08: ['CopyDCRTStateXPC']
+  0x100335118: ['IssueDCRTXPC', '-[MobileActivationDaemon issueDCRT:withCompletionBlock:]']
+  0x1003357f0: ['-[MobileActivationDaemon issueUCRT:withCompletionBlock:]']
+  0x100335d04: ['IssueCollectionXPC', ' enableTelemetry=YES ', '-[MobileActivationDaemon issueCollection:withCompletionBlock:]']
+  0x100336b98: ['CopyLegacyIdentityXPC']
+  0x1003373cc: ['DeleteLegacyIdentityXPC', '-[MobileActivationDaemon deleteLegacyDeviceIdentityWithCompletionBlock:]']
+  0x1003378a8: ['CopyUCRTVersionInfoXPC']
+  0x100337d14: ['CopySalvageStateXPC', 'UCRT salvage state requested by %{public}@']
+
+=== methlist mystery ===
+types@0x1003C8777: '@24@0:8@16'
+name@0x1003FE520 raw 0x80000003c72ec -> 0x1003c72ec 'stringWithUTF8StringData:'
+first-entry IMP: 0x10030be28

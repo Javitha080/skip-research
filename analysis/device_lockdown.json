@@ -1,0 +1,140 @@
+{
+  "ActivationState": "Unactivated",
+  "ActivationStateAcknowledged": false,
+  "BasebandActivationTicketVersion": "V2",
+  "BasebandCertId": <CERT_ID>,
+  "BasebandChipID": 938209,
+  "BasebandKeyHashInformation": {
+    "AKeyStatus": 2,
+    "SKeyHash": {
+      "$hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "SKeyStatus": 0
+  },
+  "BasebandMasterKeyHash": "1B41607650EBF11C6B39F41CB267DC64C121A9BCF44DBA5D28F55ACC86361BBA366554CD57B4C466055803E1EF81C870",
+  "BasebandRegionSKU": {
+    "$hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "BasebandSerialNumber": {
+    "$hex": "<CHIP_SERIAL>"
+  },
+  "BasebandStatus": "BBInfoAvailable",
+  "BasebandVersion": "8.10.01",
+  "BluetoothAddress": "<BLUETOOTH_ADDRESS>",
+  "BoardId": 12,
+  "BootSessionID": "<BOOT_SESSION_ID>",
+  "BrickState": true,
+  "BuildVersion": "24B156",
+  "CPUArchitecture": "arm64e",
+  "CarrierBundleInfoArray": [],
+  "CertID": <CERT_ID>,
+  "ChipID": 33025,
+  "ChipSerialNo": {
+    "$hex": "<CHIP_SERIAL>"
+  },
+  "DeviceClass": "iPhone",
+  "DeviceColor": "1",
+  "DeviceName": "iPhone",
+  "DieID": <ECID>,
+  "EthernetAddress": "<ETHERNET_ADDRESS>",
+  "FirmwareVersion": "mBoot-20457.42.5",
+  "FusingStatus": 3,
+  "HardwareModel": "D53gAP",
+  "HardwarePlatform": "t8101",
+  "HasSiDP": true,
+  "HostAttached": true,
+  "HumanReadableProductVersionString": "27.2.1",
+  "InternationalMobileEquipmentIdentity": "<IMEI>",
+  "InternationalMobileEquipmentIdentity2": "<IMEI2>",
+  "MLBSerialNumber": "<MLB_SERIAL>",
+  "MobileEquipmentIdentifier": "<MEID>",
+  "MobileSubscriberCountryCode": "",
+  "MobileSubscriberNetworkCode": "",
+  "ModelNumber": "MJNP3",
+  "NonVolatileRAM": {
+    "StartupMute": {
+      "$hex": "31"
+    },
+    "SystemAudioVolumeSaved": {
+      "$hex": "31"
+    },
+    "auto-boot": {
+      "$hex": "74727565"
+    },
+    "backlight-level": {
+      "$hex": "353938"
+    },
+    "backlight-nits": {
+      "$hex": "30783030353030303030"
+    },
+    "boot-args": "",
+    "bootdelay": {
+      "$hex": "30"
+    },
+    "fm-account-masked": {
+      "$hex": "6de280a2e280a2e280a2e280a2e280a24069636c6f75642e636f6d"
+    },
+    "fm-activation-locked": {
+      "$hex": "594553"
+    },
+    "fm-spkeys": {
+      "$hex": "62706c6973743030d601020304050607081112131451625176517051695173516c3341c6a51a29c95582d2090a0b1051315132d20c0d0e0f5173516c10601000d20c0d0e0f4f1039044eef77d3c71588fb61ffac4c61bd8d9127a6a1b1c2a4cbe89dc1dc3632523eabbf8fe20167a73e1a3e3e0a570503f69268c4c95907cd186510014f1020d2d0b31c5bb46152d6091fd3e032d17e87cad6bf5c00d639c227cee45ec7849f4f10102659f72b7c8a440bb845a05efd605db8081517191b1d1f212a2f3133383a3c3e40458183a600000000000001010000000000000015000000000000000000000000000000b9"
+    },
+    "fm-spstatus": {
+      "$hex": "594553"
+    },
+    "obliteration": {
+      "$hex": "4541435320446f6e652040313731303133353036322c2043616c6c65723a204e2f412c20526561736f6e3a20446973656d6261726b205b67463a203078303030303030303030303030303030305d"
+    },
+    "panicmedic-telemetry": {
+      "$hex": "2102010000000000e97f24d84b6206008f0de5d34b6206004101474001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "panicmedic-timestamps": {
+      "$hex": "303a36363234626433653564633434"
+    },
+    "usbcfwflasherResult": {
+      "$hex": "4e6f206572726f7273"
+    },
+    "user_language_enum": {
+      "$hex": "39"
+    }
+  },
+  "PairRecordProtectionClass": 4,
+  "PartitionType": "GUID_partition_scheme",
+  "PasswordProtected": false,
+  "PkHash": {
+    "$hex": "b87d05554b0994a844983d3962eac14a9178e83fadacd6a3b3e5f817b6ba0864e5e1ffe245cc1b88907d628b85364eb6"
+  },
+  "ProductName": "iPhone OS",
+  "ProductType": "iPhone13,2",
+  "ProductVersion": "27.2.1",
+  "ProductionSOC": true,
+  "ProtocolVersion": "2",
+  "ProximitySensorCalibration": {
+    "$hex": "7f7a000532001e00e7304341eb9b55420000c84268b10d410a736a420000164368b10d410a736a4200001643c0f5984254abd2c0b658b844495ab844e57bb944ae28b944f764c941e60ec741463bdb41828ce341000020428b1d134377a60a4200004842475cd443fdb9d3435973f145c1db804348e1d4600120181aad448a45cf39a843bfae5f450200000000000045"
+  },
+  "RegionInfo": "KH/A",
+  "SIMStatus": "kCTSIMSupportSIMStatusNotInserted",
+  "SIMTrayStatus": "kCTSIMSupportSIMTrayInsertedNoSIM",
+  "SerialNumber": "<DEVICE_SERIAL>",
+  "SoftwareBehavior": {
+    "$hex": "1d020000000000000000000000000000"
+  },
+  "SoftwareBundleVersion": "",
+  "SupportedDeviceFamilies": [
+    1
+  ],
+  "TelephonyCapability": true,
+  "TimeIntervalSince1970": 1797003371.226076,
+  "TimeZone": "US/Pacific",
+  "TimeZoneOffsetFromUTC": -28800.0,
+  "TrustedHostAttached": true,
+  "UniqueChipID": <ECID>,
+  "UniqueDeviceID": "<DEVICE_UDID>",
+  "UseRaptorCerts": true,
+  "Uses24HourClock": false,
+  "WiFiAddress": "<WIFI_ADDRESS>",
+  "WirelessBoardSerialNumber": "<WIRELESS_BOARD_SERIAL>",
+  "kCTPostponementInfoServiceProvisioningState": false,
+  "kCTPostponementStatus": "kCTPostponementStatusReady"
+}

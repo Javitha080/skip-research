@@ -1,0 +1,49 @@
+============================================================================
+analysis\kernelcache_release.bin
+-- activation-ish URLs (0) --
+-- apple hosts (2) --
+    panic.apple.com
+    www.apple.com
+-- interest strings (15) --
+    /Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.mobileactivationd
+    OMobileActivation
+    Setup service matching for %s (agent_mask 0x%llx)
+    ULogs/mobileactivationd
+    Zcom.apple.mobileactivationd
+    [/com.apple.mobileactivationd
+    ]logs/mobileactivationd_restore
+    ^tmp/com.apple.mobileactivationd
+    aCaches/com.apple.mobileactivationd
+    com.apple.mobileactivation_unittest_runner
+    com.apple.mobileactivationd
+    fm-activation-locked
+    gHTTPStorages/com.apple.mobileactivationd
+    mobileactivationd
+    setupServiceMatchCallbacks
+============================================================================
+analysis\update_ramdisk.bin
+-- activation-ish URLs (0) --
+-- apple hosts (2) --
+    developer.apple.com
+    www.apple.com
+-- interest strings (0) --
+============================================================================
+analysis\restore_ramdisk.bin
+-- activation-ish URLs (0) --
+-- apple hosts (3) --
+    developer.apple.com
+    ocsp.apple.com
+    www.apple.com
+-- interest strings (0) --
+============================================================================
+analysis\iboot.bin
+-- activation-ish URLs (0) --
+-- apple hosts (0) --
+-- interest strings (1) --
+    fm-activation-locked
+============================================================================
+analysis\ibec.bin
+-- activation-ish URLs (0) --
+-- apple hosts (0) --
+-- interest strings (1) --
+    fm-activation-locked

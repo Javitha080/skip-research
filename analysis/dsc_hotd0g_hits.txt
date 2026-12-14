@@ -1,0 +1,31 @@
+dyld_shared_cache_arm64e.01  com.apple.siri.VoiceShortcuts.xpc x1, PhotosFileProvider x6
+dyld_shared_cache_arm64e.03  PhotosFileProvider x1, startAccessingSecurityScopedResource x1
+dyld_shared_cache_arm64e.05  startAccessingSecurityScopedResource x1
+dyld_shared_cache_arm64e.07  PhotosFileProvider x2
+dyld_shared_cache_arm64e.11  PhotosFileProvider x2
+dyld_shared_cache_arm64e.13  com.apple.siri.VoiceShortcuts.xpc x1, PhotosFileProvider x11
+dyld_shared_cache_arm64e.21  PhotosFileProvider x4
+dyld_shared_cache_arm64e.30  startAccessingSecurityScopedResource x1
+dyld_shared_cache_arm64e.36  startAccessingSecurityScopedResource x1
+dyld_shared_cache_arm64e.42  startAccessingSecurityScopedResource x1
+dyld_shared_cache_arm64e.44  resolveBookmarkData x1, VCVoiceShortcutManagerAccessWrapper x22, com.apple.siri.VoiceShortcuts.xpc x1, resolveFilePath x2
+    [resolveBookmarkData] resolveBookmarkData:completion:]_block_invoke | -[VCVoiceShortcutManagerAccessWrapper resolveCrossDeviceItemID:completion:] | -[VCVoiceShortcutManagerAccessWrapper resolveCrossDeviceItemID:completion:]_block_invoke | v24@?0^{__CFURL=}8^{__CFError
+dyld_shared_cache_arm64e.50  PhotosFileProvider x1
+dyld_shared_cache_arm64e.52  PhotosFileProvider x1
+dyld_shared_cache_arm64e.73  resolveBookmarkData x4, PhotosFileProvider x1
+    [resolveBookmarkData] resolveBookmarkDataToURL:reply:] | -[BRCXPCRegularIPCsClient resolveBookmarkDataToURL:reply:]_block_invoke | -[BRCXPCRegularIPCsClient resolveBookmarkDataToURL:reply:]_block_invoke_2 | Not Entitled | v20@?0@"NSURL"8B16 | does not have | -[BRCXPCReg
+    [resolveBookmarkData] resolveBookmarkDataToURL:reply:]_block_invoke | -[BRCXPCRegularIPCsClient resolveBookmarkDataToURL:reply:]_block_invoke_2 | Not Entitled | v20@?0@"NSURL"8B16 | does not have | -[BRCXPCRegularIPCsClient getApplicationStatus:] | -[BRCXPCRegularIPCsCl
+    [resolveBookmarkData] resolveBookmarkDataToURL:reply:]_block_invoke_2 | Not Entitled | v20@?0@"NSURL"8B16 | does not have | -[BRCXPCRegularIPCsClient getApplicationStatus:] | -[BRCXPCRegularIPCsClient getApplicationStatus:]_block_invoke | -[BRCXPCRegularIPCsClient getAp
+    [resolveBookmarkData] resolveBookmarkDataToURL denied for %@: not entitled%@ | [DEBUG] %@ has access to %@%@ | [DEBUG] %@ %s access to %@%@ | [DEBUG] Unable to locate item with id %@%@ | [DEBUG] Got an error while computing the user visible url of %@ - %@%@ | [INFO] %@: r
+!! read fail in dyld_shared_cache_arm64e.symbols: StopIteration()
+
+== TOTALS ==
+  resolveBookmarkData                           5
+  allowFileBookmarksAccess                      0
+  VCVoiceShortcutManagerAccessWrapper           22
+  VCVoiceShortcutManagerXPCInterface            0
+  com.apple.siri.VoiceShortcuts.xpc             3
+  resolveFilePath                               2
+  PhotosFileProvider                            29
+  wf_fileIsWritable                             0
+  startAccessingSecurityScopedResource          5

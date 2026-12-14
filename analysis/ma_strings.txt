@@ -1,0 +1,911 @@
+C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\scripts\cert_dump.py:30: CryptographyDeprecationWarning: Parsed a serial number which wasn't positive (i.e., it was negative or zero), which is disallowed by RFC 5280. Loading this certificate will cause an exception in a future release of cryptography.
+  cert = x509.load_pem_x509_certificate(pem)
+C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\scripts\cert_dump.py:34: UserWarning: Attribute's length must be >= 1 and <= 64, but it was 80
+  subj = cert.subject.rfc4514_string()
+C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\scripts\cert_dump.py:35: UserWarning: Attribute's length must be >= 1 and <= 64, but it was 80
+  iss = cert.issuer.rfc4514_string()
+============================================================================
+analysis\rootfs_extract\usr\libexec\mobileactivationd 4676944 bytes
+-- embedded PEM certificates --
+  CERT[0] offset=3488032 analysis\extracted_certs\mobileactivationd_cert00_54aa7addb9b5.der
+        subject = ST=California,O=Apple Inc.,CN=Basic Attestation SEP App Dev Root CA - G1
+        issuer  = ST=California,O=Apple Inc.,CN=Basic Attestation SEP App Dev Root CA - G1
+        valid   = 2023-01-19 21:13:51+00:00 .. 2033-01-16 21:13:51+00:00  sha256=54aa7addb9b5edb452a7323f0266f62bf13a12f1d8e85eda6d435f16c97114cd
+  CERT[1] offset=3488780 analysis\extracted_certs\mobileactivationd_cert01_fc6f57cef865.der
+        subject = ST=California,O=Apple Inc.,CN=Basic Attestation VM Root CA - G1
+        issuer  = ST=California,O=Apple Inc.,CN=Basic Attestation VM Root CA - G1
+        valid   = 2022-11-17 19:24:46+00:00 .. 2047-11-17 00:00:00+00:00  sha256=fc6f57cef865f01266b585443f86d327c343b1b5534ff80f325b529ea66c9538
+  CERT[2] offset=3489868 analysis\extracted_certs\mobileactivationd_cert02_08387ea2a279.der
+        subject = CN=Apple iPhone Activation,OU=Apple iPhone,O=Apple Inc.,C=US
+        issuer  = CN=Apple iPhone Certification Authority,OU=Apple Certification Authority,O=Apple Inc.,C=US
+        valid   = 2007-04-16 22:55:02+00:00 .. 2014-04-16 22:55:02+00:00  sha256=08387ea2a27959d825ca0ca3e350b7a242b2549df64f6e79253788c936eb0c11
+  CERT[3] offset=3491116 analysis\extracted_certs\mobileactivationd_cert03_5ed9909f249f.der
+        subject = ST=California,O=Apple Inc.,CN=Basic Attestation SEP App Root CA - G1
+        issuer  = ST=California,O=Apple Inc.,CN=Basic Attestation SEP App Root CA - G1
+        valid   = 2022-09-12 17:59:34+00:00 .. 2047-09-12 00:00:00+00:00  sha256=5ed9909f249f27a7115152f7700ba12cad868f8d7fafbba3ba76263b289e9a87
+  CERT[4] offset=3491952 analysis\extracted_certs\mobileactivationd_cert04_10d3c867f0ae.der
+        subject = ST=California,O=Apple Inc.,CN=Basic Attestation System Root CA
+        issuer  = ST=California,O=Apple Inc.,CN=Basic Attestation System Root CA
+        valid   = 2017-04-20 00:22:09+00:00 .. 2032-03-22 00:00:00+00:00  sha256=10d3c867f0aefb2431a0a97a8818bd64f7f90ffe1194484fca97f0f29eca0047
+  CERT[5] offset=3492764 analysis\extracted_certs\mobileactivationd_cert05_94df8754433a.der
+        subject = ST=California,O=Apple Inc.,CN=UCRT Repair Signing Root CA - G1
+        issuer  = ST=California,O=Apple Inc.,CN=UCRT Repair Signing Root CA - G1
+        valid   = 2026-02-19 20:19:31+00:00 .. 2051-02-17 00:00:00+00:00  sha256=94df8754433a089ee9efc0e1fc43ad9d770dbec7d6e0b4f88edc71c741e45605
+  CERT[6] offset=3496276 analysis\extracted_certs\mobileactivationd_cert06_a37775132db5.der
+        subject = CN=[TEST] Apple iPhone Activation,OU=Apple iPhone,O=Apple Inc.,C=US
+        issuer  = CN=[TEST] Apple iPhone Certification Authority,OU=Apple Certification Authority,O=Apple Inc.,C=US
+        valid   = 2007-03-21 06:20:50+00:00 .. 2022-03-12 06:20:50+00:00  sha256=a37775132db58fe5c02a0623f045abed3444b21093d9063848c02c67ebef2908
+  CERT[7] offset=3497584 analysis\extracted_certs\mobileactivationd_cert07_fefdcc71ba19.der
+        subject = CN=FDR-CA1-ROOT-CM 86BD5BAECBA4D9EC4C7A9BFEFD3B7A14379A15E5FB3603BCE6905073EC060A3F,O=Apple Inc.,C=US
+        issuer  = CN=FDR-CA1-ROOT-CM 86BD5BAECBA4D9EC4C7A9BFEFD3B7A14379A15E5FB3603BCE6905073EC060A3F,O=Apple Inc.,C=US
+        valid   = 2014-06-11 21:08:39+00:00 .. 2044-06-11 21:08:39+00:00  sha256=fefdcc71ba194f3593b2d5d501f39129451fd1b9989086f3dc6d41c557d2ab3a
+  CERT[8] offset=3499688 analysis\extracted_certs\mobileactivationd_cert08_d1df8200f389.der
+        subject = ST=California,O=Apple Inc.,CN=SEP Root CA
+        issuer  = ST=California,O=Apple Inc.,CN=SEP Root CA
+        valid   = 2014-06-24 21:43:24+00:00 .. 2029-06-24 21:43:24+00:00  sha256=d1df8200f3894ee996f377df763b0a168fd96c58c03ec9b05fa56479c0e8c9e7
+  CERT[9] offset=3500432 analysis\extracted_certs\mobileactivationd_cert09_41fb43a213e1.der
+        subject = CN=Raptor,OU=ETS,O=Apple Inc.,L=Cupertino,ST=CA,C=US
+        issuer  = CN=Raptor,OU=ETS,O=Apple Inc.,L=Cupertino,ST=CA,C=US
+        valid   = 2011-06-23 19:05:43+00:00 .. 2019-09-09 19:05:43+00:00  sha256=41fb43a213e11a90a39549ace69fbc9c9465b5f6991c7d16563a4149c12e9510
+  CERT[10] offset=3501552 analysis\extracted_certs\mobileactivationd_cert10_7687ec65be55.der
+        subject = CN=UCRT Repair Signing Root CA G1 UAT,O=Apple Inc.,ST=California,C=US
+        issuer  = CN=UCRT Repair Signing Root CA G1 UAT,O=Apple Inc.,ST=California,C=US
+        valid   = 2026-02-15 21:03:38+00:00 .. 2051-02-09 21:03:38+00:00  sha256=7687ec65be556930b9b4cb91215c1b3f47a597a4331ed6231739ca1c33c0606c
+  CERT[11] offset=3502400 analysis\extracted_certs\mobileactivationd_cert11_03751c80fcbe.der
+        subject = ST=California,O=Apple Inc.,CN=Basic Attestation User Root CA
+        issuer  = ST=California,O=Apple Inc.,CN=Basic Attestation User Root CA
+        valid   = 2017-04-19 21:41:56+00:00 .. 2032-03-22 00:00:00+00:00  sha256=03751c80fcbe5819d170d267ce1ad6d094407c91d873d7a6562de3666d3594c6
+  CERT[12] offset=3506485 analysis\extracted_certs\mobileactivationd_cert12_e4e2936d3c07.der
+        subject = CN=Apple iPhone Certification Authority,OU=Apple Certification Authority,O=Apple Inc.,C=US
+        issuer  = CN=Apple Root CA,OU=Apple Certification Authority,O=Apple Inc.,C=US
+        valid   = 2007-04-12 17:43:28+00:00 .. 2022-04-12 17:43:28+00:00  sha256=e4e2936d3c076ec4aea8ac37277524950ca005894b39bba2d347fa33155ae5fa
+  CERT[13] offset=3507924 analysis\extracted_certs\mobileactivationd_cert13_d425e7235688.der
+        subject = CN=Raptor Device,OU=ETS,O=Apple Inc.,L=Cupertino,ST=CA,C=US
+        issuer  = CN=Raptor Device,OU=ETS,O=Apple Inc.,L=Cupertino,ST=CA,C=US
+        valid   = 2011-06-23 19:06:17+00:00 .. 2019-09-09 19:06:17+00:00  sha256=d425e7235688038a9e3f29d6576fe6a941940da551fdeecd0939d335d2e5d039
+  CERT[14] offset=3509072 analysis\extracted_certs\mobileactivationd_cert14_8213c55e2ad8.der
+        subject = ST=California,O=Apple\, Inc.,CN=img4 test secp384r1 Root Certificate Authority
+        issuer  = ST=California,O=Apple\, Inc.,CN=img4 test secp384r1 Root Certificate Authority
+        valid   = 2015-08-27 04:19:52+00:00 .. 2025-08-24 04:19:52+00:00  sha256=8213c55e2ad8002e1a8f5677f4fb5f5a85dd187d31bea82074a1198383f9af3c
+  CERT[15] offset=3509960 analysis\extracted_certs\mobileactivationd_cert15_7ab128577c7e.der
+        subject = ST=California,O=Apple Inc.,CN=TEST UCRT ATTESTATION ROOT CA
+        issuer  = ST=California,O=Apple Inc.,CN=TEST UCRT ATTESTATION ROOT CA
+        valid   = 2017-03-17 18:47:23+00:00 .. 2032-03-17 18:47:23+00:00  sha256=7ab128577c7e62e913f8e3fb2772cd56370c35543252fc82cf8df687362eef05
+  CERT[16] offset=3510752 analysis\extracted_certs\mobileactivationd_cert16_f1e72241db42.der
+        subject = ST=California,O=Apple Inc.,CN=ROOT VMHost DEV
+        issuer  = ST=California,O=Apple Inc.,CN=ROOT VMHost DEV
+        valid   = 2022-12-20 22:49:23+00:00 .. 2032-12-17 22:49:23+00:00  sha256=f1e72241db42e4e62d8d41bb2917600d4452e91726d024578018f27d5d87c4e0
+  CERT[17] offset=3511344 analysis\extracted_certs\mobileactivationd_cert17_4521c3b6c06d.der
+        subject = ST=California,O=Apple Inc.,CN=SEP Root CA (Local)
+        issuer  = ST=California,O=Apple Inc.,CN=SEP Root CA (Local)
+        valid   = 2016-04-22 22:18:39+00:00 .. 2026-04-20 22:18:39+00:00  sha256=4521c3b6c06d9eef737b8d8318edea92f7b64c69e4f9ab951214e9abd02bffa8
+  CERT[18] offset=3512000 analysis\extracted_certs\mobileactivationd_cert18_7ab128577c7e.der
+        subject = ST=California,O=Apple Inc.,CN=TEST UCRT ATTESTATION ROOT CA
+        issuer  = ST=California,O=Apple Inc.,CN=TEST UCRT ATTESTATION ROOT CA
+        valid   = 2017-03-17 18:47:23+00:00 .. 2032-03-17 18:47:23+00:00  sha256=7ab128577c7e62e913f8e3fb2772cd56370c35543252fc82cf8df687362eef05
+  CERT[19] offset=3512792 analysis\extracted_certs\mobileactivationd_cert19_57d1b9f20e2b.der
+        subject = CN=Test Root CA,OU=Testing,O=MobileActivation,L=Cupertino,ST=CA,C=US
+        issuer  = CN=Test Root CA,OU=Testing,O=MobileActivation,L=Cupertino,ST=CA,C=US
+        valid   = 2026-02-12 07:55:23+00:00 .. 2036-02-10 07:55:23+00:00  sha256=57d1b9f20e2b3c62996086628a53617dc76efc5fdaf49af6c0bddb7f52a3df72
+  CERT[20] offset=3513931 analysis\extracted_certs\mobileactivationd_cert20_76f27d00e133.der
+        subject = CN=Apple iPhone Device CA,OU=Apple iPhone,O=Apple Inc.,C=US
+        issuer  = CN=Apple iPhone Certification Authority,OU=Apple Certification Authority,O=Apple Inc.,C=US
+        valid   = 2007-04-16 22:54:46+00:00 .. 2014-04-16 22:54:46+00:00  sha256=76f27d00e1333bc88de0e2916c38c9a7f2b75774c25a794c092a80e3c4c66cce
+  CERT[21] offset=3515180 analysis\extracted_certs\mobileactivationd_cert21_cdeadba650af.der
+        subject = ST=California,O=Apple Inc.,CN=TEST SEP ROOT CA
+        issuer  = ST=California,O=Apple Inc.,CN=TEST SEP ROOT CA
+        valid   = 2017-03-17 17:48:30+00:00 .. 2032-03-17 17:48:30+00:00  sha256=cdeadba650af8240eac912fdfab33d895ad2d172bb39868ad6623ecb06af5d92
+  CERT[22] offset=3515984 analysis\extracted_certs\mobileactivationd_cert22_8d68ce03dd48.der
+        subject = CN=ucrt Vending Service,O=Apple Inc.,ST=California
+        issuer  = ST=California,O=Apple Inc.,CN=SEP Root CA (Local)
+        valid   = 2016-04-22 22:03:02+00:00 .. 2026-04-20 22:03:02+00:00  sha256=8d68ce03dd4843f35e3743a94641c0178193ea1c986919dddc967f58f03af693
+  CERT[23] offset=3516644 analysis\extracted_certs\mobileactivationd_cert23_7757b61f5be7.der
+        subject = ST=California,O=Apple Inc.,CN=Apple Accessory Root CA - 00000001
+        issuer  = ST=California,O=Apple Inc.,CN=Apple Accessory Root CA - 00000001
+        valid   = 2020-09-16 18:29:34+00:00 .. 2050-09-14 00:00:00+00:00  sha256=7757b61f5be7fc259cad89a59c1174b9a06234cbcb68dcd243de304d86753c00
+  CERT[24] offset=3520110 analysis\extracted_certs\mobileactivationd_cert24_7b8ec878ff3a.der
+        subject = CN=[TEST] Apple iPhone Device CA,OU=Apple iPhone,O=Apple Inc.,C=US
+        issuer  = CN=[TEST] Apple iPhone Certification Authority,OU=Apple Certification Authority,O=Apple Inc.,C=US
+        valid   = 2007-03-21 06:20:50+00:00 .. 2022-03-12 06:20:50+00:00  sha256=7b8ec878ff3acf61dde653772be732c597f46b9ca600c52cc125850203069796
+  CERT[25] offset=3521380 analysis\extracted_certs\mobileactivationd_cert25_cbcb453fc59c.der
+        subject = CN=FDRDC-UCRT-SUBCA,O=Apple Inc.,ST=California
+        issuer  = ST=California,O=Apple Inc.,CN=SEP Root CA
+        valid   = 2016-04-25 23:45:47+00:00 .. 2029-06-24 21:43:24+00:00  sha256=cbcb453fc59c36f7edef85c6cb2098bf61bc86d6c71c04c342898e4d8fa53e8d
+-- verify/trust strings (797) --
+                    URI:http://www.apple.com/appleca/iphone.crl
+                    URI:http://www.apple.com/appleca/root.crl
+    !com.apple.private.system-keychain
+    #Nonce
+    $MessageDigest
+    %com.apple.security.attestation.access
+    'Verify
+    )KEYCHAIN_LABEL
+    -[DeviceType device_supports_eda_certificates]
+    -[DeviceType device_supports_mfi_certificates]
+    -[MACollectionInterface collectSigningAttestation:]
+    -[MACollectionInterface signatureForData:error:]
+    -[MobileActivationDaemon activationNonce]
+    -[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:options:completion:]
+    -[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:options:completion:]_block_invoke
+    -[MobileActivationDaemon handleActivationInfoWithSession:activationSignature:completionBlock:]
+    -[MobileActivationDaemon issueClientCertificateLegacy:WithCompletionBlock:]
+    -[MobileActivationDaemon issueClientCertificateLegacy:WithCompletionBlock:]_block_invoke
+    -[MobileActivationDaemon issueClientCertificateWithReferenceKey:options:completion:]
+    -[MobileActivationDaemon recertNonce]
+    -[MobileActivationDaemon setActivationNonce:]
+    -[MobileActivationDaemon setRecertNonce:]
+    -[MobileActivationDaemon validateActivationDataSignature:activationSignature:withError:]
+    -[MobileActivationDaemon validateActivationDataSignature:activationSignature:withError:]_block_invoke
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(AppleAnchors.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(CMS.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(CTEvaluate.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(CTEvaluateBAA.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(CryptoUtils.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(DERUtils.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(X509Certificate.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(X509Chain.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(X509Policy.o)
+    /AppleInternal/Library/BuildRoots/4~CaRAugCYU0udK1rYwTetQsf5CXnYbvO5vlFHZaw/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.Internal.sdk/usr/local/lib/libCoreTrust.a(iCDPAnchors.o)
+    /Library/Caches/com.apple.xbs/1C26B970-54FA-4C2E-991E-77C9E466F67F/TemporaryDirectory.lilSiL/Sources/CoreTrust/Source/
+    /Library/Caches/com.apple.xbs/FBFAF710-ABDD-41D9-8F0C-D6B00ADF29F7/TemporaryDirectory.FMINUO/Binaries/MobileActivation/install/TempContent/Objects/MobileActivation.build/mobileactivationd.build/Objects-normal/arm64e/coretrust.o
+    /Library/Caches/com.apple.xbs/FBFAF710-ABDD-41D9-8F0C-D6B00ADF29F7/TemporaryDirectory.FMINUO/Binaries/MobileActivation/install/TempContent/Objects/MobileActivation.build/mobileactivationd.build/Objects-normal/arm64e/root_certificates.o
+    1LOCKDOWN_KEYCHAIN_GROUP
+    29:ECC signature verification failed: signature incorrect.
+    <key>com.apple.private.system-keychain</key>
+    <key>com.apple.security.attestation.access</key>
+    <key>keychain-access-groups</key>
+    >MOTE_POLICY_VOLUME_PATH
+    AKIDFromCertificate
+    AccountTokenCertificate
+    AccountTokenSignature
+    Activation record does not contain device certificate.
+    AndChain
+    Ap,RemotePolicyNonceHash
+    Apple Accessory Host Attestation Authority - 
+    AppleAnchors.c
+    AppleVirtualPlatformGuestHasHostKey
+    AppleVirtualPlatformHostCertificate
+    Attestation
+    AttestationData
+    AttestationKey
+    AttestationPublicKey
+    BAASignature
+    CERTIFICATE
+    CERTIFICATE REQUEST
+    CMS.c
+    CRTAttestation
+    CertChain
+    Certificate
+    Certificate is expired.
+    Certificate public key does not match RK public key.
+    Certificate public key does not match systemKey public key.
+    Certificate type (%d) is not supported on virtual machines.
+    Certificate type not supported on this platform: %@
+    Certificate:
+    CertificateDataBlob
+    CertificateInfoXML
+    CertificateOID
+    CertificateSet
+    CertsForPolicy
+    ChainAccessGroupsLockdownIdentities
+    CheckSignature
+    Client attestation requested by %@
+    ClientAttestationData
+    ClientAttestationPublicKey
+    ClientDirectAttestationCertificate
+    CopyAttestationDictionaryXPC
+    CopyVMHostCertificateRequest
+    Could not verify record with production certificates.
+    CreateVMHostKeyAttestationRequest
+    DCRTAttestation
+    DLSignatureCMS
+    DeleteDuplicateKeychainItems
+    DeleteLocalPolicy
+    DeviceAttestation
+    DeviceCertificate
+    DeviceLocalPolicyCertificate
+    Digest
+    DirectAttestationCertificate
+    DualSIMActivationPolicyCapable
+    DuplicateKeychainItems
+    EnhancedActivationValidationBootSessionUUID
+    EnhancedValidation
+    EnterpriseDeviceAttestation
+    Error setting low space io policy: %d (%s)
+    FIFactoryCertificatesMigrationCompleted
+    FactoryCertificates
+    Failed to add %@ to keychain: %d
+    Failed to add certificate (%@) to keychain: %d
+    Failed to add identity to keychain: %d
+    Failed to allocate sha1 digest memory.
+    Failed to attest %@ to %s.
+    Failed to attest RK to SIK.
+    Failed to attest UIK to SIK.
+    Failed to attest ref key to UIK.
+    Failed to attest ref key to systemKey (%d / %d).
+    Failed to attest ref key to systemKey.
+    Failed to collect signing key attestation.
+    Failed to compute activation signature: %ld
+    Failed to compute data signature.
+    Failed to compute fairplay activation signature: %ld
+    Failed to convert SecKey to data.
+    Failed to copy AVP host intermediate certificate.
+    Failed to copy AVP host leaf certificate.
+    Failed to copy SIK attestation key.
+    Failed to copy UCRT certificate data.
+    Failed to copy UIK attestation key.
+    Failed to copy UIK from keychain.
+    Failed to copy VM host certificate.
+    Failed to copy attestation key.
+    Failed to copy certificate (%@): %d
+    Failed to copy certificate data.
+    Failed to copy certificate from device identity.
+    Failed to copy certificate properties.
+    Failed to copy certificate validity date.
+    Failed to copy certificate.
+    Failed to copy keychain item %@: %d
+    Failed to copy salvage state from certificate.
+    Failed to create activation nonce.
+    Failed to create activation validation info.
+    Failed to create attestation.
+    Failed to create certificate from pem data.
+    Failed to create certificate request.
+    Failed to create certificate with cert data.
+    Failed to create certificate.
+    Failed to create identity from certificate/private key.
+    Failed to create intermediate certificate from data.
+    Failed to create intermediate certificate from pem data.
+    Failed to create leaf certificate from data.
+    Failed to create nonce.
+    Failed to create pem data for certificate.
+    Failed to create policy.
+    Failed to create reference key attestation (nonce: %@).
+    Failed to create reference key attestation.
+    Failed to create signature for data: %@
+    Failed to create test attestation.
+    Failed to create test signature.
+    Failed to create trust.
+    Failed to decode certificate: %d
+    Failed to decode certificates.
+    Failed to delete UIK from keychain.
+    Failed to delete duplicate certificate: %d
+    Failed to delete existing keychain item.
+    Failed to digest data.
+    Failed to encode RK attestation data.
+    Failed to encode activation signature.
+    Failed to encode certificate chain.
+    Failed to encode certificate public key as data.
+    Failed to encode signature.
+    Failed to encode the certificate request.
+    Failed to evaluate trust: %d (%@)
+    Failed to evaluate trust: 0x%08x
+    Failed to extract public key from certificate chain.
+    Failed to extract public key from production cert chain.
+    Failed to extract the public key from the factory cert chain.
+    Failed to generate certificate request.
+    Failed to get certificate from pem data.
+    Failed to load BAA root CA certificate.
+    Failed to load UCRT intermediate CA certificate.
+    Failed to load UCRT root CA certificate.
+    Failed to load activation certificate.
+    Failed to load collection library (verify this is a UI build).
+    Failed to load cryptex1 local policy.
+    Failed to load device CA certificate.
+    Failed to load iPhone CA certificate.
+    Failed to load or validate activation record.
+    Failed to migrate factory MFi certificates: %@
+    Failed to parse DCRT DER cert chain.
+    Failed to parse certificate chain from data.
+    Failed to parse certificate set: 0x%08x
+    Failed to query certificate device identifiers.
+    Failed to query certificate(s) from DER data.
+    Failed to query certificate(s) from pem data.
+    Failed to query duplicate certificate: %d
+    Failed to query keychain.
+    Failed to remove existing certificate (%@): %d
+    Failed to remove existing keychain item %@: %d
+    Failed to retrieve BAA certificates.
+    Failed to retrieve account token certificate from activation record.
+    Failed to retrieve account token signature from activation record.
+    Failed to retrieve certificate public key.
+    Failed to retrieve client certificate.
+    Failed to retrieve device certificate from activation record.
+    Failed to serialize cert chain.
+    Failed to serialize signature data.
+    Failed to set anchor certs.
+    Failed to set anchors.
+    Failed to set nonce.
+    Failed to store certificate.
+    Failed to store leaf/intermediate certificates.
+    Failed to trust.
+    Failed to update %@ in keychain: %d
+    Failed to validate %@.
+    Failed to validate OID %@.
+    Failed to validate OID(s): %@
+    Failed to validate UCRT with UIK.
+    Failed to validate UCRT.
+    Failed to validate activation record with factory certificates.
+    Failed to validate activation record with production certificates.
+    Failed to validate activation record.
+    Failed to verify %@.
+    Failed to verify BAA certificate chain.
+    Failed to verify BAA certificate.
+    Failed to verify MFi certificate.
+    Failed to verify UCRT with UIK pub key.
+    Failed to verify UCRT.
+    Failed to verify account token signature.
+    Failed to verify activation record certificate.
+    Failed to verify baa cert.
+    Failed to verify device certificate.
+    Failed to verify message signature (%@): %d
+    Failed to verify signature.
+    Failed verify activation record.
+    FairPlayCertChain
+    FairPlaySignature
+    HostIdentityCertificate
+    IDENTITY_KEYCHAIN_LABEL
+    IdentityAttestation
+    IdentitySignature
+    IgnoreExistingKeychainItems
+    IgnoreNetworkCertificateErrors
+    Invalid OID(s) for requested certificate type: %@
+    Invalid activation nonce.
+    Invalid activation signature
+    Invalid activation signature.
+    Invalid certificate type: %d
+    Invalid digest length.
+    Invalid nonce.
+    IssueClientCertificateLegacyXPC
+    IssueClientCertificateXPC
+    KIDFromCertificate
+    Keychain
+    KeychainAccessGroup
+    KeychainLabel
+    KfVcrL0BFnejYzBhMB0GA1UdDgQWBBTFrjb8IhN7kz3HMYTxcqKeXtGm5DAPBgNV
+    LegacyDeviceIdentityCertificateDataBlob
+    LocalPolicy
+    MFIFactoryCertificatesMigrationCompleted
+    MKEYCHAIN_LABEL
+    Migrating DCRT from the keychain.
+    Migrating UCRT from the keychain.
+    Missing RKPropertiesSignature.
+    Missing required OID for certificate type (%@): %@
+    NKEYCHAIN_LABEL
+    Nonce
+    Nonce is too big (> 32 bytes).
+    OFWzSdo0Ev/izPkuL/cH146YZS1UWZJI61mdvbvvxqqQaoTmviuMDqDoCZ7crLu3
+    ORRIES_MFI_KEYCHAIN_LABEL
+    Policy
+    PragueSignatureCMS
+    QACertificates
+    QValidAtTime
+    RGetCertificateUsingKeyIdentifier
+    RKAttestationData
+    RKAttestationPublicKey
+    RKPropertiesSignature
+    RKSignature
+    RParseCertificateSet
+    RResetChain
+    RequestedCertificateProperties
+    RequestedCertificatePropertyValues
+    SORIES_MFI_KEYCHAIN_GROUP
+    SPolicy
+    Signature
+    SkipCertificateValidation
+    SkipUCRTValidation
+    Successfully migrated DCRT from the keychain.
+    Successfully migrated UCRT from the keychain.
+    T@"NSString",&,N,V_activationNonce
+    T@"NSString",&,N,V_recertNonce
+    TB,R,N,V_device_supports_eda_certificates
+    TB,R,N,V_device_supports_mfi_certificates
+    T^{__SecKey={__CFRuntimeBase=QAQ}^{__SecKeyDescriptor}^v},R,V_signingKey
+    TrustKitTests-Runner
+    TrustedAccessoryTestRunner
+    TrustedAccessoryTool
+    UCRTValidation
+    UIKLegacyValidationCompleted
+    Unexpected activation record verification failure: %{public}@
+    UniqueDeviceCertificate
+    Unsupported key in activation record for requested validation type (factory): %@
+    UseEnhancedValidation
+    UseEnhancedValidationWithVersionCheck
+    UseFactoryCertificates
+    UseQACertificates
+    UseSystemKeychainSharediPadOnly
+    VMHostCertificateRequest
+    VMHostIdentityCertificate
+    VMHostKeySignatureRequest
+    VMIdentityAttestation
+    Validate
+    ValidateCriticalDcrtOIDs
+    ValidateOIK
+    ValidationCompleted
+    ValidationData
+    Verify
+    X-Apple-Signature
+    X509Certificate.c
+    X509Chain.c
+    X509Policy.c
+    ]ootCertificate
+    ^{__SecKey={__CFRuntimeBase=QAQ}^{__SecKeyDescriptor}^v}
+    ^{__SecKey={__CFRuntimeBase=QAQ}^{__SecKeyDescriptor}^v}16@0:8
+    _ACTIVATION_IDENTITY_KEYCHAIN_LABEL
+    _Bool gAppleVirtualPlatformGuestHasHostKey(void)
+    _CCDigest
+    _CMSAttributeParseAppleHashAgility
+    _CMSAttributeParseAppleHashAgilityV2
+    _CMSAttributeParseContentType
+    _CMSAttributeParseMessageDigest
+    _CMSAttributeParseSMIMECapabilities
+    _CMSAttributeParseSigningTime
+    _CMSBuildPath
+    _CMSGetCertificateUsingIssuerSerialNumber
+    _CMSParseContentInfoSignedData
+    _CMSParseContentInfoSignedDataWithOptions
+    _CMSParseEncapsulatedContent
+    _CMSParseImplicitCertificateSet
+    _CMSParseSignedData
+    _CMSParseSignerInfos
+    _CMSVerify
+    _CMSVerifyAndReturnSignedData
+    _CMSVerifySignedData
+    _CMSVerifySignedDataWithLeaf
+    _COREACCESORRIES_MFI_KEYCHAIN_LABEL
+    _COREACCESSORIES_MFI_KEYCHAIN_GROUP
+    _CTEvaluateCertsForPolicy
+    _CTEvaluateKDLSignatureCMS
+    _CTEvaluatePragueSignatureCMS
+    _CTGetAKIDFromCertificate
+    _CTGetSKIDFromCertificate
+    _CTOidAppleDeviceAttestationDeviceOSInformation
+    _CTOidAppleDeviceAttestationHardwareProperties
+    _CTOidAppleDeviceAttestationIdentity
+    _CTOidAppleDeviceAttestationKeyUsageProperties
+    _CTOidAppleDeviceAttestationNonce
+    _CTOidAppleHashAgility
+    _CTOidAppleHashAgilityV2
+    _CTOidItemAppleDeviceAttestationDeviceOSInformation
+    _CTOidItemAppleDeviceAttestationHardwareProperties
+    _CTOidItemAppleDeviceAttestationKeyUsageProperties
+    _CTOidItemAppleDeviceAttestationNonce
+    _CTOidMessageDigest
+    _CTParseCertificateSet
+    _CTVerifyAppleMarkerExtension
+    _CTVerifyHostname
+    _DCRT_KEYCHAIN_LABEL
+    _KNOWN_CA_CERTIFICATES
+    _LOCKDOWN_KEYCHAIN_GROUP
+    _MFi4AttestationCAName
+    _MFi4AttestationCAName_str
+    _NSURLAuthenticationMethodServerTrust
+    _OBJC_IVAR_$_DeviceType._device_supports_eda_certificates
+    _OBJC_IVAR_$_DeviceType._device_supports_mfi_certificates
+    _OBJC_IVAR_$_MobileActivationDaemon._activationNonce
+    _OBJC_IVAR_$_MobileActivationDaemon._recertNonce
+    _REMOTE_POLICY_VOLUME_PATH
+    _SecCertificateCopyCommonName
+    _SecCertificateCopyData
+    _SecCertificateCopyExtensionValue
+    _SecCertificateCopyIssuerSequence
+    _SecCertificateCopyKey
+    _SecCertificateCopyProperties
+    _SecCertificateCopySubjectSequence
+    _SecCertificateCreateWithData
+    _SecCertificateIsValid
+    _SecCertificateNotValidAfter
+    _SecCertificateNotValidBefore
+    _SecGenerateCertificateRequestWithParameters
+    _SecIdentityCopyCertificate
+    _SecKeyCopyAttributes
+    _SecKeyCopyExternalRepresentation
+    _SecKeyCopyPublicKey
+    _SecKeyCopySystemKey
+    _SecKeyCreateAttestation
+    _SecKeyCreateDuplicate
+    _SecKeyCreateRSAPublicKey
+    _SecKeyCreateRandomKey
+    _SecKeyCreateSignature
+    _SecKeyCreateWithData
+    _SecKeyGetBlockSize
+    _SecKeyRawSign
+    _SecKeySetParameter
+    _SecKeyVerifySignature
+    _SecPolicyCreateAppleFDRProvisioning
+    _SecPolicyCreateBasicX509
+    _SecPolicyCreateFactoryDeviceCertificate
+    _SecPolicyCreateiPhoneActivation
+    _SecPolicyCreateiPhoneDeviceCertificate
+    _SecTrustCopyFailureDescription
+    _SecTrustCopyPublicKey
+    _SecTrustCreateWithCertificates
+    _SecTrustEvaluate
+    _SecTrustSetAnchorCertificates
+    _UCRT_KEYCHAIN_LABEL
+    _UIK_KEYCHAIN_LABEL
+    _UIK_KEYCHAIN_LABEL_LEGACY
+    _X509CertificateCheckSignature
+    _X509CertificateCheckSignatureDigest
+    _X509CertificateCheckSignatureWithPublicKey
+    _X509CertificateGetNotAfter
+    _X509CertificateGetNotBefore
+    _X509CertificateIsValid
+    _X509CertificateParse
+    _X509CertificateParseGeneralNamesContent
+    _X509CertificateParseImplicit
+    _X509CertificateParseKey
+    _X509CertificateParseSPKI
+    _X509CertificateParseValidity
+    _X509CertificateParseWithExtension
+    _X509CertificateSubjectNameGetCommonName
+    _X509CertificateValidAtTime
+    _X509CertificateVerifyOnlyOneAppleExtension
+    _X509ChainBuildPath
+    _X509ChainBuildPathPartial
+    _X509ChainCheckPath
+    _X509ChainCheckPathWithOptions
+    _X509ChainGetAppleRootUsingKeyIdentifier
+    _X509ChainGetBAARootUsingKeyIdentifier
+    _X509ChainGetCertificateUsingKeyIdentifier
+    _X509ChainParseCertificateSet
+    _X509ChainResetChain
+    _X509ExtensionParseAppleExtension
+    _X509ExtensionParseAuthorityKeyIdentifier
+    _X509ExtensionParseBasicConstraints
+    _X509ExtensionParseCertifiedChipIntermediate
+    _X509ExtensionParseComponentAuth
+    _X509ExtensionParseDeviceAttestationIdentity
+    _X509ExtensionParseExtendedKeyUsage
+    _X509ExtensionParseGenericSSLMarker
+    _X509ExtensionParseKeyTransparencyLeaf
+    _X509ExtensionParseKeyUsage
+    _X509ExtensionParseMFI4Properties
+    _X509ExtensionParseMFISWAuth
+    _X509ExtensionParseServerAuthMarker
+    _X509ExtensionParseSubjectAltName
+    _X509ExtensionParseSubjectKeyIdentifier
+    _X509MatchSignatureAlgorithm
+    _X509PolicyACRT
+    _X509PolicyBAASepApp
+    _X509PolicyBAASystem
+    _X509PolicyBAAUser
+    _X509PolicyCheckForBlockedKeys
+    _X509PolicyICDPFederation
+    _X509PolicyMFi4Attestation
+    _X509PolicySEK
+    _X509PolicySatori
+    _X509PolicySavage
+    _X509PolicySensor
+    _X509PolicySetFlagsForCommonNames
+    _X509PolicySetFlagsForMFI
+    _X509PolicySetFlagsForRoots
+    _X509PolicySetFlagsForTestAnchor
+    _X509PolicyUcrt
+    _X509PolicyVLTile
+    _X509PolicyYonkers
+    _X509TimeConvert
+    ___75-[MobileActivationDaemon issueClientCertificateLegacy:WithCompletionBlock:]_block_invoke
+    ___75-[MobileActivationDaemon issueClientCertificateLegacy:WithCompletionBlock:]_block_invoke.370
+    ___84-[MobileActivationDaemon issueClientCertificateWithReferenceKey:options:completion:]_block_invoke
+    ___88-[MobileActivationDaemon validateActivationDataSignature:activationSignature:withError:]_block_invoke
+    ___90-[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:options:completion:]_block_invoke
+    ___90-[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:options:completion:]_block_invoke.401
+    ___94-[MobileActivationDaemon handleActivationInfoWithSession:activationSignature:completionBlock:]_block_invoke
+    ___94-[MobileActivationDaemon handleActivationInfoWithSession:activationSignature:completionBlock:]_block_invoke.363
+    ___94-[MobileActivationDaemon handleActivationInfoWithSession:activationSignature:completionBlock:]_block_invoke_2
+    ___der_key_op_system_key_attest
+    ___der_key_remote_session_signing_key_certificate
+    ___getAppleVirtualPlatformGuestHasHostKeySymbolLoc_block_invoke
+    ___getAppleVirtualPlatformHostCertificateClass_block_invoke
+    ___issueClientCertificateWithReferenceKey_block_invoke
+    ___issueClientCertificateWithReferenceKey_block_invoke.192
+    ___issueClientCertificateWithReferenceKey_block_invoke.311
+    ___issueClientCertificateWithReferenceKey_block_invoke_2
+    ___issueClientCertificateWithReferenceKey_block_invoke_3
+    ___issueClientCertificateWithReferenceKey_block_invoke_4
+    ___issueClientCertificateWithReferenceKey_block_invoke_4.cold.1
+    ___issueClientCertificateWithReferenceKey_block_invoke_4.cold.2
+    ___issueClientCertificateWithReferenceKey_block_invoke_4.cold.3
+    ___issueClientCertificateWithReferenceKey_block_invoke_4.cold.4
+    _activationNonce
+    _aks_system_key_attest
+    _ccdigest
+    _ccdigest_init
+    _ccdigest_update
+    _ccec_verify
+    _ccec_verify_composite
+    _cchybridsig_verify_prehashed_with_context
+    _ccrsa_verify_pkcs1v15_allowshortsigs
+    _certificatePublicKeyMatchesSystemPublicKey
+    _certificates
+    _copyRootCertificate
+    _copyRootCertificateAndTypeWithSubjectDN
+    _copy_device_certificate
+    _copy_keychain_data
+    _copy_keychain_data_attributes
+    _copy_keychain_item
+    _copy_trusted_local_policy_hash
+    _copy_uik_certificate_info
+    _delete_certificate
+    _delete_keychain_data
+    _delete_keychain_item
+    _der_key_op_system_key_attest
+    _der_key_remote_session_signing_key_certificate
+    _device_supports_eda_certificates
+    _device_supports_mfi_certificates
+    _digests
+    _evaluateAccessoryTrust
+    _evaluateAccessoryTrustWithCerts
+    _evaluateAppleSSLTrust
+    _evaluateBAATrust
+    _evaluateBAATrustWithCerts
+    _evaluateUCRTTrust
+    _evaluateUCRTTrustWithCerts
+    _find_digest
+    _find_digestOID_for_signingOID
+    _find_digest_by_type
+    _getAppleVirtualPlatformGuestHasHostKeySymbolLoc.ptr
+    _getAppleVirtualPlatformHostCertificateClass.softClass
+    _icdpFederationAnchors
+    _issueClientCertificateWithReferenceKey
+    _kMAAccountTokenCertificate
+    _kMAAccountTokenSignature
+    _kMAActivationTicketSignature
+    _kMABAASignature
+    _kMACertificateInfoXMLKey
+    _kMACopyVMHostCertificateRequest
+    _kMACreateVMHostKeySignatureRequest
+    _kMADeviceCertificate
+    _kMADeviceCertificateKey
+    _kMAEnhancedActivationValidationBootSessionUUID
+    _kMAEntitlementAttestation
+    _kMAEntitlementEnterpriseDeviceAttestation
+    _kMAEntitlementIgnoreNetworkCertificateErrors
+    _kMAEntitlementKeyChainAccessGroupsLockdownIdentities
+    _kMAEntitlementKeychainAccessGroups
+    _kMAFairplayCertChain
+    _kMAFairplaySignature
+    _kMAIdentitySignature
+    _kMALegacyDeviceIdentityCertificateDataBlob
+    _kMAMFIFactoryCertificatesMigrationCompleted
+    _kMAOptionsAttestationData
+    _kMAOptionsBAAClientAttestationData
+    _kMAOptionsBAAClientAttestationPublicKey
+    _kMAOptionsBAAClientDirectAttestationCertificate
+    _kMAOptionsBAADCRTAttestation
+    _kMAOptionsBAADeleteDuplicateKeychainItems
+    _kMAOptionsBAADeviceLocalPolicyCertificate
+    _kMAOptionsBAADirectAttestationCertificate
+    _kMAOptionsBAAIgnoreExistingKeychainItems
+    _kMAOptionsBAAKeychainAccessGroup
+    _kMAOptionsBAAKeychainLabel
+    _kMAOptionsBAALocalPolicy
+    _kMAOptionsBAAMFiPropertiesAttestationKeyByte
+    _kMAOptionsBAAMFiPropertiesAttestationKeyMask
+    _kMAOptionsBAAMatterSubjectDNAppleKeychain
+    _kMAOptionsBAANonce
+    _kMAOptionsBAAOIDEDAAttestationPublicKey
+    _kMAOptionsBAAOIDEDANonce
+    _kMAOptionsBAAOIDImageCertificateProperties
+    _kMAOptionsBAAOIDNonce
+    _kMAOptionsBAARKAttestationData
+    _kMAOptionsBAARKAttestationPublicKey
+    _kMAOptionsBAARKPropertiesSignature
+    _kMAOptionsBAASCRTAttestation
+    _kMAOptionsBAAVMHostIdentityCertificate
+    _kMAOptionsBAAVMIdentityAttestation
+    _kMAOptionsDeleteLocalPolicy
+    _kMAOptionsSDCRTAttestation
+    _kMAOptionsSkipCertificateValidation
+    _kMAOptionsUseSystemKeychainSharediPadOnly
+    _kMAOptionsValidateCriticalDcrtOIDs
+    _kMAOptionsValidateOIK
+    _kMARKSignature
+    _kMARemotePolicyNonceHash
+    _kMARequestedCertificateProperties
+    _kMARequestedCertificatePropertyValues
+    _kMASessionSignatureKey
+    _kMASessionSignaturePublicKey
+    _kMASessionSigningAttestation
+    _kMASkipUCRTValidation
+    _kMAUIKLegacyValidationCompleted
+    _kMAUniqueDeviceCertificate
+    _kMAUseEnhancedValidation
+    _kMAUseEnhancedValidationWithVersionCheck
+    _kMAUseFactoryCertificates
+    _kMAUseQACertificates
+    _kMAValidationData
+    _kSecAttrKeyTypeSecureEnclaveAnonymousAttestation
+    _kSecAttrKeyTypeSecureEnclaveAttestation
+    _kSecClassCertificate
+    _kSecKeyAlgorithmECDSASignatureMessageX962SHA256
+    _kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1
+    _kSecKeyParameterSETokenAttestationNonce
+    _kSecUseDataProtectionKeychain
+    _kSecUseSystemKeychain
+    _libaks_system_key_attest
+    _load_and_validate_activation_record
+    _load_certificate
+    _lockcrypto_copy_certificate_validity_date
+    _lockcrypto_digest_data
+    _lockcrypto_query_certificate_properties
+    _lockcrypto_query_certificate_properties.cold.1
+    _lockcrypto_verify
+    _lockcrypto_verify_device_cert
+    _lockcrypto_verify_factory_ucrt
+    _objc_msgSend$activationNonce
+    _objc_msgSend$collectSigningAttestation:
+    _objc_msgSend$credentialForTrust:
+    _objc_msgSend$device_supports_eda_certificates
+    _objc_msgSend$device_supports_mfi_certificates
+    _objc_msgSend$handleActivationInfoWithSession:activationSignature:completionBlock:
+    _objc_msgSend$initWithURL:cachePolicy:timeoutInterval:
+    _objc_msgSend$intermediateCertificate
+    _objc_msgSend$invalidateAndCancel
+    _objc_msgSend$leafCertificate
+    _objc_msgSend$serverTrust
+    _objc_msgSend$setActivationNonce:
+    _objc_msgSend$setCachePolicy:
+    _objc_msgSend$signatureForData:error:
+    _objc_msgSend$validateActivationDataSignature:activationSignature:withError:
+    _parseDERCertificatesFromChain
+    _pkcs7_data_oid
+    _pkcs7_data_oid_str
+    _pkcs7_signedData_oid
+    _pkcs7_signedData_oid_str
+    _recertNonce
+    _salvagedFlagSetInCertificate
+    _security_certificate_matches_key
+    _security_create_attestation
+    _security_create_system_key_attestation
+    _setiopolicy_np
+    _store_certificate
+    _store_keychain_data
+    _store_keychain_item
+    _store_pem_as_certificate
+    _update_certificate
+    _update_keychain_data
+    _update_keychain_item
+    _validateCertificateOID
+    _validateCertificateOIDArray
+    _validateOIDKeyUsageProperties
+    _validateOIDs
+    _validateSignatureEC
+    _validateSignaturePQCComposite
+    _validateSignatureRSA
+    _validateSignerInfo
+    _validateSignerInfoAndChain
+    _validate_ucrt_with_uik_pub_key_data
+    _verify_activation_record
+    _verify_activation_record_certificates
+    _verify_ucrt
+    _vm_copy_host_certificate
+    _vm_create_host_key_signature
+    activationNonce
+    alvagedFlagSetInCertificate
+    arseDERCertificatesFromChain
+    attest
+    attestation
+    ccessoryTrust
+    certificate
+    certificate-production-status
+    certificate-security-mode
+    certificatePublicKeyMatchesSystemPublicKey
+    certificate_info
+    chain
+    chainAccessGroups
+    chain_
+    chassisattestationnoded
+    collectSigningAttestation:
+    com.apple.security.attestation.access
+    componentattestationutil
+    copyAttestationDictionaryWithCompletionBlock:options:completion:
+    copyRootCertificate
+    copy_keychain_data
+    copy_keychain_data_attributes
+    copy_keychain_item
+    copy_splunk_activation_validation_info
+    copy_uik_certificate_info
+    coretrust.m
+    credentialForTrust:
+    dcrtAttestation
+    delete_certificate
+    delete_keychain_data
+    delete_keychain_item
+    dentitySignature
+    device_supports_eda_certificates
+    device_supports_mfi_certificates
+    eleteLocalPolicy
+    evaluateAccessoryTrust
+    evaluateAccessoryTrustWithCerts
+    evaluateAppleSSLTrust
+    evaluateBAATrust
+    evaluateBAATrustWithCerts
+    evaluateUCRTTrust
+    evaluateUCRTTrustWithCerts
+    fi_certificates
+    gnoreExistingKeychainItems
+    gtrusted_local_policy_hash
+    hancedActivationValidationBootSessionUUID
+    handleActivationInfoWithSession:activationSignature:completionBlock:
+    https://static.ips.apple.com/absinthe-cert/certificate.cer
+    iCDPAnchors.c
+    iceAttestation
+    ind_digest
+    ingAttestation
+    initWithURL:cachePolicy:timeoutInterval:
+    intermediateCertificate
+    invalidateAndCancel
+    irectAttestationCertificate
+    issueClientCertificateLegacy:WithCompletionBlock:
+    issueClientCertificateWithReferenceKey:options:completion:
+    issueClientCertificateWithReferenceKey_block_invoke
+    issueClientCertificateWithReferenceKey_block_invoke_2
+    issueClientCertificateWithReferenceKey_block_invoke_3
+    issueClientCertificateWithReferenceKey_block_invoke_4
+    keychain-access-groups
+    keychain-access-groups0-
+    keychain_
+    kipCertificateValidation
+    leafCertificate
+    libaks_system_key_attest
+    lientCertificateWithReferenceKey
+    load_and_validate_activation_record
+    load_certificate
+    lockcrypto_copy_certificate_validity_date
+    lockcrypto_digest_data
+    lockcrypto_query_certificate_properties
+    lockcrypto_verify
+    lockcrypto_verify_device_cert
+    lockcrypto_verify_factory_ucrt
+    mageCertificateProperties
+    motePolicyNonceHash
+    nd_validate_activation_record
+    nonce
+    opy_certificate_validity_date
+    opy_host_certificate
+    parseDERCertificatesFromChain
+    qkeychain_
+    query_certificate_properties
+    questedCertificatePropert
+    reate_host_key_signature
+    recertNonce
+    reda_certificates
+    requestBody->rkPropertiesSignature
+    root_certificates.m
+    scrtAttestation
+    sdcrtAttestation
+    security_certificate_matches_key
+    security_create_attestation
+    security_create_system_key_attestation
+    serverTrust
+    setActivationNonce:
+    setCachePolicy:
+    setRecertNonce:
+    signatureForData:error:
+    store_certificate
+    store_keychain_data
+    store_keychain_item
+    store_pem_as_certificate
+    system_key_attestation
+    tBAATrust
+    tppleSSLTrust
+    trusted-boot-policy-measurement
+    uUCRTTrust
+    update_certificate
+    update_keychain_data
+    update_keychain_item
+    validateActivationDataSignature:activationSignature:withError:
+    validateCertificateOID
+    validateCertificateOIDArray
+    validateOIDKeyUsageProperties
+    validate_ucrt_with_uik_pub_key_data
+    verify
+    verify_activation_record
+    verify_activation_record_certificates
+    verify_ucrt
+    viceLocalPolicyCertificate
+    vm_copy_host_certificate
+    vm_create_host_key_signature
+    ystemKeychainSharediPadOnly
+    {cdpFederationAnchors

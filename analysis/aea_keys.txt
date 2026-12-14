@@ -1,0 +1,32 @@
+
+========================================================================
+141-10105-224.dmg.aea 8455716864 bytes
+========================================================================
+profile=1 scrypt=0 auth_data=2168 bytes, 5 TLV keys
+   com.apple.wkms.url                 https://wkms.sd.apple.com
+   com.apple.wkms.auth-data           Co0DyQ0PMflk25y8oDhr6u+jQaVUS+l5N1mF5+W7wu7FkeFTscu21X5ZWYgJcQAz+GTvOqs/QdWyKJfD...
+   saksKey                            {"metadata": {"applicationId": "wkms", "environment": "prod", "auth-data": "Co0D...
+   com.apple.wkms.fcs-response        {"enc-request": "BDn3HtV0PdXCWX350E1HCXs060d4Ep+eTbHmpyHeFjM8YBRmjaP10omZ8ximkj2...
+   com.apple.wkms.fcs-key-url         https://wkms-public.apple.com/fcs-keys/11tfUMoAYkPM6-FAiRbw2npBze75dlq4YHZFWK2fx...
+enc=65B ct=48B
+HPKE[rfc9180] OK: shared=8f468c15ae56363488b7fe3741312cdf79736a6a12798fb1c108bbe4f4829c8f
+unwrapped 32 bytes: 1d04fccc547c98cc077e6d10aa84e41d410104a11d90faaa12bea1525cd68617
+root-header HMAC verify: PASS
+root header: file_size=9804185600 enc_size=8455716864 seg_size=1048576 segs/cluster=256 comp='e'(e) checksum=2
+
+========================================================================
+141-08646-234.dmg.aea 2415919104 bytes
+========================================================================
+profile=1 scrypt=0 auth_data=2176 bytes, 5 TLV keys
+   com.apple.wkms.url                 https://wkms.sd.apple.com
+   com.apple.wkms.auth-data           CpADnlMlW8ejG+/0p3LPO4Staxfb56117VesYJuaYWaX0JSsThlxrz+jjHalH8A/eRjGi8Px7AeNUhXg...
+   saksKey                            {"metadata": {"applicationId": "wkms", "environment": "prod", "auth-data": "CpAD...
+   com.apple.wkms.fcs-response        {"enc-request": "BNy5FRB6WLB29KsTsvZdCLgenkpTpteSVYa1LKEMbvPF+LsOwmmumAnF2iRaMDw...
+   com.apple.wkms.fcs-key-url         https://wkms-public.apple.com/fcs-keys/11tfUMoAYkPM6-FAiRbw2npBze75dlq4YHZFWK2fx...
+enc=65B ct=48B
+HPKE[rfc9180] OK: shared=a23f4459baf9f45e553b50d4ce4677fb5d93430efb441c41a9710c5f6e678eb7
+unwrapped 32 bytes: a6ebe41f3b7dbba9bb84f53b6d5f943a1bb1886b0746af4b9dbaa54caa0307d6
+root-header HMAC verify: PASS
+root header: file_size=6184501248 enc_size=2415919104 seg_size=1048576 segs/cluster=256 comp='e'(e) checksum=2
+
+saved aea_keys.pkl

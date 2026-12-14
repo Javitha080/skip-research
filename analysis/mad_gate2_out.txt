@@ -1,0 +1,222 @@
+=== entitlement per isEntitled site ===
+  0x10032a6bc PerformMigrationXPC                global=? -> None
+  0x10032d5f0 CopyUCRTXPC                        global=? -> None
+  0x10032dae4 CopyPCRTXPC                        global=? -> None
+  0x10032fdc8 IssueClientCertificateLegacyXPC    global=? -> None
+  0x1003307b8 IssueClientCertificateXPC          global=? -> None
+  0x1003308ac (inner issueClientCert)            global=0x1003d2070 -> '1.2.840.113635.100.10.1'
+  0x100330dec CopyAttestationDictionaryXPC       global=? -> None
+  0x100330ee0 (inner copyAttestation)            global=0x1003d2070 -> '1.2.840.113635.100.10.1'
+  0x100331da8 CollectionPerformedXPC             global=? -> None
+  0x1003322e4 UpdateBasebandTicketXPC            global=? -> None
+  0x100334a08 CopyDCRTStateXPC                   global=? -> None
+  0x100335118 IssueDCRTXPC                       global=? -> None
+  0x1003357f0 (issueUCRT)                        global=? -> None
+  0x100335d04 IssueCollectionXPC                 global=? -> None
+  0x100336b98 CopyLegacyIdentityXPC              global=? -> None
+  0x1003373cc DeleteLegacyIdentityXPC            global=? -> None
+  0x1003378a8 CopyUCRTVersionInfoXPC             global=? -> None
+  0x100337d14 CopySalvageStateXPC                global=? -> None
+
+=== xrefs to .spi global 0x1003d12c8 ===
+
+=== createActivationInfo dispatch fn ===
+fn start: 0x1002e55c0
+0x1002e55c0  pacibsp 
+0x1002e55c4  stp     x28, x27, [sp, #-0x60]!
+0x1002e55c8  stp     x26, x25, [sp, #0x10]
+0x1002e55cc  stp     x24, x23, [sp, #0x20]
+0x1002e55d0  stp     x22, x21, [sp, #0x30]
+0x1002e55d4  stp     x20, x19, [sp, #0x40]
+0x1002e55d8  stp     x29, x30, [sp, #0x50]
+0x1002e55dc  add     x29, sp, #0x50
+0x1002e55e0  sub     sp, sp, #0x2e0
+0x1002e55e4  str     x1, [sp, #0x30]
+0x1002e55e8  mov     x20, x0
+0x1002e55ec  adrp    x8, #0x1003fb000
+0x1002e55f0  ldr     x8, [x8, #0x4a8]
+0x1002e55f4  ldr     x8, [x8]
+0x1002e55f8  stur    x8, [x29, #-0x60]
+0x1002e55fc  stp     xzr, xzr, [x29, #-0x90]
+0x1002e5600  sub     x8, x29, #0xb8
+0x1002e5604  stp     xzr, x8, [x29, #-0xb8]
+0x1002e5608  adrp    x9, #0x100353000
+0x1002e560c  ldr     d0, [x9, #0x8c8]
+0x1002e5610  stur    d0, [x29, #-0xa8]
+0x1002e5614  add     x9, x8, #0x18
+0x1002e5618  adrp    x16, #0x1002e6000
+0x1002e561c  add     x16, x16, #0x538
+0x1002e5620  pacia   x16, x9
+0x1002e5624  stur    x16, [x29, #-0xa0]
+0x1002e5628  add     x8, x8, #0x20
+0x1002e562c  adrp    x16, #0x100006000
+0x1002e5630  add     x16, x16, #0x538
+0x1002e5634  pacia   x16, x8
+0x1002e5638  stur    x16, [x29, #-0x98]
+0x1002e563c  sub     x8, x29, #0xe8
+0x1002e5640  stp     xzr, x8, [x29, #-0xe8]
+0x1002e5644  stur    d0, [x29, #-0xd8]
+0x1002e5648  add     x9, x8, #0x18
+0x1002e564c  adrp    x16, #0x1002e6000
+0x1002e5650  add     x16, x16, #0x538
+0x1002e5654  pacia   x16, x9
+0x1002e5658  stur    x16, [x29, #-0xd0]
+0x1002e565c  add     x8, x8, #0x20
+0x1002e5660  adrp    x16, #0x100006000
+0x1002e5664  add     x16, x16, #0x538
+0x1002e5668  pacia   x16, x8
+0x1002e566c  stp     x16, xzr, [x29, #-0xc8]
+0x1002e5670  cbz     x2, #0x1002e56d8
+0x1002e5674  mov     x19, x2
+0x1002e5678  adrp    x2, #0x1003ee000
+0x1002e567c  add     x2, x2, #0xe8
+0x1002e5680  mov     x0, x19
+0x1002e5684  bl      #0x1003515a0
+0x1002e5688  mov     x29, x29
+0x1002e568c  bl      #0x10034f04c
+0x1002e5690  mov     x21, x0
+0x1002e5694  bl      #0x100002480
+0x1002e5698  mov     x29, x29
+0x1002e569c  bl      #0x10034f04c
+0x1002e56a0  cmp     x0, #0
+0x1002e56a4  cset    w22, eq
+0x1002e56a8  bl      #0x10034f00c
+0x1002e56ac  mov     x0, x21
+0x1002e56b0  bl      #0x10034f00c
+0x1002e56b4  tbnz    w22, #0, #0x1002e56d8
+0x1002e56b8  adrp    x1, #0x1003ee000
+0x1002e56bc  add     x1, x1, #0xe8
+0x1002e56c0  mov     x0, x19
+0x1002e56c4  bl      #0x10034e23c
+0x1002e56c8  mov     x29, x29
+0x1002e56cc  bl      #0x10034f04c
+0x1002e56d0  mov     x19, x0
+0x1002e56d4  b       #0x1002e56e0
+0x1002e56d8  adrp    x19, #0x1003ee000
+0x1002e56dc  add     x19, x19, #0xc8
+0x1002e56e0  ldr     x0, [x20, #0x20]
+0x1002e56e4  bl      #0x1003501c0
+0x1002e56e8  mov     x29, x29
+0x1002e56ec  bl      #0x10034f04c
+0x1002e56f0  mov     x21, x0
+0x1002e56f4  adrp    x8, #0x1003d1000
+0x1002e56f8  add     x8, x8, #0x830   ; 0x1003d1830 -> 'HostProcessName'
+0x1002e56fc  ldr     x2, [x8]
+0x1002e5700  mov     x1, #0
+0x1002e5704  str     x2, [sp, #0x10]
+0x1002e5708  mov     x3, x19
+0x1002e570c  mov     w4, #0
+0x1002e5710  bl      #0x1002e1788
+0x1002e5714  mov     x0, x21
+0x1002e5718  bl      #0x10034f00c
+0x1002e571c  sub     x1, x29, #0x88
+0x1002e5720  ldr     x0, [sp, #0x30]
+0x1002e5724  bl      #0x10034ee2c
+0x1002e5728  ldr     x8, [x20, #0x28]
+0x1002e572c  ldr     x8, [x8, #8]
+0x1002e5730  str     w0, [x8, #0x18]
+0x1002e5734  ldr     x8, [x20, #0x28]
+0x1002e5738  ldr     x8, [x8, #8]
+0x1002e573c  ldr     w8, [x8, #0x18]
+0x1002e5740  cbz     w8, #0x1002e58d8
+0x1002e5744  adrp    x8, #0x1003d1000
+0x1002e5748  add     x8, x8, #0x640   ; 0x1003d1640 -> 'Error'
+0x1002e574c  ldr     x1, [x8]
+0x1002e5750  ldur    x8, [x29, #-0xe0]
+0x1002e5754  add     x0, x8, #0x28
+0x1002e5758  bl      #0x10034f07c
+0x1002e575c  adrp    x8, #0x1003d1000
+0x1002e5760  add     x8, x8, #0x120   ; 0x1003d1120 -> 'com.apple.MobileActivation.ErrorDomain'
+0x1002e5764  ldr     x2, [x8]
+0x1002e5768  ldr     x8, [x20, #0x28]
+0x1002e576c  ldr     x8, [x8, #8]
+0x1002e5770  ldr     w8, [x8, #0x18]
+0x1002e5774  str     x8, [sp]
+0x1002e5778  adrp    x0, #0x1003b6000
+0x1002e577c  add     x0, x0, #0x299   ; 0x1003b6299 'init_lockdown_server_block_invoke'
+0x1002e5780  adrp    x5, #0x1003ee000
+0x1002e5784  add     x5, x5, #0x108
+0x1002e5788  mov     w1, #0x6c
+0x1002e578c  mov     x3, #-1
+0x1002e5790  mov     x4, #0
+0x1002e5794  bl      #0x100321bf8
+0x1002e5798  mov     x29, x29
+0x1002e579c  bl      #0x10034f04c
+0x1002e57a0  mov     x26, #0
+0x1002e57a4  mov     x27, #0
+0x1002e57a8  mov     x28, #0
+0x1002e57ac  mov     x23, #0
+0x1002e57b0  stp     xzr, xzr, [sp, #0x18]
+0x1002e57b4  mov     x25, #0
+0x1002e57b8  str     xzr, [sp, #0x28]
+0x1002e57bc  mov     x24, x25
+0x1002e57c0  ldur    x8, [x29, #-0xb0]
+0x1002e57c4  ldr     x25, [x8, #0x28]
+0x1002e57c8  str     x0, [x8, #0x28]
+0x1002e57cc  mov     x0, x25
+0x1002e57d0  bl      #0x10034f00c
+0x1002e57d4  ldur    x8, [x29, #-0xe0]
+0x1002e57d8  ldr     x2, [x8, #0x28]
+0x1002e57dc  ldur    x8, [x29, #-0xb0]
+0x1002e57e0  ldr     x3, [x8, #0x28]
+0x1002e57e4  ldr     x0, [sp, #0x30]
+0x1002e57e8  mov     x1, x19
+0x1002e57ec  bl      #0x1002e5240
+0x1002e57f0  mov     x22, #0
+0x1002e57f4  mov     x21, #0
+0x1002e57f8  ldr     x0, [x20, #0x20]
+0x1002e57fc  bl      #0x1003501c0
+0x1002e5800  mov     x29, x29
+0x1002e5804  bl      #0x10034f04c
+0x1002e5808  mov     x20, x0
+0x1002e580c  mov     x1, #0
+0x1002e5810  ldr     x2, [sp, #0x10]
+0x1002e5814  bl      #0x1002e1d78
+0x1002e5818  mov     x0, x20
+0x1002e581c  bl      #0x10034f00c
+0x1002e5820  sub     x0, x29, #0xe8
+0x1002e5824  mov     w1, #8
+0x1002e5828  bl      #0x10034e75c
+0x1002e582c  ldur    x0, [x29, #-0xc0]
+0x1002e5830  bl      #0x10034f00c
+0x1002e5834  sub     x0, x29, #0xb8
+0x1002e5838  mov     w1, #8
+0x1002e583c  bl      #0x10034e75c
+0x1002e5840  ldur    x0, [x29, #-0x90]
+0x1002e5844  bl      #0x10034f00c
+0x1002e5848  mov     x0, x24
+0x1002e584c  bl      #0x10034f00c
+0x1002e5850  ldr     x0, [sp, #0x18]
+0x1002e5854  bl      #0x10034f00c
+0x1002e5858  mov     x0, x22
+0x1002e585c  bl      #0x10034f00c
+0x1002e5860  mov     x0, x23
+0x1002e5864  bl      #0x10034f00c
+0x1002e5868  mov     x0, x28
+0x1002e586c  bl      #0x10034f00c
+0x1002e5870  mov     x0, x27
+0x1002e5874  bl      #0x10034f00c
+0x1002e5878  mov     x0, x21
+0x1002e587c  bl      #0x10034f00c
+0x1002e5880  mov     x0, x26
+0x1002e5884  bl      #0x10034f00c
+0x1002e5888  mov     x0, x19
+0x1002e588c  bl      #0x10034f00c
+0x1002e5890  ldr     x0, [sp, #0x28]
+0x1002e5894  bl      #0x10034f00c
+0x1002e5898  ldr     x0, [sp, #0x20]
+0x1002e589c  bl      #0x10034f00c
+0x1002e58a0  ldur    x8, [x29, #-0x60]
+0x1002e58a4  adrp    x9, #0x1003fb000
+0x1002e58a8  ldr     x9, [x9, #0x4a8]
+0x1002e58ac  ldr     x9, [x9]
+0x1002e58b0  cmp     x9, x8
+0x1002e58b4  b.ne    #0x1002e6508
+0x1002e58b8  add     sp, sp, #0x2e0
+0x1002e58bc  ldp     x29, x30, [sp, #0x50]
+0x1002e58c0  ldp     x20, x19, [sp, #0x40]
+0x1002e58c4  ldp     x22, x21, [sp, #0x30]
+0x1002e58c8  ldp     x24, x23, [sp, #0x20]
+0x1002e58cc  ldp     x26, x25, [sp, #0x10]
+0x1002e58d0  ldp     x28, x27, [sp], #0x60
+0x1002e58d4  retab   

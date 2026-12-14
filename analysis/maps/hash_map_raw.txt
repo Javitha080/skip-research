@@ -1,0 +1,148 @@
+
+==============================================================================
+A. BuildManifest component Digest algorithm identification
+==============================================================================
+iBoot          path=Firmware/all_flash/iBoot.d53g.RELEASE.im4p  file=1075669 bytes  Digest len=48
+    MATCH: whole file == Manifest[iBoot].Digest using SHA-384
+LLB            path=Firmware/all_flash/LLB.d53g.RELEASE.im4p  file=1075669 bytes  Digest len=48
+    MATCH: whole file == Manifest[LLB].Digest using SHA-384
+iBSS           path=Firmware/dfu/iBSS.d53g.RELEASE.im4p  file=1075669 bytes  Digest len=48
+    MATCH: whole file == Manifest[iBSS].Digest using SHA-384
+iBEC           path=Firmware/dfu/iBEC.d53g.RELEASE.im4p  file=1075669 bytes  Digest len=48
+    MATCH: whole file == Manifest[iBEC].Digest using SHA-384
+KernelCache    path=kernelcache.release.iphone13  file=21122469 bytes  Digest len=48
+    MATCH: whole file == Manifest[KernelCache].Digest using SHA-384
+DeviceTree     path=Firmware/all_flash/DeviceTree.d53gap.im4p  file=50345 bytes  Digest len=48
+    MATCH: whole file == Manifest[DeviceTree].Digest using SHA-384
+BatteryFull    path=Firmware/all_flash/batteryfull@2532~iphone.im4p  file=182520 bytes  Digest len=48
+    decompress failed: Payload is not compressed.
+    MATCH: whole file == Manifest[BatteryFull].Digest using SHA-384
+
+Digest byte-length histogram across identity 0 manifest (95 components): {48: 59, 32: 30}
+Components with 32-byte (SHA-256-size) digests:
+    BMU,DigestMap                      Firmware/Veridian/X1653/DigestMap.der
+    BMU,FirmwareMap                    Firmware/Veridian/X1653/FirmwareMap.plist
+    Savage,B0-Dev-Patch                Firmware/Savage/Savage.B0-Dev.fw
+    Savage,B0-Dev-PatchVT              Firmware/Savage/Savage.B0-Dev.vt.fw
+    Savage,B0-Prod-Patch               Firmware/Savage/Savage.B0-Prod.fw
+    Savage,B0-Prod-PatchVT             Firmware/Savage/Savage.B0-Prod.vt.fw
+    Savage,B2-Dev-Patch                Firmware/Savage/Savage.B2-Dev.fw
+    Savage,B2-Dev-PatchVT              Firmware/Savage/Savage.B2-Dev.vt.fw
+    Savage,B2-Prod-Patch               Firmware/Savage/Savage.B2-Prod.fw
+    Savage,B2-Prod-PatchVT             Firmware/Savage/Savage.B2-Prod.vt.fw
+    Savage,BA-Dev-Patch                Firmware/Savage/Savage.BA-Dev.fw
+    Savage,BA-Prod-Patch               Firmware/Savage/Savage.BA-Prod.fw
+    Savage,BE-Dev-Patch                Firmware/Savage/Savage.BE-Dev.fw
+    Savage,BE-Prod-Patch               Firmware/Savage/Savage.BE-Prod.fw
+    Savage,BF-Dev-Patch                Firmware/Savage/Savage.BF-Dev.fw
+    Savage,BF-Prod-Patch               Firmware/Savage/Savage.BF-Prod.fw
+    Yonkers,SysTopPatch0               Firmware/Yonkers/Yonkers,SysTopPatch0
+    Yonkers,SysTopPatch1               Firmware/Yonkers/Yonkers,SysTopPatch1
+    Yonkers,SysTopPatch2               Firmware/Yonkers/Yonkers,SysTopPatch0
+    Yonkers,SysTopPatch3               Firmware/Yonkers/Yonkers,SysTopPatch1
+    Yonkers,SysTopPatch4               Firmware/Yonkers/Yonkers,SysTopPatch0
+    Yonkers,SysTopPatch5               Firmware/Yonkers/Yonkers,SysTopPatch1
+    Yonkers,SysTopPatch6               Firmware/Yonkers/Yonkers,SysTopPatch0
+    Yonkers,SysTopPatch7               Firmware/Yonkers/Yonkers,SysTopPatch1
+    Yonkers,SysTopPatch8               Firmware/Yonkers/Yonkers,SysTopPatch8
+    Yonkers,SysTopPatch9               Firmware/Yonkers/Yonkers,SysTopPatch9
+    Yonkers,SysTopPatchA               Firmware/Yonkers/Yonkers,SysTopPatch8
+    Yonkers,SysTopPatchB               Firmware/Yonkers/Yonkers,SysTopPatch9
+    eUICC,Gold                         Firmware/vinyl_06.vnlfw
+    eUICC,Main                         Firmware/vinyl_06.vnlfw
+
+Re-testing three 32-byte-digest components that have local files:
+BMU,DigestMap  path=Firmware/Veridian/X1653/DigestMap.der  file=672 bytes  Digest len=32
+    IM4P parse failed: Expected data: string, got: 5831363533
+    MATCH: whole file == Manifest[BMU,DigestMap].Digest using SHA-256
+BMU,FirmwareMap path=Firmware/Veridian/X1653/FirmwareMap.plist  file=274715 bytes  Digest len=32
+    IM4P parse failed: Expected tag of type Sequence, got Universal 
+    MATCH: whole file == Manifest[BMU,FirmwareMap].Digest using SHA-256
+Savage,B0-Dev-Patch path=Firmware/Savage/Savage.B0-Dev.fw  file=1666 bytes  Digest len=32
+    IM4P parse failed: Expected tag of type Sequence, got ObjectIdentifier
+    MATCH: whole file == Manifest[Savage,B0-Dev-Patch].Digest using SHA-256
+
+==============================================================================
+B. root_hash / trustcache containers (IM4P facts)
+==============================================================================
+141-08646-234.dmg.aea.root_hash        file=    229 B  IM4P fourcc=cssy  payload=208 B  enc=False comp=0  head=020000000000000001000000
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-08646-234.dmg.aea.trustcache       file=   3191 B  IM4P fourcc=trcs  payload=3168 B  enc=False comp=0  head=02000000f55c3e029a6349a0
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-08824-252.dmg.root_hash            file=    229 B  IM4P fourcc=casy  payload=208 B  enc=False comp=0  head=020000000000000001000000
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-08824-252.dmg.trustcache           file=    863 B  IM4P fourcc=trca  payload=840 B  enc=False comp=0  head=02000000abd3f97ba3534b4b
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-09491-250.dmg.trustcache           file=   8363 B  IM4P fourcc=rtsc  payload=8340 B  enc=False comp=0  head=010000003f701e6dc973447b
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-10105-224.dmg.aea.root_hash        file=    229 B  IM4P fourcc=isys  payload=208 B  enc=False comp=0  head=020000000000000001000000
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-10105-224.dmg.aea.trustcache       file=  91489 B  IM4P fourcc=trst  payload=91464 B  enc=False comp=0  head=0200000081a54141230b4732
+                                         IMG4 wrapper (IM4M signature) present in file: False
+141-10399-248.dmg.trustcache           file=   8209 B  IM4P fourcc=rtsc  payload=8186 B  enc=False comp=0  head=01000000e25ddf186b2c4d9b
+                                         IMG4 wrapper (IM4M signature) present in file: False
+
+Note: `isys` = APFS system-volume root hash; `cssy`/`casy` = cryptex/other volume root hash; `trst`/`trcs`/`trca` = trust cache; `rtsc` = restore trust cache. Payload header starts 02 00 00 00 ... (hashed-tree root + counters).
+
+==============================================================================
+C. Code signature of mobileactivationd
+==============================================================================
+analysis\rootfs_extract\usr\libexec\mobileactivationd (4676944 bytes)
+  Mach-O magic=cffaedfe ncmds=42 sizeofcmds=5864 header=32
+  LC_CODE_SIGNATURE dataoff=4617536 datasize=59408
+    SuperBlob(0xfade0cc0) magic=0xfade0cc0 length=41398 count=5
+      index[0] type=0x0      (CodeDirectory     ) off=52 blobmagic=0xfade0c02 bloblen=36436
+        CodeDirectory magic=0xfade0c02 (0xfade0c02) version=0x20400 flags=0x2
+          hashType=2 -> SHA-256   hashSize=32   nCodeSlots=1128 codeLimit=4617536 nSpecialSlots=7
+          identifier='com.apple.mobileactivationd'  platform=0 pageSize=12
+      index[1] type=0x2      (Requirements      ) off=36488 blobmagic=0xfade0c01 bloblen=12
+        Requirements blob magic=0xfade0c01 len=12 count=0
+      index[2] type=0x5      (Entitlements      ) off=36500 blobmagic=0xfade7171 bloblen=3025
+        entitlements head: b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN'
+      index[3] type=0x7      (EntitlementsDER   ) off=39525 blobmagic=0xfade7172 bloblen=1865
+        entitlements head: b'p\x82\x07=\x02\x01\x01\xb0\x82\x0760\x1c\x0c\x17FairPlay-Classic-Client\x01\x01\xff0\x17\x0c\nabs-client\x0c\t5841962990V\x0c!com.apple.CommCenter'
+      index[4] type=0x10000  (Signature (CMS)   ) off=41390 blobmagic=0xfade0b01 bloblen=8
+        CMS/PKCS#7 body 0 bytes, OIDs found: {}
+      -- special-slot digest verification (CD hashType=2 SHA-256) --
+        slot 0x2   Requirements       digest(SHA-256)=987920904eab650e75788c054aa0b052... special-slot -2
+        slot 0x5   Entitlements       digest(SHA-256)=a4a8948dce1e31278cf13fd04a3ade47... special-slot -5
+        slot 0x7   EntitlementsDER    digest(SHA-256)=155c0ec76f499947af2b9eb08340e6a2... special-slot -7
+        slot 0x10000 Signature (CMS)    digest(SHA-256)=e6c83bc98a10348492c7d4d2378a5457... special-slot -NOT FOUND
+        CDHash candidate (SHA-1 of CodeDirectory) = a9052b9c0b400fd00b00b1a9af018e34cc848430
+        CDHash candidate (SHA-256 of CodeDirectory) = ece2c3a3f520305a5d29792960f1312b5ecc1433acfbed893912b0fe12ffd9d4
+
+analysis\rootfs_extract\usr\libexec\lockdownd
+  Mach-O magic=cffaedfe ncmds=60 sizeofcmds=7200 header=32
+  LC_CODE_SIGNATURE dataoff=932592 datasize=36336
+    SuperBlob(0xfade0cc0) magic=0xfade0cc0 length=18334 count=5
+      index[0] type=0x0      (CodeDirectory     ) off=52 blobmagic=0xfade0c02 bloblen=7628
+        CodeDirectory magic=0xfade0c02 (0xfade0c02) version=0x20400 flags=0x2
+          hashType=2 -> SHA-256   hashSize=32   nCodeSlots=228 codeLimit=932592 nSpecialSlots=7
+          identifier='com.apple.lockdownd'  platform=0 pageSize=12
+      index[1] type=0x2      (Requirements      ) off=7680 blobmagic=0xfade0c01 bloblen=12
+        Requirements blob magic=0xfade0c01 len=12 count=0
+      index[2] type=0x5      (Entitlements      ) off=7692 blobmagic=0xfade7171 bloblen=6422
+        entitlements head: b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN'
+      index[3] type=0x7      (EntitlementsDER   ) off=14114 blobmagic=0xfade7172 bloblen=4212
+        entitlements head: b'p\x82\x10h\x02\x01\x01\xb0\x82\x10a04\x0c\x16application-identifier\x0c\x1acom.apple.mobile.lockdownd04\x0c!com.apple.CommCenter.'
+      index[4] type=0x10000  (Signature (CMS)   ) off=18326 blobmagic=0xfade0b01 bloblen=8
+        CMS/PKCS#7 body 0 bytes, OIDs found: {}
+      -- special-slot digest verification (CD hashType=2 SHA-256) --
+        slot 0x2   Requirements       digest(SHA-256)=987920904eab650e75788c054aa0b052... special-slot -2
+        slot 0x5   Entitlements       digest(SHA-256)=1d31ae006b83e8610727183263505fe5... special-slot -5
+        slot 0x7   EntitlementsDER    digest(SHA-256)=bff236558e3d3245001d61d0e868b05d... special-slot -7
+        slot 0x10000 Signature (CMS)    digest(SHA-256)=e6c83bc98a10348492c7d4d2378a5457... special-slot -NOT FOUND
+        CDHash candidate (SHA-1 of CodeDirectory) = de8ef1bf7a63112d8355287a0ee911b285590481
+        CDHash candidate (SHA-256 of CodeDirectory) = 2ea062e7342c5cec14ff0fffacac50578a8f147d2a96db93d8bb1e4fe81adf91
+
+==============================================================================
+D. BbActivationManifestKeyHash brute-force attempt
+==============================================================================
+BbActivationManifestKeyHash      = 48 bytes: 1b41607650ebf11c6b39f41cb267dc64c121a9bcf44dba5d28f55acc86361bba366554cd57b4c466055803e1ef81c870
+BbProvisioningManifestKeyHash    = 48 bytes: 238c5118db979840969fb4dba3ab2db336adcb9eca3ea07ba7cd9d91c4bb18878dd7361570f6f10c1629e2a30e1df392
+BbFDRSecurityKeyHash             = 0 bytes: b''
+baseband file: Firmware/Mav20-8.10.01.Release.bbfw (79235709 bytes, magic=b'PK\x03\x04')
+
+candidate input                                result
+  NO MATCH: 32 candidate inputs x 8 digests x 2 targets.
+  (expected result: BbActivationManifestKeyHash is a hash of a baseband PROVISIONING public key held in Apple/baseband-factory infrastructure, not a hash of any file shipped in the IPSW.)

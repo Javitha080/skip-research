@@ -1,0 +1,302 @@
+
+=== 0x100330dc0..0x100330f40 (CopyAttestationDictionaryXPC gate + inner) ===
+0x100330dc0  adrp    x2, #0x1003f7000
+0x100330dc4  add     x2, x2, #0xa28
+0x100330dc8  mov     w1, #1
+0x100330dcc  bl      #0x1002d7aec
+0x100330dd0  cbz     x19, #0x100330f6c
+0x100330dd4  cbz     x22, #0x100330f6c
+0x100330dd8  adrp    x8, #0x1003d1000
+0x100330ddc  add     x8, x8, #0x2c8   ; 0x1003d12c8 -> 'com.apple.mobileactivationd.spi'
+0x100330de0  ldr     x24, [x8]
+0x100330de4  mov     x0, x23
+0x100330de8  mov     x2, x24
+0x100330dec  bl      #0x100350e20
+0x100330df0  tbz     w0, #0, #0x100330fbc
+0x100330df4  mov     x0, x23
+0x100330df8  bl      #0x1003501c0
+0x100330dfc  mov     x29, x29
+0x100330e00  bl      #0x10034f04c
+0x100330e04  mov     x24, x0
+0x100330e08  bl      #0x100002290
+0x100330e0c  mov     x25, x0
+0x100330e10  mov     x0, x24
+0x100330e14  bl      #0x10034f00c
+0x100330e18  tbz     w25, #0, #0x1003310f4
+0x100330e1c  cbz     x20, #0x1003311e4
+0x100330e20  adrp    x8, #0x1003d1000
+0x100330e24  add     x8, x8, #0xee8   ; 0x1003d1ee8 -> 'OIDSToInclude'
+0x100330e28  ldr     x25, [x8]
+0x100330e2c  mov     x0, x20
+0x100330e30  mov     x2, x25
+0x100330e34  bl      #0x1003515a0
+0x100330e38  mov     x29, x29
+0x100330e3c  bl      #0x10034f04c
+0x100330e40  mov     x24, x0
+0x100330e44  bl      #0x10033a17c
+0x100330e48  mov     x29, x29
+0x100330e4c  bl      #0x10034f04c
+0x100330e50  mov     x26, x0
+0x100330e54  bl      #0x10034f00c
+0x100330e58  mov     x0, x24
+0x100330e5c  bl      #0x10034f00c
+0x100330e60  cbz     x26, #0x100331174
+0x100330e64  mov     x0, x20
+0x100330e68  mov     x2, x25
+0x100330e6c  bl      #0x1003515a0
+0x100330e70  mov     x29, x29
+0x100330e74  bl      #0x10034f04c
+0x100330e78  mov     x24, x0
+0x100330e7c  adrp    x8, #0x1003d2000
+0x100330e80  add     x8, x8, #0x70   ; 0x1003d2070 -> '1.2.840.113635.100.10.1'
+0x100330e84  ldr     x2, [x8]
+0x100330e88  bl      #0x10034fd00
+0x100330e8c  tbnz    w0, #0, #0x100330ec4
+0x100330e90  mov     x0, x20
+0x100330e94  mov     x2, x25
+0x100330e98  bl      #0x1003515a0
+0x100330e9c  mov     x29, x29
+0x100330ea0  bl      #0x10034f04c
+0x100330ea4  mov     x26, x0
+0x100330ea8  adrp    x8, #0x1003d2000
+0x100330eac  add     x8, x8, #0x80   ; 0x1003d2080 -> '1.2.840.113635.100.8.1'
+0x100330eb0  ldr     x2, [x8]
+0x100330eb4  bl      #0x10034fd00
+0x100330eb8  cbz     w0, #0x10033112c
+0x100330ebc  mov     x0, x26
+0x100330ec0  bl      #0x10034f00c
+0x100330ec4  mov     x0, x24
+0x100330ec8  bl      #0x10034f00c
+0x100330ecc  adrp    x8, #0x1003d1000
+0x100330ed0  add     x8, x8, #0x2d8   ; 0x1003d12d8 -> 'com.apple.mobileactivationd.device-identifiers'
+0x100330ed4  ldr     x24, [x8]
+0x100330ed8  mov     x0, x23
+0x100330edc  mov     x2, x24
+0x100330ee0  bl      #0x100350e20
+0x100330ee4  tbnz    w0, #0, #0x100331174
+0x100330ee8  stur    x24, [x29, #-0x80]
+0x100330eec  adrp    x8, #0x1003fb000
+0x100330ef0  ldr     x8, [x8, #0x198]
+0x100330ef4  stur    x8, [x29, #-0x78]
+0x100330ef8  adrp    x8, #0x1003fb000
+0x100330efc  ldr     x0, [x8, #0x138]
+0x100330f00  sub     x2, x29, #0x78
+0x100330f04  sub     x3, x29, #0x80
+0x100330f08  mov     w4, #1
+0x100330f0c  bl      #0x100350540
+0x100330f10  mov     x29, x29
+0x100330f14  bl      #0x10034f04c
+0x100330f18  mov     x23, x0
+0x100330f1c  adrp    x8, #0x1003d1000
+0x100330f20  add     x8, x8, #0x120   ; 0x1003d1120 -> 'com.apple.MobileActivation.ErrorDomain'
+0x100330f24  ldr     x2, [x8]
+0x100330f28  str     x0, [sp]
+0x100330f2c  adrp    x0, #0x1003c1000
+0x100330f30  add     x0, x0, #0x10c   ; 0x1003c110c '-[MobileActivationDaemon copyAttestationDictionaryWithCompletionBlock:'
+0x100330f34  adrp    x5, #0x1003f7000
+0x100330f38  add     x5, x5, #0x468
+0x100330f3c  mov     w1, #0x6e4
+
+=== 0x1002e58d8..0x1002e5c00 (gap + msgSend region) ===
+0x1002e58d8  ldur    x0, [x29, #-0x88]
+0x1002e58dc  str     x0, [sp, #0x20]
+0x1002e58e0  bl      #0x10033a108
+0x1002e58e4  mov     x29, x29
+0x1002e58e8  bl      #0x10034f04c
+0x1002e58ec  cmp     x0, #0
+0x1002e58f0  cset    w21, eq
+0x1002e58f4  bl      #0x10034f00c
+0x1002e58f8  cbnz    w21, #0x1002e59f8
+0x1002e58fc  adrp    x8, #0x1003d1000
+0x1002e5900  add     x8, x8, #0x550   ; 0x1003d1550 -> 'Command'
+0x1002e5904  ldr     x21, [x8]
+0x1002e5908  ldr     x0, [sp, #0x20]
+0x1002e590c  mov     x2, x21
+0x1002e5910  bl      #0x1003515a0
+0x1002e5914  mov     x29, x29
+0x1002e5918  bl      #0x10034f04c
+0x1002e591c  str     x0, [sp, #0x28]
+0x1002e5920  ldr     x0, [sp, #0x28]
+0x1002e5924  bl      #0x100002480
+0x1002e5928  mov     x29, x29
+0x1002e592c  bl      #0x10034f04c
+0x1002e5930  cmp     x0, #0
+0x1002e5934  cset    w22, eq
+0x1002e5938  bl      #0x10034f00c
+0x1002e593c  cbnz    w22, #0x1002e5a5c
+0x1002e5940  adrp    x8, #0x1003d1000
+0x1002e5944  add     x8, x8, #0x428   ; 0x1003d1428 -> 'Options'
+0x1002e5948  ldr     x21, [x8]
+0x1002e594c  ldr     x0, [sp, #0x20]
+0x1002e5950  mov     x2, x21
+0x1002e5954  bl      #0x1003515a0
+0x1002e5958  mov     x29, x29
+0x1002e595c  bl      #0x10034f04c
+0x1002e5960  str     x0, [sp, #0x18]
+0x1002e5964  ldr     x0, [sp, #0x18]
+0x1002e5968  cbz     x0, #0x1002e5ac4
+0x1002e596c  bl      #0x10033a108
+0x1002e5970  mov     x29, x29
+0x1002e5974  bl      #0x10034f04c
+0x1002e5978  cmp     x0, #0
+0x1002e597c  cset    w22, eq
+0x1002e5980  bl      #0x10034f00c
+0x1002e5984  tbnz    w22, #0, #0x1002e5c98
+0x1002e5988  adrp    x8, #0x1003d1000
+0x1002e598c  add     x8, x8, #0x438   ; 0x1003d1438 -> 'FactoryActivation'
+0x1002e5990  ldr     x21, [x8]
+0x1002e5994  ldr     x0, [sp, #0x18]
+0x1002e5998  mov     x2, x21
+0x1002e599c  bl      #0x1003515a0
+0x1002e59a0  mov     x29, x29
+0x1002e59a4  bl      #0x10034f04c
+0x1002e59a8  mov     x22, x0
+0x1002e59ac  bl      #0x10000240c
+0x1002e59b0  mov     x29, x29
+0x1002e59b4  bl      #0x10034f04c
+0x1002e59b8  mov     x23, x0
+0x1002e59bc  bl      #0x10034f00c
+0x1002e59c0  mov     x0, x22
+0x1002e59c4  bl      #0x10034f00c
+0x1002e59c8  cbz     x23, #0x1002e5ac4
+0x1002e59cc  ldr     x0, [sp, #0x18]
+0x1002e59d0  mov     x2, x21
+0x1002e59d4  bl      #0x1003515a0
+0x1002e59d8  mov     x29, x29
+0x1002e59dc  bl      #0x10034f04c
+0x1002e59e0  mov     x22, x0
+0x1002e59e4  bl      #0x10034fac0
+0x1002e59e8  mov     x21, x0
+0x1002e59ec  mov     x0, x22
+0x1002e59f0  bl      #0x10034f00c
+0x1002e59f4  b       #0x1002e5ac8
+0x1002e59f8  adrp    x8, #0x1003d1000
+0x1002e59fc  add     x8, x8, #0x640   ; 0x1003d1640 -> 'Error'
+0x1002e5a00  ldr     x1, [x8]
+0x1002e5a04  ldur    x8, [x29, #-0xe0]
+0x1002e5a08  add     x0, x8, #0x28
+0x1002e5a0c  bl      #0x10034f07c
+0x1002e5a10  adrp    x8, #0x1003d1000
+0x1002e5a14  add     x8, x8, #0x120   ; 0x1003d1120 -> 'com.apple.MobileActivation.ErrorDomain'
+0x1002e5a18  ldr     x2, [x8]
+0x1002e5a1c  adrp    x0, #0x1003b6000
+0x1002e5a20  add     x0, x0, #0x299   ; 0x1003b6299 'init_lockdown_server_block_invoke'
+0x1002e5a24  adrp    x5, #0x1003ee000
+0x1002e5a28  add     x5, x5, #0x128
+0x1002e5a2c  mov     w1, #0x73
+0x1002e5a30  mov     x3, #-2
+0x1002e5a34  mov     x4, #0
+0x1002e5a38  bl      #0x100321bf8
+0x1002e5a3c  mov     x29, x29
+0x1002e5a40  bl      #0x10034f04c
+0x1002e5a44  mov     x26, #0
+0x1002e5a48  mov     x27, #0
+0x1002e5a4c  mov     x28, #0
+0x1002e5a50  mov     x23, #0
+0x1002e5a54  str     xzr, [sp, #0x18]
+0x1002e5a58  b       #0x1002e57b4
+0x1002e5a5c  adrp    x8, #0x1003d1000
+0x1002e5a60  add     x8, x8, #0x640   ; 0x1003d1640 -> 'Error'
+0x1002e5a64  ldr     x1, [x8]
+0x1002e5a68  ldur    x8, [x29, #-0xe0]
+0x1002e5a6c  add     x0, x8, #0x28
+0x1002e5a70  bl      #0x10034f07c
+0x1002e5a74  adrp    x8, #0x1003d1000
+0x1002e5a78  add     x8, x8, #0x120   ; 0x1003d1120 -> 'com.apple.MobileActivation.ErrorDomain'
+0x1002e5a7c  ldr     x2, [x8]
+0x1002e5a80  str     x21, [sp]
+0x1002e5a84  adrp    x0, #0x1003b6000
+0x1002e5a88  add     x0, x0, #0x299   ; 0x1003b6299 'init_lockdown_server_block_invoke'
+0x1002e5a8c  adrp    x5, #0x1003ee000
+0x1002e5a90  add     x5, x5, #0x148
+0x1002e5a94  mov     w1, #0x7a
+0x1002e5a98  mov     x3, #-2
+0x1002e5a9c  mov     x4, #0
+0x1002e5aa0  bl      #0x100321bf8
+0x1002e5aa4  mov     x29, x29
+0x1002e5aa8  bl      #0x10034f04c
+0x1002e5aac  mov     x26, #0
+0x1002e5ab0  mov     x27, #0
+0x1002e5ab4  mov     x28, #0
+0x1002e5ab8  mov     x23, #0
+0x1002e5abc  str     xzr, [sp, #0x18]
+0x1002e5ac0  b       #0x1002e5d04
+0x1002e5ac4  mov     w21, #0
+0x1002e5ac8  adrp    x0, #0x1003b6000
+0x1002e5acc  add     x0, x0, #0x299   ; 0x1003b6299 'init_lockdown_server_block_invoke'
+0x1002e5ad0  ldr     x8, [sp, #0x28]
+0x1002e5ad4  stp     x19, x8, [sp]
+0x1002e5ad8  adrp    x2, #0x1003ee000
+0x1002e5adc  add     x2, x2, #0x188
+0x1002e5ae0  mov     w1, #0
+0x1002e5ae4  bl      #0x1002d7aec
+0x1002e5ae8  adrp    x8, #0x1003d1000
+0x1002e5aec  add     x8, x8, #0x558   ; 0x1003d1558 -> 'CreateActivationInfoRequest'
+0x1002e5af0  ldr     x2, [x8]
+0x1002e5af4  ldr     x0, [sp, #0x28]
+0x1002e5af8  bl      #0x100350ea0
+0x1002e5afc  tbnz    w0, #0, #0x1002e5b18
+0x1002e5b00  adrp    x8, #0x1003d1000
+0x1002e5b04  add     x8, x8, #0x570   ; 0x1003d1570 -> 'CreateTunnel1ActivationInfoRequest'
+0x1002e5b08  ldr     x2, [x8]
+0x1002e5b0c  ldr     x0, [sp, #0x28]
+0x1002e5b10  bl      #0x100350ea0
+0x1002e5b14  cbz     w0, #0x1002e5d0c
+0x1002e5b18  cbz     w21, #0x1002e5bbc
+0x1002e5b1c  ldr     x21, [x20, #0x20]
+0x1002e5b20  add     x8, sp, #0x208
+0x1002e5b24  adrp    x16, #0x1003fb000
+0x1002e5b28  ldr     x16, [x16, #0x498]
+0x1002e5b2c  mov     x17, x8
+0x1002e5b30  movk    x17, #0x6ae1, lsl #48
+0x1002e5b34  pacda   x16, x17
+0x1002e5b38  str     x16, [sp, #0x208]
+0x1002e5b3c  adrp    x9, #0x100353000
+0x1002e5b40  ldr     d0, [x9, #0x8a0]
+0x1002e5b44  str     d0, [sp, #0x210]
+0x1002e5b48  add     x8, x8, #0x10
+0x1002e5b4c  adrp    x16, #0x1002e6000
+0x1002e5b50  add     x16, x16, #0x548
+0x1002e5b54  pacia   x16, x8
+0x1002e5b58  adrp    x8, #0x1003d0000
+0x1002e5b5c  add     x8, x8, #0x358
+0x1002e5b60  str     x16, [sp, #0x218]
+0x1002e5b64  str     x8, [sp, #0x220]
+0x1002e5b68  sub     x8, x29, #0xe8
+0x1002e5b6c  sub     x9, x29, #0xb8
+0x1002e5b70  str     x8, [sp, #0x230]
+0x1002e5b74  str     x9, [sp, #0x238]
+0x1002e5b78  ldr     x8, [sp, #0x30]
+0x1002e5b7c  str     x8, [sp, #0x240]
+0x1002e5b80  mov     x0, x19
+0x1002e5b84  bl      #0x10034f01c
+0x1002e5b88  str     x0, [sp, #0x228]
+0x1002e5b8c  add     x2, sp, #0x208
+0x1002e5b90  mov     x0, x21
+0x1002e5b94  bl      #0x100350060
+0x1002e5b98  mov     x25, #0
+0x1002e5b9c  mov     x22, #0
+0x1002e5ba0  mov     x23, #0
+0x1002e5ba4  mov     x28, #0
+0x1002e5ba8  mov     x27, #0
+0x1002e5bac  mov     x21, #0
+0x1002e5bb0  mov     x26, #0
+0x1002e5bb4  ldr     x0, [sp, #0x228]
+0x1002e5bb8  b       #0x1002e5c8c
+0x1002e5bbc  adrp    x8, #0x1003d1000
+0x1002e5bc0  add     x8, x8, #0x648   ; 0x1003d1648 -> 'Value'
+0x1002e5bc4  ldr     x2, [x8]
+0x1002e5bc8  ldr     x0, [sp, #0x20]
+0x1002e5bcc  bl      #0x1003515a0
+0x1002e5bd0  mov     x29, x29
+0x1002e5bd4  bl      #0x10034f04c
+0x1002e5bd8  mov     x22, x0
+0x1002e5bdc  bl      #0x10033a1f0
+0x1002e5be0  mov     x29, x29
+0x1002e5be4  bl      #0x10034f04c
+0x1002e5be8  mov     x21, x0
+0x1002e5bec  mov     x0, x22
+0x1002e5bf0  bl      #0x10034f00c
+0x1002e5bf4  ldr     x22, [x20, #0x20]
+0x1002e5bf8  add     x8, sp, #0x1c8
+0x1002e5bfc  adrp    x16, #0x1003fb000

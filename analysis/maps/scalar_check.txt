@@ -1,0 +1,4 @@
+scanning for FCS private scalar bceaec3d5d7be80a1be2e5be79c2cdf44174bfc9f438c47215de1161c75b8966
+  PEM PRIVATE KEY marker in C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis\strings_lockdownd.txt
+  PEM PRIVATE KEY marker in C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\analysis\strings_mobileactivationd.txt
+done

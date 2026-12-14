@@ -1,0 +1,15 @@
+SystemVolume               digestlen=48 personalize=True path=Firmware/141-10105-224.dmg.aea.root_hash
+   -> SHA-384
+StaticTrustCache           digestlen=48 personalize=True path=Firmware/141-10105-224.dmg.aea.trustcache
+   -> SHA-384
+Cryptex1,AppVolume         digestlen=48 personalize=True path=Firmware/141-08824-252.dmg.root_hash
+   -> SHA-384
+Cryptex1,AppTrustCache     digestlen=48 personalize=True path=Firmware/141-08824-252.dmg.trustcache
+   -> SHA-384
+RestoreTrustCache          digestlen=48 personalize=True path=Firmware/141-10399-248.dmg.trustcache
+   -> SHA-384
+OS                         digestlen=48 personalize=False path=141-10105-224.dmg.aea
+Traceback (most recent call last):
+  File "C:\Users\Xe0n0\Downloads\Compressed\skip reaserch\scripts\digest_ssv_check.py", line 25, in <module>
+    data = open(fp, 'rb').read()
+MemoryError
