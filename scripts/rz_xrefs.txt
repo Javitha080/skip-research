@@ -1,0 +1,33 @@
+# One-shot rizin analysis for mobileactivationd activation research
+aaa
+echo ==== XREF SecTaskCreateFromSelf ====
+axt @ 0x10034e6bc
+echo ==== XREF SecTaskCopyValueForEntitlement ====
+axt @ 0x10034e6ac
+echo ==== XREF SecTrustSetAnchorCertificates ====
+axt @ 0x10034e70c
+echo ==== XREF SecTrustEvaluate ====
+axt @ 0x10034e6fc
+echo ==== XREF strcpy ====
+axt @ 0x10034f25c
+echo ==== XREF memcpy ====
+axt @ 0x10034ee9c
+echo ==== XREF __memcpy_chk ====
+axt @ 0x10034e7fc
+echo ==== XREF xpc_dictionary_get_string ====
+axt @ 0x10034f3dc
+echo ==== XREF xpc_dictionary_get_value ====
+axt @ 0x10034f3ec
+echo ==== XREF reloc.kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1 ====
+axt @ reloc.kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1
+echo ==== XREF reloc.kSecKeyParameterSETokenAttestationNonce ====
+axt @ reloc.kSecKeyParameterSETokenAttestationNonce
+echo ==== XREF SecKeyCreateAttestation ====
+axt @ 0x10034e5bc
+echo ==== XREF SecKeyVerifySignature ====
+axt @ sym.imp.SecKeyVerifySignature
+echo ==== XREF SecKeyCreateSignature ====
+axt @ sym.imp.SecKeyCreateSignature
+echo ==== XREF SecTrustCreateWithCertificates ====
+axt @ sym.imp.SecTrustCreateWithCertificates
+echo ==== DONE ====

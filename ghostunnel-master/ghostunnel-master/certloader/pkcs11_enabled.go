@@ -1,0 +1,121 @@
+//go:build cgo && !nopkcs11
+
+/*-
+ * Copyright 2018 Square Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package certloader
+
+import (
+	"crypto"
+	"crypto/tls"
+	"fmt"
+	"log"
+
+	pkcs11key "github.com/letsencrypt/pkcs11key/v4"
+)
+
+type pkcs11PublicKey interface {
+	Equal(x crypto.PublicKey) bool
+}
+
+type pkcs11Certificate struct {
+	baseCertificate
+	// Certificate chain corresponding to key
+	certificatePath string
+	// Root CA bundle path
+	caBundlePath string
+	// Params for loading key from a PKCS#11 module
+	modulePath, tokenLabel, pin string
+	// Added logger, useful for PKCS#11 logging
+	logger *log.Logger
+}
+
+// SupportsPKCS11 returns true or false, depending on whether the binary
+// was built with PKCS11 support or not (requires CGO to build).
+func SupportsPKCS11() bool {
+	return true
+}
+
+// CertificateFromPKCS11Module creates a reloadable certificate from a PKCS#11 module.
+func CertificateFromPKCS11Module(certificatePath, caBundlePath, modulePath, tokenLabel, pin string, logger *log.Logger) (Certificate, error) {
+	c := &pkcs11Certificate{
+		certificatePath: certificatePath,
+		caBundlePath:    caBundlePath,
+		modulePath:      modulePath,
+		tokenLabel:      tokenLabel,
+		pin:             pin,
+		logger:          logger,
+	}
+	err := c.Reload()
+	if err != nil {
+		return nil, err
+	}
+	return c, nil
+}
+
+// Reload transparently reloads the certificate.
+func (c *pkcs11Certificate) Reload() error {
+	// Expecting certificate file to only have certificate chain,
+	// with the (fixed) private key being in an HSM/PKCS11 module.
+	certs, err := readX509(c.certificatePath)
+	if err != nil {
+		return fmt.Errorf("loading certificate: %w", err)
+	}
+
+	certAndKey := tls.Certificate{
+		Leaf: certs[0],
+	}
+	for _, cert := range certs {
+		certAndKey.Certificate = append(certAndKey.Certificate, cert.Raw)
+	}
+
+	// Reuse previously loaded PKCS11 private key if we already have it.
+	// We want to avoid reloading the key every time the cert reloads, as it's
+	// a potentially expensive operation that calls out into a shared library.
+	if old := c.cachedCertificate.Load(); old != nil {
+		// The HSM private key handle is bound to a specific public key. If the
+		// certificate file was swapped for one with a different key, reusing the
+		// cached handle would publish a mismatched cert+key pair that breaks
+		// every new handshake. Verify the public keys still match; otherwise
+		// fail closed so the previous (self-consistent) state is kept.
+		newPub, ok := certAndKey.Leaf.PublicKey.(pkcs11PublicKey)
+		if !ok {
+			return fmt.Errorf("pkcs11: unsupported public key type %T in certificate %q", certAndKey.Leaf.PublicKey, c.certificatePath)
+		}
+		if old.Leaf == nil || !newPub.Equal(old.Leaf.PublicKey) {
+			return fmt.Errorf("pkcs11: refusing to reload certificate %q: its public key does not match the cached HSM private key", c.certificatePath)
+		}
+		c.logger.Printf("pkcs11: reusing previously cached private key handle from module")
+		certAndKey.PrivateKey = old.PrivateKey
+	} else {
+		c.logger.Printf("pkcs11: loading private key for given certificate from module")
+		privateKey, err := pkcs11key.New(c.modulePath, c.tokenLabel, c.pin, certAndKey.Leaf.PublicKey)
+		if err != nil {
+			return fmt.Errorf("pkcs11: unable to load private key from module %q (token %q): %w", c.modulePath, c.tokenLabel, err)
+		}
+		certAndKey.PrivateKey = privateKey
+	}
+
+	bundle, err := LoadTrustStore(c.caBundlePath)
+	if err != nil {
+		return fmt.Errorf("loading trust store: %w", err)
+	}
+
+	c.cachedCertificate.Store(&certAndKey)
+	c.cachedCertPool.Store(bundle)
+
+	return nil
+}

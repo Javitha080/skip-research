@@ -1,0 +1,52 @@
+# Round 2: entitlement gating, verify paths, option strings
+aaa
+echo ==== PDF isSupportedDeviceIdentityClient ====
+pdf @ sym._isSupportedDeviceIdentityClient
+echo ==== AXT isSupportedDeviceIdentityClient ====
+axt @ sym._isSupportedDeviceIdentityClient
+echo ==== STRING XREFS ====
+echo -- device-identifiers --
+axt @ 0x1003bd21b
+echo -- attestation.access --
+axt @ 0x1003bd2d5
+echo -- MobileGestalt.AllowedProtectedKeys --
+axt @ 0x1003bd2a0
+echo -- keystore.sik.access --
+axt @ 0x1003bd2fb
+echo -- SkipCertificateValidation --
+axt @ 0x1003bd6dc
+echo -- UseFactoryCertificates --
+axt @ 0x1003bdc76
+echo -- UseQACertificates --
+axt @ 0x1003bdc64
+echo -- EnforceValidActivationRecord --
+axt @ 0x1003bdc37
+echo -- EnforceValidActivationRecordOverrideValue --
+axt @ 0x1003bde6a
+echo -- IgnoreNetworkCertificateErrors --
+iz~IgnoreNetwork
+echo -- network-security-disabled --
+axt @ 0x1003bd26a
+echo ==== PDF lockcrypto_verify ====
+pdf @ sym._lockcrypto_verify
+echo ==== AXT verify funcs ====
+axt @ sym._lockcrypto_verify_device_cert
+axt @ sym._lockcrypto_verify_factory_ucrt
+axt @ sym._lockcrypto_verify
+echo ==== AXT xpc_get_type ====
+axt @ sym.imp.xpc_get_type
+echo ==== AXT xpc_dictionary_get_bool ====
+axt @ sym.imp.xpc_dictionary_get_bool
+echo ==== AXT __CFXPCCreateCFObjectFromXPCObject ====
+axt @ sym.imp.__CFXPCCreateCFObjectFromXPCObject
+echo ==== AXT xpc_connection_create_mach_service ====
+axt @ sym.imp.xpc_connection_create_mach_service
+echo ==== AXT service name com.apple.mobileactivationd ====
+axt @ 0x1003b448e
+echo ==== PDF verify_device_cert ====
+pdf @ sym._lockcrypto_verify_device_cert
+echo ==== PDF verify_factory_ucrt ====
+pdf @ sym._lockcrypto_verify_factory_ucrt
+echo ==== PDF URLSession didReceiveChallenge ====
+pdf @ method.MANetworkServiceClientVersion.URLSession:didReceiveChallenge:completionHandler:
+echo ==== DONE ====

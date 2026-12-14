@@ -1,0 +1,86 @@
+baseURL = "https://ghostunnel.dev/"
+locale = "en-us"
+title = "Ghostunnel"
+enableRobotsTXT = true
+enableGitInfo = true
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "../docs"
+    target = "content/docs"
+    files = ["! spiffe-workload-api-demo/**", "! *.tmpl"]
+  [[module.mounts]]
+    source = "../releases"
+    target = "content/releases"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+
+[params]
+  description = "A simple TLS proxy with mutual authentication support"
+  github = "https://github.com/ghostunnel/ghostunnel"
+  dockerhub = "https://hub.docker.com/r/ghostunnel/ghostunnel"
+
+[menu]
+  [[menu.main]]
+    name = "Docs"
+    url = "/docs/"
+    weight = 1
+    [menu.main.params]
+      icon = "icon-docs"
+      # Stays within the documentation version being viewed. Other entries
+      # always link to the main site.
+      versioned = true
+  [[menu.main]]
+    name = "Releases"
+    url = "/releases/"
+    weight = 2
+    [menu.main.params]
+      icon = "icon-releases"
+  [[menu.main]]
+    name = "Contributors"
+    url = "/contributors/"
+    weight = 3
+    [menu.main.params]
+      icon = "icon-contributors"
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 4
+    [menu.main.params]
+      icon = "icon-contact"
+  [[menu.main]]
+    name = "GitHub"
+    url = "https://github.com/ghostunnel/ghostunnel"
+    weight = 5
+    [menu.main.params]
+      icon = "icon-github"
+  [[menu.main]]
+    name = "Docker"
+    url = "https://hub.docker.com/r/ghostunnel/ghostunnel"
+    weight = 6
+    [menu.main.params]
+      icon = "icon-docker"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Hugo 0.171.0 turned on its embedded link render hook by default. That hook
+# rewrites in-page fragment links such as [above](#section) to the page's full
+# path plus fragment, which the offline link checker in CI cannot resolve back
+# to the page's index.html. Keep the plain Goldmark link output instead; the
+# site uses the ref shortcode for cross-page links and does not need the hook.
+[markup.goldmark.renderHooks.link]
+  useEmbedded = "never"
+
+[markup.highlight]
+  style = "lovelace"
+  noClasses = true
+  guessSyntax = true
+
+# Cascades are generated into hugo.generated.toml by 'go tool mage
+# website:build' (see writeHugoConfig in magefile.go), since Hugo does not merge
+# cascade lists across config files.

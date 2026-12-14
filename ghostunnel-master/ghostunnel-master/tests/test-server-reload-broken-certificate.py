@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+
+"""
+Ensures that tunnel sees & reloads a certificate
+change.
+"""
+
+from common import LOCALHOST, RootCert, STATUS_PORT, SocketPair, TcpServer, TlsClient, print_ok, reload_args, run_ghostunnel, terminate, trigger_reload, LISTEN_PORT, TARGET_PORT
+import os
+
+ghostunnel = None
+try:
+    # create certs
+    root = RootCert('root')
+    root.create_signed_cert('server')
+    root.create_signed_cert('client')
+
+    # start ghostunnel
+    ghostunnel = run_ghostunnel(['server',
+                                 '--listen={0}:{1}'.format(LOCALHOST, LISTEN_PORT),
+                                 '--target={0}:{1}'.format(LOCALHOST, TARGET_PORT),
+                                 '--keystore=server.p12',
+                                 '--cacert=root.crt',
+                                 '--allow-ou=client',
+                                 '--status={0}:{1}'.format(LOCALHOST,
+                                                           STATUS_PORT)]
+                                + reload_args())
+
+    # create connections with client
+    pair1 = SocketPair(
+        TlsClient('client', 'root', LISTEN_PORT), TcpServer(TARGET_PORT))
+    pair1.validate_can_send_from_client("toto", "pair1 works")
+    pair1.validate_tunnel_ou("server", "pair1 -> ou=server")
+
+    # Replace keystore with invalid one and trigger reload
+    open('new_server.p12', 'ab').close()
+    os.replace('new_server.p12', 'server.p12')
+    trigger_reload(ghostunnel)
+
+    # should still be running with old cert
+    TlsClient(None, 'root', STATUS_PORT).connect(20, 'server')
+    print_ok("reload done")
+
+    # create connections with client
+    pair2 = SocketPair(
+        TlsClient('client', 'root', LISTEN_PORT), TcpServer(TARGET_PORT))
+    pair2.validate_can_send_from_client("toto", "pair2 works")
+    pair2.validate_tunnel_ou("server", "pair2 -> ou=server")
+    pair2.cleanup()
+
+    # ensure that pair1 is still alive
+    pair1.validate_can_send_from_client("toto", "pair1 still works")
+    pair1.cleanup()
+
+    print_ok("OK")
+finally:
+    terminate(ghostunnel)

@@ -1,0 +1,14 @@
+rootca
+updater/rootca
+*.json
+*.sig
+*.p7b
+*.pem
+*.zip
+!/signing_key.pem
+!/bundles/*.json
+!/bundles/*.sig
+!/bundles/*.p7b
+!/bundles/*.pem
+!/bundles/*.zip
+.DS_Store

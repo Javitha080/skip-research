@@ -1,0 +1,37 @@
+# Round 3: option-string CFString xrefs, peer entitlement checks, cert verify PDFs
+aaa
+echo ==== AXT cfstr device-identifiers ====
+axt @ 0x1003f36c8
+echo ==== AXT cfstr network-security-disabled ====
+axt @ 0x1003f3708
+echo ==== AXT cfstr AllowedProtectedKeys ====
+axt @ 0x1003f3728
+echo ==== AXT cfstr attestation.access ====
+axt @ 0x1003f3748
+echo ==== AXT cfstr keystore.sik ====
+axt @ 0x1003f3768
+echo ==== AXT cfstr SkipCertificateValidation ====
+axt @ 0x1003f3cc8
+echo ==== AXT cfstr EnforceValidActivationRecord ====
+axt @ 0x1003f44a8
+echo ==== AXT cfstr UseQACertificates ====
+axt @ 0x1003f44e8
+echo ==== AXT cfstr UseFactoryCertificates ====
+axt @ 0x1003f4508
+echo ==== AXT cfstr EnforceValidActivationRecordOverrideValue ====
+axt @ 0x1003f47e8
+echo ==== AXT valueForEntitlement ====
+axt @ sym._objc_msgSend_valueForEntitlement:
+echo ==== AXT lockcrypto_create_pem ====
+axt @ sym._lockcrypto_create_pem
+echo ==== AXT xpc_connection_create_mach_service ====
+axt @ sym.imp.xpc_connection_create_mach_service
+echo ==== PDF verify_device_cert ====
+pdf @ sym._lockcrypto_verify_device_cert
+echo ==== PDF verify_factory_ucrt ====
+pdf @ sym._lockcrypto_verify_factory_ucrt
+echo ==== PDF lockcrypto_digest_data ====
+pdf @ sym._lockcrypto_digest_data
+echo ==== PDF URLSession challenge ====
+pdf @ method.MANetworkServiceClientVersion.URLSession:didReceiveChallenge:completionHandler:
+echo ==== DONE ====

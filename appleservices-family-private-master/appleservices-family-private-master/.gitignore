@@ -1,0 +1,11 @@
+.idea
+.claude/*
+!.claude/skills/
+.cache/
+backups/
+bin/
+state/
+archive/
+*.exe
+__pycache__/
+*.pyc

@@ -1,0 +1,25 @@
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="{{ "/" | relURL }}" class="nav-title">
+      {{ partial "ghost-logo.html" }}
+      {{ .Site.Title }}
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+    <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+      <span></span>
+    </label>
+    <ul class="nav-links">
+      {{ range .Site.Menus.main }}
+      {{- $external := hasPrefix .URL "http" -}}
+      {{- $url := .URL -}}
+      {{- if not (or $external .Params.versioned) -}}
+        {{- /* Hugo prefixes menu URLs with the base path, which for an older
+               documentation version is not where the rest of the site is. */ -}}
+        {{- $url = printf "/%s" (strings.TrimPrefix (site.Params.docsVersion.base | default "/") .URL) -}}
+      {{- end -}}
+      {{- $active := and (not $external) (hasPrefix $.RelPermalink $url) -}}
+      <li><a href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}{{ if $active }} class="active" aria-current="page"{{ end }}>{{ with .Params.icon }}{{ partial (printf "%s.html" .) }}{{ end }}<span>{{ .Name }}</span></a></li>
+      {{ end }}
+    </ul>
+  </div>
+</nav>
