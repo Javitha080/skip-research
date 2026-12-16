@@ -197,35 +197,29 @@ separate from the part that isn't yours.
   `python scripts/prepublish_untrack.py` (report) or `--apply`.
 - **README** — the now-false "this repository is private" line replaced with
   an actual instruction, and a License and publishing section added.
+- **History rewritten twice and force-pushed.** First pass purged
+  `analysis/fcs_key.pem` and the 1,692 uncited extract files; second pass
+  purged the device identifiers with `git filter-repo --replace-text`.
+  Verified at `7240987a`: no PEM and no identifier literal in any of the 17
+  commits, and `origin/master` matches. Pack went 307 MB → 387 MB locally
+  (two non-deduplicated packs); GitHub serves its own.
+- **`FCS_KEY_PEM` secret set** on the repository.
+- **Device identifiers redacted across 115 tracked files** — UDID, ECID,
+  serial, IMEI/IMEI2, MEID, MLB serial, three MAC addresses, chip serial,
+  wireless-board serial, boot session ID, cert ID. `device_lockdown.json`
+  previously held the complete identity of one physical device. Lab probes
+  now read `DEVICE_UDID` from the environment instead of a hardcoded literal.
+  `scripts/sanitize_release.py` was rewritten to source its literals from the
+  environment — it had been committing the exact values it exists to remove.
 
 ### Still open
 
-1. **Git history. Nothing above has been purged from history.** Every one of
-   those 1,693 files and that PEM is still in commits reachable from HEAD,
-   and `prepublish_untrack.py` prints exactly which. If the repository is or
-   becomes public, untracking is cosmetic — a clone still gets all of it:
+1. **18 untracked scratch files under `lab/tools/` still carry identifiers.**
+   Not tracked, therefore not published, but a future `git add -A` commits
+   all of them. `record_craft4.py` holds five identifiers at once.
+   Redact before any bulk add.
 
-   ```sh
-   git filter-repo --path analysis/fcs_key.pem --invert-paths --force
-   git push --force origin <branch>
-   ```
-
-   Rewriting changes every commit hash after the removed files, and existing
-   clones and forks keep the old objects until they are deleted. Coordinate
-   before doing it on a shared branch. **This is the single largest remaining
-   exposure and it is not optional if the repo goes public.**
-
-2. **Set the `FCS_KEY_PEM` secret** before the first pipeline run:
-
-   ```sh
-   gh secret set FCS_KEY_PEM --repo Javitha080/skip-research < analysis/fcs_key.pem
-   ```
-
-3. **Run the identifier scan** from `docs/CI-DECRYPT.md` §Pre-flight before
-   the visibility flip. `.gitignore` covers the filename patterns; content is
-   a separate question.
-
-4. **Decide deliberately whether the DMG is published at all.** The pipeline
+2. **Decide deliberately whether the DMG is published at all.** The pipeline
    defaults to `target: release`. `r2` puts it in your own bucket, `none`
    publishes nothing. Decide before the first full run — a 9.13 GiB release
    tagged `ipsw-24B156` is far more discoverable than a research repo.

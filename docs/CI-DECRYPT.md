@@ -108,42 +108,52 @@ image. Resumable: already-downloaded parts of the right size are skipped.
 
 ## Pre-flight before making the repo public
 
-The README currently states the repository is **private** because device
-identifiers appear in evidence filenames. Going public changes that. Work
-through this list first:
+Status as of the redaction pass (commit `7240987a`):
 
-1. **`analysis/fcs_key.pem` is tracked and is a `-----BEGIN PRIVATE KEY-----`.**
-   Untrack it before publishing — GitHub secret scanning will flag it, and a
-   PEM in a public tree is a credential leak regardless of whether the key is
-   also fetchable from Apple:
+1. **DONE — `analysis/fcs_key.pem` is no longer tracked.**
+   Untracked, added to `.gitignore`, still on disk, and purged from every
+   commit including the pushed history:
 
    ```sh
-   git rm --cached analysis/fcs_key.pem
-   echo "analysis/fcs_key.pem" >> .gitignore   # already added
-   git commit -m "chore: stop tracking the FCS key; supply it as a secret"
    gh secret set FCS_KEY_PEM --repo Javitha080/skip-research < analysis/fcs_key.pem
    ```
 
-2. **Scan tracked filenames and file contents for device identifiers** (UDID,
-   ECID, serial). `.gitignore` already excludes `*.shsh2`, `iPhone13,2_*.plist`
-   and `session-*.md`, but `lab/pulled/session-*.bin` is tracked, and
-   `lab/pulled/factory-activation-info-*` is currently untracked — confirm
-   neither contains a device identity you want exposed:
+   The secret is set. Supply the key as a secret, never as a file.
+
+2. **DONE — identifier scan run and acted on.** 115 tracked files held
+   device identity (UDID, ECID, serial, IMEI/IMEI2, MEID, MLB serial, three
+   MAC addresses, chip serial, wireless-board serial, boot session ID, cert
+   ID). All replaced with `<PLACEHOLDER>` tokens, and the literals purged
+   from history with `git filter-repo --replace-text`.
+
+   The lab probes now read the target from the environment instead of a
+   hardcoded literal:
 
    ```sh
-   git ls-files | grep -Ei '\b[0-9a-f]{40}\b|\b[0-9]{15,16}\b'
-   git grep -Il '' -- ':!*.pem' | xargs grep -lEi 'udid|ecid|serial-number' 
+   export DEVICE_UDID=00008101-...
    ```
 
-3. **Run `git rm --cached` on anything the scan turns up**, then rewrite
-   history if a secret was ever committed — removing the file from the tip is
-   not enough, it stays in old commits.
+   Re-run the scan any time with:
 
-4. **Redistribute-of-Apple-firmware risk.** Publishing a decrypted Apple
-   firmware image publicly is the kind of thing that draws a DMCA notice, and
-   GitHub acts on those. `target: r2` behind your own bucket is easier to take
-   down or move quietly than a GitHub Release, and keeps the repo itself
-   unencumbered. Weigh that before choosing `release`.
+   ```sh
+   git grep -l -E '00008101-|QRPFW54KG9|353361732117|7354367023382558' -- $(git rev-list --all)
+   ```
+
+   **Still open — 18 untracked scratch files under `lab/tools/` carry
+   identifiers** (`record_craft4.py` holds five at once, `net_discover.py`
+   holds the WiFi MAC, the rest hold only the UDID). They are not tracked so
+   they are not published, but a future `git add -A` would commit all of
+   them. Redact before any bulk `git add`.
+
+3. **DONE — history rewritten twice.** First for the PEM and the uncited
+   extract trees, then for the identifiers. Removing a file from the tip is
+   not enough; it stays in old commits until `filter-repo` rewrites them.
+
+4. **OPEN — redistribute-of-Apple-firmware risk.** Publishing a decrypted
+   Apple firmware image publicly is the kind of thing that draws a DMCA
+   notice, and GitHub acts on those. `target: r2` behind your own bucket is
+   easier to take down or move quietly than a GitHub Release, and keeps the
+   repo itself unencumbered. Weigh that before choosing `release`.
 
 ## Files
 
