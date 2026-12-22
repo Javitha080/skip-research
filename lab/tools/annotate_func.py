@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import macho_tool as M
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BIN = os.path.join(HERE, "..", "pulled", "ipsw-24B156", "mobileactivationd")
+BIN = os.environ.get("MAD_BIN") or os.path.join(HERE, "..", "pulled", "ipsw-24B156", "mobileactivationd")
 BASE = 0x100000000
 
 

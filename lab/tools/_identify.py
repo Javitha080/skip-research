@@ -20,7 +20,7 @@ async def probe(host):
             print(f"    {k:16s} ERR {type(e).__name__}: {str(e)[:90]}")
 
 async def main():
-    for h in ("192.168.8.108", "192.168.8.113"):
+    for h in ("192.168.8.102", "192.168.8.113"):
         await probe(h)
 
 asyncio.run(main())

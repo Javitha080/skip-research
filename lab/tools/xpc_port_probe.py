@@ -15,7 +15,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-HOST = "192.168.8.108"
+HOST = "192.168.8.102"
 PORTS = [49152, 57141, 62078, 32498]
 
 

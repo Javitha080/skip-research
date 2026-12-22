@@ -20,7 +20,7 @@ import _common as C  # noqa: E402
 from pymobiledevice3.lockdown import create_using_tcp  # noqa: E402
 
 PAIR = pathlib.Path(r"C:\ProgramData\Apple\Lockdown\<DEVICE_UDID>.plist")
-HOST = "192.168.8.108"
+HOST = "192.168.8.102"
 
 
 async def amain() -> int:

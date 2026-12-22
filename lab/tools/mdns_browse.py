@@ -1,4 +1,4 @@
-"""Browse mDNS services advertised by the phone at 192.168.8.108."""
+"""Browse mDNS services advertised by the phone at 192.168.8.102."""
 from __future__ import annotations
 
 import json
@@ -59,7 +59,7 @@ def main() -> int:
     finally:
         zc.close()
     # Filter to the phone: by address or by server name containing the phone.
-    hits = [f for f in listener.found if any(a == "192.168.8.108" for a in f.get("addresses", []))
+    hits = [f for f in listener.found if any(a == "192.168.8.102" for a in f.get("addresses", []))
             or "iPhone" in str(f.get("name", "")) or "iphone" in str(f.get("name", "")).lower()]
     out = {"all": listener.found, "phone": hits}
     print(json.dumps(hits or listener.found, indent=1, default=str)[:4500])

@@ -29,6 +29,71 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 LOG_LOCK = threading.Lock()
 LOG_PATH: pathlib.Path | None = None
 HOST_IP = "192.168.8.166"
+# Probe redirect target: "benign" (phase 1, no JS), "jscheck" (phase 2,
+# deliberately broken API), or "portal" (original instrumented page).
+LANDING = "benign"
+
+BENIGN_HTML = b"""<!doctype html><html><head><meta charset="utf-8">
+<title>Network Sign-in</title>
+<style>body{font:16px -apple-system,sans-serif;margin:2em;color:#111}</style>
+</head><body>
+<h2>Portal Rig &mdash; benign page</h2>
+<p id="marker">PORTAL-RIG BENIGN RENDER OK (no JavaScript on this page).</p>
+</body></html>"""
+
+JSCHECK_HTML = b"""<!doctype html><html><head><meta charset="utf-8">
+<title>JS Check</title>
+<style>body{font:15px -apple-system,sans-serif;margin:1.5em;color:#111}
+#status{font-size:1.15em;padding:.5em;background:#eee;white-space:pre-wrap}
+#cap{font-size:.85em;color:#555;margin-top:1em;white-space:pre-wrap}</style>
+</head><body>
+<h2>Portal Rig &mdash; capability harvest + JS check</h2>
+<div id="status">JS NOT YET RUN</div>
+<div id="cap"></div>
+<noscript><p>NO SCRIPT SUPPORT IN THIS CONTEXT</p></noscript>
+<script>
+(function () {
+  var statusEl = document.getElementById('status');
+  var capEl = document.getElementById('cap');
+  function send(u) { try { fetch(u).catch(function () {}); } catch (e) {} }
+  // 1) capability harvest: fixed-workload hot-loop timing + JIT-relevant APIs
+  var t0 = performance.now();
+  var s = 0;
+  for (var i = 0; i < 5000000; i++) { s = (s + i) >>> 0; }
+  var loopMs = Math.round((performance.now() - t0) * 10) / 10;
+  var cap = {
+    ua: navigator.userAgent,
+    wasm: typeof WebAssembly,
+    wasmValidate: (typeof WebAssembly !== 'undefined' &&
+                   typeof WebAssembly.validate === 'function') + '',
+    sab: typeof SharedArrayBuffer,
+    bigint: typeof BigInt,
+    ta: typeof Uint8Array,
+    sc: typeof structuredClone,
+    loop: loopMs,
+    sum: s
+  };
+  capEl.textContent = 'WASM=' + cap.wasm + '  SAB=' + cap.sab +
+                      '  loop=' + loopMs + 'ms\n' +
+                      JSON.stringify(cap, null, 1);
+  var q = Object.keys(cap).map(function (k) {
+    return k + '=' + encodeURIComponent(cap[k]);
+  }).join('&');
+  send('/cap?' + q);
+  // 2) stage=pre immediately before the deliberate break: if the process
+  //    dies at/after the break, stage=post (2 s later) never arrives and
+  //    the death is attributable to this window.
+  send('/beacon?stage=pre');
+  // 3) deliberately broken API = JS-RAN marker (throw is expected + caught)
+  var err = 'none';
+  try { window.__portal_rig_no_such_api__.deliberatelyBroken(); }
+  catch (e) { err = e.name + ': ' + e.message; }
+  statusEl.textContent = 'JS RAN - broken API error: ' + err;
+  // 4) liveness re-beacon
+  setTimeout(function () { send('/beacon?stage=post&loop=' + loopMs); }, 2000);
+})();
+</script>
+</body></html>"""
 
 PORTAL_HTML = b"""<!doctype html><html><head><meta charset="utf-8">
 <title>Network Sign-in</title>
@@ -78,10 +143,10 @@ def parse_dns_name(data: bytes, offset: int):
     return ".".join(labels), (orig if jumped else offset)
 
 
-def dns_loop(stop: threading.Event) -> None:
+def dns_loop(stop: threading.Event, port: int = 53) -> None:
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    sock.bind(("0.0.0.0", 53))
+    sock.bind(("0.0.0.0", port))
     sock.settimeout(1.0)
     log({"ev": "dns_listen"})
     while not stop.is_set():
@@ -125,15 +190,29 @@ class Handler(BaseHTTPRequestHandler):
         probe = ("hotspot-detect", "library/test/success", "success.txt", "ncsi.txt",
                  "connecttest", "generate_204", "canonical.html", "hotspot")
         if any(p in path for p in probe) or path == "/":
-            loc = f"http://{HOST_IP}/portal?from={host}{path}"
-            body = b""
+            loc = f"http://{HOST_IP}/{LANDING}?from={host}{path}"
+            # Answer is deliberately NOT "Success": empty-or-HTML body plus a
+            # 302 to the landing page we control (CNS treats the chain end as
+            # the portal page).
+            body = (b"<html><body>Not Success</body></html>"
+                    if "hotspot-detect" in path else b"")
             self.send_response(302)
             self.send_header("Location", loc)
-            self.send_header("Content-Length", "0")
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
+            if self.command != "HEAD" and body:
+                self.wfile.write(body)
             return
-        if path == "/portal":
+        if path == "/benign":
+            body = BENIGN_HTML
+        elif path == "/jscheck":
+            body = JSCHECK_HTML
+        elif path == "/portal":
             body = PORTAL_HTML
+        else:
+            body = None
+        if body is not None:
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -164,10 +243,13 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global LOG_PATH
+    global LOG_PATH, LANDING
     ap = argparse.ArgumentParser()
     ap.add_argument("--stamp", default=time.strftime("%Y%m%d-%H%M%S"))
+    ap.add_argument("--landing", choices=("benign", "portal", "jscheck"),
+                    default="benign")
     args = ap.parse_args()
+    LANDING = args.landing
     (ROOT / "lab" / "logs").mkdir(parents=True, exist_ok=True)
     LOG_PATH = ROOT / "lab" / "logs" / f"portal-{args.stamp}.jsonl"
     stop = threading.Event()

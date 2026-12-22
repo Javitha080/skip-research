@@ -1,7 +1,7 @@
 import socket, asyncio, warnings, json
 warnings.filterwarnings("ignore")
 
-PHONE = "192.168.8.108"
+PHONE = "192.168.8.102"
 
 def tcp(host, port, t=3.0):
     s = socket.socket(); s.settimeout(t)

@@ -29,7 +29,7 @@ from scapy.all import (BOOTP, DHCP, DNS, Ether, IP, UDP, get_if_hwaddr,
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PHONE_MAC = "<WIFI_ADDRESS>"
-PHONE_IP = "192.168.8.108"
+PHONE_IP = "192.168.8.102"
 GW_IP = "192.168.8.1"
 OUR_IP = "192.168.8.166"
 OUR_MAC = get_if_hwaddr("Ethernet")

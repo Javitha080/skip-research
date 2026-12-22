@@ -16,7 +16,7 @@ import time
 
 from scapy.all import (ARP, ICMP, IP, Ether, get_if_hwaddr, sendp, sniff)
 
-PHONE_IP = "192.168.8.108"
+PHONE_IP = "192.168.8.102"
 PHONE_MAC = "<WIFI_ADDRESS>"
 GW_IP = "192.168.8.1"
 GW_MAC = "d8:d8:66:4f:55:00"

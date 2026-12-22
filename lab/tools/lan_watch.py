@@ -8,7 +8,7 @@ import time
 
 from scapy.all import DNS, IP, TCP, UDP, Ether, Raw, sniff
 
-PHONE = "192.168.8.108"
+PHONE = "192.168.8.102"
 out = pathlib.Path("lab/logs") / f"lan-watch-{time.strftime('%Y%m%d-%H%M%S')}.jsonl"
 out.parent.mkdir(parents=True, exist_ok=True)
 rows = []

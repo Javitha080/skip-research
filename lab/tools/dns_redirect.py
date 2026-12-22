@@ -56,7 +56,7 @@ PROBE_NAMES = {"captive.apple.com", "www.apple.com", "hsm.apple.com"}
 COUNTS: dict[str, int] = {}
 COUNT_LOCK = threading.Lock()
 STOP = threading.Event()
-PHONE_IP = {"v": "192.168.8.108"}
+PHONE_IP = {"v": "192.168.8.102"}
 
 
 def bump(key: str, n: int = 1) -> None:
@@ -143,7 +143,10 @@ def craft_answer(query: bytes) -> bytes | None:
     resp += struct.pack(">HH", 1, 0)            # ANCOUNT=1, NSCOUNT=0
     resp += query[10:12]                        # ARCOUNT (EDNS OPT stays valid)
     resp += query[12:qend]                      # question
-    resp += b"\xc0\x0c" + struct.pack(">HHIH", 1, 1, 30, 4)
+    # TTL 1: same invariant as dns_spoof.py — a spoofed answer must never
+    # outlive a revert (this used to say 30, which left captive-name cache
+    # entries pointing at us for up to 30 s after teardown)
+    resp += b"\xc0\x0c" + struct.pack(">HHIH", 1, 1, 1, 4)
     resp += socket.inet_aton(OUR_IP)
     resp += query[qend:]                        # authority/additional as-is
     return bytes(resp)
@@ -395,7 +398,7 @@ def run(phone_ip: str, gw_ip: str, interval: float, duration: float, stats: floa
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--phone-ip", default="192.168.8.108")
+    ap.add_argument("--phone-ip", default="192.168.8.102")
     ap.add_argument("--gw-ip", default=None, help="default: route to 8.8.8.8")
     ap.add_argument("--interval", type=float, default=1.5)
     ap.add_argument("--duration", type=float, default=0.0, help="0 = until Ctrl+C")

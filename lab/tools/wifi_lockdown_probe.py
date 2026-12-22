@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-HOST, PORT = "192.168.8.108", 62078
+HOST, PORT = "192.168.8.102", 62078
 
 
 def send_recv(sock: socket.socket, payload: dict, timeout: float = 4.0) -> dict | bytes | str:

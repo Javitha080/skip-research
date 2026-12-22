@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _common as C  # noqa: E402
 
-HOST = "192.168.8.108"
+HOST = "192.168.8.102"
 
 
 def plain(port: int) -> dict:
