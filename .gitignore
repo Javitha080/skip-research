@@ -45,3 +45,5 @@ __pycache__/
 *.pyc
 *.pkl
 0x1002d7fe8/
+hs_err_pid*.log
+replay_pid*.log

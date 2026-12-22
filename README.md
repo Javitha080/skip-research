@@ -5,8 +5,15 @@ paired device: activation architecture, baseband, Activation Lock, sandbox,
 UI, request paths, keys/cryptography — plus assessment of 16 PoC/0-day
 submissions against this exact build.
 
-**Status: complete.** All verdicts carry instruction-level (disassembly)
-evidence where claimed; confidence labels are explicit.
+**Status: static track complete.** All verdicts carry instruction-level
+(disassembly) evidence where claimed; confidence labels are explicit.
+
+Since 2026-12-19 the workspace also runs a **live attack-track campaign**
+against the same device's pre-activation captive-portal WebKit sheet: a
+delivery harness (`lab/tools/portal/`), tiered proofs AT1–AT7, and the CVE
+research feeding it (`cve/`). **AT1–AT6 are proven live on-device; AT7 is in
+progress** (see the campaign table below), and `cve/activation-chain-design-20261222.md`
+turns the whole body of work into a staged Activation Lock bypass plan.
 
 ## Start here
 
@@ -19,6 +26,12 @@ evidence where claimed; confidence labels are explicit.
 | [`analysis/maps/keys_map.md`](analysis/maps/keys_map.md) | Keys & crypto map (44 certs, hash inventory, brute-force math) |
 | [`analysis/maps/sandbox_map.md`](analysis/maps/sandbox_map.md) | Sandbox map |
 | [`analysis/maps/ui_map.md`](analysis/maps/ui_map.md) | Activation UI map |
+| [`ACTIVATION-LOCK-RESEARCH.md`](ACTIVATION-LOCK-RESEARCH.md) | Nine-repo Activation Lock survey + live-device study of 27.2.1 |
+| [`cve/activation-chain-design-20261222.md`](cve/activation-chain-design-20261222.md) | **Chain design**: sheet foothold → escape → one MobileGestalt boolean → home screen; staged, evidence-cited, ranked experiments |
+| [`cve/catalog.md`](cve/catalog.md) | 484 CVEs across iOS 27.0 → 27.3.1 with component, bug class, surface, and status on 24B156 (140 open as published) |
+| [`cve/fixsites-at7.md`](cve/fixsites-at7.md) | AT7 campaign log: WebKit fix-site RE (CVE-2026-145377), runs 1–23, decision trees |
+| [`lab/tools/portal/README.md`](lab/tools/portal/README.md) | Captive-portal WebKit harness: spec, AT tiers, operating rules |
+| [`repo-triage.md`](repo-triage.md) | Per-repo triage: entry point, iOS range, stage-1/stage-2 bugs |
 
 ## Headline verdicts
 
@@ -36,13 +49,45 @@ evidence where claimed; confidence labels are explicit.
   and type-validates), AVE2 CVE-2026-112705 (fixed in this build),
   Books/iTunes string survey (clean).
 
+## Live attack-track campaign (AT1–AT7)
+
+The device sits Unactivated at the Hello screen; the only pre-activation
+code-execution surface driven from the network is the Setup Assistant
+captive-portal WebKit sheet. The harness in `lab/tools/portal/` raises that
+sheet on demand and proves tiers in order:
+
+| Tier | Criterion | Status |
+|---|---|---|
+| AT1 | `captive.apple.com` resolves to the harness from a 2nd client | **live** 2026-12-19 |
+| AT2 | HTTP probe from the phone's IP in the log | **live** 2026-12-19 |
+| AT3 | sheet visible (operator) | **live** 2026-12-19 |
+| AT4 | beacon from the sheet's WebContent | **live** 2026-12-19 |
+| AT5 | capability report (UA, WASM, timings) | **live** 2026-12-19 |
+| AT6 | crash page crashes WebContent (CVE-2026-132515) | **live** 2026-12-20 |
+| AT7 | JIT-less WebKit bug driven to a paint-walk UAF death (CVE-2026-145377) | **in progress** — run-23 payload deployed |
+
+The campaign's governing spec (JSONL logging, crash-page determinism,
+prohibitions) is documented in `lab/tools/portal/README.md`; run-by-run
+verdicts and the WebKit root-cause analysis live in `cve/fixsites-at7.md`.
+Runtime logs (`lab/logs/`, `lab/snapshots/`) stay local per `.gitignore`.
+
 ## Repo contents
 
 - `analysis/` — findings, maps, extracted certs, evidence files,
   disassembly outputs, kernelcache extracts, listings
 - `scripts/` — all analysis tooling (Python; see docstrings)
+- `cve/` — CVE catalog + raw Apple advisories (`cve/raw/`), per-CVE
+  assessments, WebKit fix-site research, portal audits, the activation
+  chain design
+- `lab/` — live-device assets: the portal harness (`lab/tools/portal/`),
+  disassembly windows (`lab/disasm/`), pulled targets (`lab/pulled/`),
+  progress reports (`lab/reports/`)
+- `docs/` — chain plans, corpus triage, PPL/SPTM assessments, CI and
+  legal/publishing notes
 - `poc/` — the 16 assessed PoC/0-day submissions + research reference
 - `submission/` — per-PoC writeups (#02/#23/#40/#42)
+- `repo-triage.md` — what each exploit repo in the workspace needs to run,
+  and on which iOS versions
 
 ### Local-only (not in this repo)
 
