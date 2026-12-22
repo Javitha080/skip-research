@@ -1790,3 +1790,92 @@ Decision tree:
 obs-probe ATT<6 block REMOVED (its question is answered). Chain probe stays retired.
 Watcher B2 re-armed with live-row stall fix (historical rows no longer trip STALL
 on re-arm; NO-CYCLE 30 min if no attempt row).
+
+## Run 23 verdict (2026-12-22 19:58:41 - 20:08:06, att 1-200, LOOP CAP, 0 deaths)
+
+Session: portal reload 19:58:37, exploit-slot iframe-injected 19:58:40, att1 load
+beacon 19:58:41.9, att200 loop-cap 20:08:06.5 = 9m25s, ~2.8 s/attempt. Grouping
+footnote: the 14:49:09 and 19:58:40.747 /exploit page loads carry no att= and do
+NOT split groups, so att1's rows sit inside run-22's stalled att46 group (file-order
+att head = [46, 2, 3, ...]; parser range "2..200" + merged att1 = 200 attempts).
+
+Results (run23_verdict.py + run23_confirm.py over portal-20261221-123353.jsonl):
+
+- **DEATHS: NONE** -- reentry-without-post 0/200; global across all 1740 attempt
+  groups in the log = 0. Every attempt: post note=survived, mutated removed=46
+  held=4131 blobs=1307, hit-test got=sib2. Watcher B2: "LOOP CAP - cycle ended,
+  no death".
+- ctor=unloaded 200/200 (att1 included; 201 counting run-22 att46 merged in
+  group46). ro-precheck/ro-state=unloaded on every ff-present RO -- status-only
+  reads, check() stays removed, the RO never pumps. att1's FIRST RO fired
+  pre-construct (warm not settled): st=no-ff, ro-add-skip ff=0; the second RO
+  (frame(1)'s rsp resize) did the add. arm1-st=loaded 200/200 at the rAF
+  registered by frame(1) (L1414). Status cannot regress, so the 20 groups whose
+  arm1-st row ARRIVES before ro-state's are parallel-GET arrival reordering only;
+  true order is always RO(unloaded) -> registered rAF(loaded).
+- reentry ctx=raf frame=1 200/200, tG-tRaf 0-3 ms (med 1 ms). Raw att1 ordering:
+  ro-state t=...804 (tRO=1435) -> arm1-st t=...816 (tRaf=1448) -> reentry
+  tG=1451 -> mutated t=...910 -> arm-h2 t=...910. The then-getter AND the whole
+  payload (removeChild x46 + spray, ~91 ms client-side) run INSIDE the vsync#1
+  callback -- arm-h2's beacon (code line L1421, AFTER the h2 registration) only
+  lands after mutated, so Get(then) was synchronous at the touch, before h2 was
+  even registered, outside any traversal (paint A already over).
+- kind=frame2 never fired in run-23: the single st=loaded frame2 row (14:29:47)
+  is run-22's screen-locked att46, and the stray ctx=post frame=121 tG=2317
+  reentry in group46 is run-22's finish-time getter. In run-23 S.done at the
+  getter sends frame(2) body into finish() -> the vsync#2 beacon is skipped;
+  timing frame=2 = finish at frame(2) entry.
+
+DIAGNOSIS (tree branch "arm1-st=loaded -> unexpected pre-frame-1 pump
+(diagnose once)" -- DONE):
+
+The completing pump is **paint A** (update#0's paint). Window proof: ro-state is
+the LAST read in the RO callback (post-layout, pre-paint of update#0) and says
+unloaded; arm1-st is the FIRST read at the registered rAF (update#1's vsync) and
+says loaded; between them the only font pump source is update#0's paint -- no
+script pump exists in that window (fonts.check removed run-22; markGap is
+timestamps only; the touch comes after the read; the warm-stalled timer no-ops
+once warmState=warm). att1 brackets it exactly: tRO=1435 -> tRaf=1448, paint A
+inside 13 ms.
+
+Structural cause: frame(1)'s BODY runs at update#0's rAF step (startArmed L1259),
+but the rAF that frame(1) REGISTERS (L1377) runs at update#1's rAF step -- one
+update AFTER paint A. Run-23's two moves (touch L1416, h2 L1420) both live in
+that registered callback, so both land after the completing paint. The design's
+sequence proof (L1772-1777) assumed "paint A ... no h2 registered -> no trig use
+beyond prior": FALSIFIED. paint A is the first paint with ff in document.fonts
+(RO add L1129), it resolves a fresh trig metric query -> ffWarm's complete
+CachedFont -> synchronous Success -> face loaded while the observable promise is
+STILL UNMATERIALIZED (touch has not run) -> silent completion. The later touch
+materializes an already-resolved promise -> synchronous Get(then) -> getter at
+the touch, ctx=raf, outside the walk -> payload absorbed by update#1's rebuild
+-> survived x200.
+
+Re-read of run-19: "re-set does not invalidate the cached ::highlight(h) style"
+was observed under never-settled conditions, where a paint-A re-resolve completes
+only asynchronously (network) and is invisible in-attempt. Under warm-complete the
+same re-resolve completes synchronously in paint A. RUN-18's comment (L1121-1124)
+already said exactly this: "no pump happens until paint A resolves the
+::highlight() 1ch metrics: the FIRST use of trig, inside the negative-z walk."
+Run-23 data sides with run-18 against the run-20 h2 reasoning.
+
+RUN-24 direction (single-line relocation, covers both remaining tree paths): move
+ONLY the `void ff.loaded` touch into frame(1)'s BODY (update#0's rAF step, before
+style/layout/paint -- obs-probe proved the touch does not pump, and the face
+cannot complete before the RO add anyway). The promise is then materialized before
+paint A, so whichever completion fires first resolves it AT ITS COMPLETION SITE:
+- paint A -> Get(then) inside update#0's paint -> ctx=post-layout (set at L1179;
+  a walk ctx per L1782), payload mid-walk -> death candidate;
+- if paint A stays silent, update#1's h2 resolution -> ctx=paint-frame (the
+  original L1776 path).
+Do NOT move h2 into frame(1) body: its fresh style could resolve at update#0's
+style-for-paint (pre-traversal) and complete the face before the walk -> getter
+pre-walk -> absorbed. h2 stays at vsync#1 as the fallback pump.
+Beacon caveat: S.tRaf inits to -1 (L375) and is only stamped by the inner rAF
+callbacks, so a paint-A getter would read tRaf=-1 (ambiguous with run-22 pre-arm);
+stamp a tPaint in frame(1) body (or key the verdict on ctx=post-layout + tRO
+ordering) so the paint-A getter is unambiguous.
+
+Status: NOT LIVE. The tree's PIVOT branch does not apply (the getter already
+lands mid-attempt, one update late, not only at finish). Run-24 as above needs
+an operator reload.

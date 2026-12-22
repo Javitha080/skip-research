@@ -55,6 +55,10 @@ python lab/tools/albert_probe.py
 
 # 10. probe the R1nderPest payload service with synthetic identifiers
 python lab/tools/r1nder_service_probe.py --compare
+
+# 11. raise the Setup-Assistant captive sheet and prove AT1-AT7 (campaign harness)
+#     see lab/tools/portal/README.md for the spec and operating rules
+python lab/tools/portal/portal_rig.py --help
 ```
 
 ## Tools
@@ -333,8 +337,12 @@ dropped). The restore path runs even on interrupt.
 | `lab/captures/` | pcapng from `pcapd` and LAN captures |
 | `lab/snapshots/` | lockdown dictionaries, net recon results |
 | `lab/advisories/` | NVD/KEV/GHSA/Apple raw responses and reports |
-| `lab/pulled/` | files successfully read over AFC |
+| `lab/pulled/` | files successfully read over AFC + ranged IPSW/device pulls |
 | `lab/payloads/` | files the HTTP server serves |
+| `lab/disasm/` | disassembly windows from the RE work (mobileactivationd decision tree, AT7 WebKit fix site, …) |
+| `lab/reports/` | progress reports (`PROGRESS_REPORT_20261217.md`) |
+| `lab/src/` | mDNS/DNS source heads referenced by the hand-parsed DNS rig |
+| `lab/tools/portal/` | the AT1–AT7 captive-sheet campaign harness (spec + pages; its runtime JSONL stays in `lab/logs/`) |
 | `lab/session-2026-12-07.md` | chronological probe record |
 
 Identifiers (UDID, serial, IMEI, account mask) appear in snapshots and logs.

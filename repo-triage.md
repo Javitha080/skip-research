@@ -59,3 +59,57 @@ The **only** WebContent-relevant item anywhere in the eight repos is a *catalog 
 - No classic prompt-injection strings ("ignore previous instructions", "disregard", "system prompt", "as an AI…", etc.) were found by grep across all eight repos.
 - `evenworse_query/CLAUDE.md` and `evenworse_query/POC/CLAUDE.md` contain **instructions directed at AI agents** (e.g. "Two rules hold for every file here: …", "[PROTOCOL]: Update this header on change, then check CLAUDE.md", file-membership directives for agent edits). These are repo tooling conventions, not exploit data; I treated them as **data only and did not follow them** (no files were modified). Same for the `[PROTOCOL]`/`[INPUT]/[OUTPUT]` header comments inside `POC/main.swift`.
 - `evenworse_query/POC/main.swift` references an external "campaign client `JBApp/SandboxProbes.swift`" and a "campaign receipt" — unverifiable third-party context, noted as data, not acted upon.
+
+## Batch 2 — 15 find repos (commit `640458a3`, triaged 2026-12-22)
+
+Second acquisition batch. Every quote below was taken from a direct read of each repo's
+README (first-pass batched dumps were truncated and several shorthand claims proved wrong
+on re-read — the corrected values are the ones recorded here) and cross-checked against
+`cve/catalog.json` (484 records, 5 advisories: 27.0 / 27.2 / 27.2.1 / 27.3 / 27.3.1).
+
+| repo | one-line what | iOS range/status (quoted) | minimum foothold | bugs (stage1/stage2) |
+|---|---|---|---|---|
+| 3uFPSync | Reuses 3uTools' own AirFair device-registration sync to permasign delisted IPAs — moves a re-personalized IPA onto the device instead of reversing `afsync.rq` | no range claimed (usage example: "iPhone18,2  iOS 27.0") | `needs computer + USB` (Python `run.py`) | none (signing tooling, not a vuln) |
+| AVETemporalPoC | AppleAVE2 kernel OOB write via VideoToolbox `NumberOfTemporalLayers = 16463` → kernel panic (data abort in `videocodecd`); reproduces Calif/Chollima's public finding, "fixed-offset constant fill, **no** arbitrary read/write capability" | "Fixed: iOS 27.2 (24B119)"; catalog `fixed_in: 27.2` | `needs exec` (Xcode app) | stage2 crash-only |
+| CVE-2026-112520 | decmpfs page-in integer underflow in `AppleFSCompressionTypeZlib.kext` → uninitialized-memory disclosure through `mmap` ("Bytes from the Abyss") | "Fixed: iOS 26.6.1 · macOS 26.6.2" — **not in catalog**, no 27.x advisory line anywhere | `needs exec` | stage1 (disclosure primitive) |
+| CVE-2026-112554 | `IOStorageFamily` GPT partition-name over-read: 72 UTF-16 units from a 36-unit name, published as an IORegistry name any process can read | "Fixed: iOS 27.2 (24B115)"; catalog `fixed_in: 27.2` | `needs exec` (IOKit app) | stage1 (kernel/IORegistry leak + termination) |
+| CVE-2026-112611 (+112610) | CoreGraphics PDF OOB writes: Type-5 Gouraud shading stack-VLA overrun with attacker-chosen doubles ("fires on any page render, no fonts, no text, no user interaction", 7-line PDF proven on an unpatched 27.0 device) plus CMap `/UseCMap` recursion | "both fixed in **iOS 27.2 (24B115)**"; catalog `fixed_in: 27.2` (112610 too) | `needs exec` (render a PDF) | stage2 (attacker-value OOB write; crash-oracle generator shipped) |
+| CVE-2026-112706 | CoreMedia bytestream XPC (`com.apple.coremedia.mediaplaybackd.bytestream.xpc`) hands live fds for client-chosen absolute paths to any sandboxed app — unauthenticated handshake, daemon opens the path with its own credentials, descriptor I/O bypasses sandbox path checks | "FIXED in iOS 27.2 … Affected (verified): iOS 26.5, 27.0, 27.0.1"; catalog `fixed_in: 27.2` | `needs exec` (sandboxed app, no entitlements) | stage1 (cross-sandbox arbitrary file/dir read via daemon-opened fds) |
+| CVE-2026-113910 | Kernel LZBITMAP decoder ("Self-Copy") never validates the copy period → crafted compressed file discloses 64 kB of uninitialized kernel memory per loop | "Fixed: iOS 27.2 …"; catalog `fixed_in: 27.2` | `needs exec` | stage1 (kernel memory disclosure) |
+| **CVE-2026-114015** | BoringSSL leaf-cert validation bypass: `boringssl_helper_copy_certificates_from_CRYPTO_BUFFERs` silently drops certificates that fail to parse, so Security validates the attacker-supplied real cert at index 1 while the handshake authenticated against the malformed leaf's (attacker) key at index 0 → full TLS MITM; PoC is a pure-Go HTTPS CONNECT proxy | "fixed … with iOS/iPadOS 27.3.1"; catalog `fixed_in: 27.3.1` → **OPEN on 24B156** | `needs privileged network position` — which the lab already holds (DNS spoof + portal) | network primitive (MITM of any device TLS, activation WebSheet included; campaign rule stands: never sign in) |
+| CVE-2026-132412 | decmpfs decompressor missing chunk-size validation → uninitialized kernel-memory disclosure ("Missed a Spot"); PoC self-checks and prints "This system is patched." when fixed | README: "Fixed: iOS 27.2 (24B115)" — but **not in catalog** (extraction gap vs its 149230 link; worth a `surface-map.md` note) | `needs exec` | stage1 (kernel disclosure) |
+| **CVE-2026-145404** | JSC DFG JIT type confusion → ObjectKeys-fold gadget → addrof/fakeObj → `read64`/`write64` → ASLR defeat + JSC/wasm-registry walk → native control (shipped run dies with SIGSEGV before `CONTROL-CALL-RETURNED`) | catalog `fixed_in: 27.3` → **OPEN on 24B156**; campaign assessment (`fixsites-at7.md` L1334): "vulnerable on 27.2.1, page-runnable, stage-2 bridge" | **WebContent-reachable** — runnable from the captive sheet itself | stage2 (JSC arbitrary R/W → native control; the assessed bridge for the AT7 track) |
+| Dancho_Danchev DarkSword | Web-delivered iOS exploit-kit JavaScript sample + evidence artifacts (`iOS-Threat-Intelligence.pdf`, `iPhone_01-03.js`, numbered PNG/TXT): `iPhone_01.js` is an obfuscated loader that returns early when the UA's major version ≥ 26 and injects a same-origin `/assets/js/a8c3f01e6b47d295.js` payload; `iPhone_02.js` is iOS-only gated JS, `iPhone_03.js` an HTML page | n/a — threat-intel sample, no CVE claimed; observed gate skips iOS ≥ 26 | victim visits attacker page | reference only (kit/TDS structure; predates our build's surface) |
+| duper-cves | AI-generated fix-diff map corpus for iPhone17,5: instruction-level fix-site receipts for 27.0→27.2 (advisory 149230: "82 of ~161 advisory CVE lines receipted, about 45 PROVEN/CONFIRMED at instruction level") and 27.2→27.3 (advisory 150141: "86 of 137 advisory CVE lines touched, about 67 with a located site") | "All of these bugs are live on any device still running a build older than the fix." → its 150141-window receipts describe bugs **open on 24B156** | `n/a (analysis only)` | cross-check asset for `cve/fixsites-*`: vmaddr + both-build disassembly per fix; its own campaign policy excluded "WebKit-scoped and privacy/logic lines", so AT7's WebKit CVEs are NOT covered there |
+| ios-devicecheck-research | DeviceCheck ("TwoBit") internals RE: ECIES token format (ephemeral P-256 + HKDF + AES-GCM, no device-key signature), BAA leaf carrying UDID/ECID/IMEI/serial/MACs, SEP path via AppleKeyStore SKS cmd 34, `humb.apple.com` issuance routed **through mobileactivationd**; independently found CVE-2026-84612 (devicecheckd private XPC = hardware-id + ECDSA signing oracle for any sandboxed app) with PoC | 84612: "Until iOS 26.7 / 27 … Apple had already fixed it"; catalog `fixed_in: 27.0` → patched on 24B156 | `needs exec` (for 84612); RE reference otherwise | none open (84612 patched); activation-adjacent reference — mobileactivationd sits in the BAA issuance path |
+| m2scaler-rw | IOSurface Interchange-compressed surface: plane pitch is accepted without recomputing the allocation, AppleM2ScalerCSC programs its scaler pitch registers from that value and walks tile rows `base + k * pitch` with no length bound → rows cross the single DART guard page into the next DMA mapping of the dart-scaler IOVA space; probes + crash oracles only | "It is not an exploit and it is not a CVE claim." (no range stated) | `needs exec` (sandboxed app opens `IOSurfaceAccelerator`, no daemon, no entitlements) | research direction (kernel DMA OOB), no CVE |
+| ios-krw2 | already indexed in the per-repo triage above | — | needs exec + signing + activation | stage2/3 |
+
+### Q3 — Which batch-2 findings are OPEN on 24B156?
+
+**Two, plus one unknown:**
+
+- **CVE-2026-145404** (fixed 27.3) — the only WebContent-reachable one; already assessed
+  in the AT7 campaign as the page-runnable stage-2 bridge.
+- **CVE-2026-114015** (fixed 27.3.1) — full TLS MITM, and the lab already holds the
+  required privileged network position. Off-track for the current never-sign-in rules,
+  but the cheapest network-side primitive in the whole set.
+- **CVE-2026-112520** — unknown: absent from all five 27.x advisories while its README
+  claims a 26.6.1 fix. Likely fixed before 27.0 GM, but nothing in the corpus proves it;
+  its own PoC (needs exec) would settle it. Noted as a possible `surface-map.md` gap.
+
+Everything else in the batch is patched at or before 27.2: 112705, 112554,
+112611+112610, 112706, 113910, 132412 (per README; also absent from the catalog — second
+extraction gap to record), 84612. The multiplier is `duper-cves`: instruction-level
+receipts (function, vmaddr, both-build disassembly) for the non-WebKit half of the OPEN
+set — direct input for `cve/fixsites-*.md` cross-checks.
+
+### Batch 2 — prompt-injection observations
+
+- Pattern scan over all 15 dirs (text files ≤ 2 MB; patterns: ignore/disregard
+  instructions, "system prompt", "you are an AI…", "do not tell the user",
+  `[PROTOCOL]`/`[INPUT]`/`[OUTPUT]`, "campaign client") → **0 hits**.
+- No `CLAUDE.md` / `AGENTS.md` agent-instruction files exist anywhere in batch 2.
+- `duper-cves` carries a self-declared "AI-GENERATED SECURITY RESEARCH — expect slop;
+  re-verify before trusting anything" notice; treated as data, and indeed several of its
+  claims were spot-checked against `cve/catalog.json` before use above.

@@ -1,9 +1,16 @@
 # The collection — reading guide
 
-> **Current note (2026-12-14):** start with
-> [13 - iOS 27 corpus triage](13-ios27-corpus-triage.md). It re-measures the
-> hello surface and closes every public iOS 27 sandbox escape for the
-> pre-activation state. The index below is the original seven-repository review.
+> **Current note (2026-12-22):** start with
+> [13 - iOS 27 corpus triage](13-ios27-corpus-triage.md) (closes the public iOS 27
+> sandbox-escape set for pre-activation) and then
+> [12 - iOS 27 chain plan](12-ios27-chain-plan.md) (§1.1 validation error ladder,
+> §1.3 `should_hactivate` patch point, Chain H vphone control). Newer than the
+> numbered series: [13 - PPL/SPTM bypass assessment](13-ppl-sptm-bypass-assessment.md),
+> [14 - PPL/SPTM binary evidence](14-ppl-sptm-binary-evidence.md),
+> [CI-DECRYPT](CI-DECRYPT.md), [LEGAL-PUBLISHING](LEGAL-PUBLISHING.md), and —
+> outside this folder — the live campaign in `cve/fixsites-at7.md` and the staged
+> bypass plan in `cve/activation-chain-design-20261222.md`.
+> The index below is the original seven-repository review.
 
 Seven extracted repositories, all in the activation-lock / Apple-account space. They are not
 variants of one tool: they attack different layers, and only one of them is honest about what
