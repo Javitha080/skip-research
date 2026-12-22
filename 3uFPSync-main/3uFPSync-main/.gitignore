@@ -1,0 +1,6 @@
+# Local environment and generated script outputs
+.venv/
+artifacts/
+__pycache__/
+*.pyc
+.DS_Store
