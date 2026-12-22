@@ -84,6 +84,12 @@ Runtime logs (`lab/logs/`, `lab/snapshots/`) stay local per `.gitignore`.
   progress reports (`lab/reports/`)
 - `docs/` — chain plans, corpus triage, PPL/SPTM assessments, CI and
   legal/publishing notes
+- `research/` — third-party research collections (moved from the
+  space-containing root folders; see `WORKSPACE.md`)
+- `artifacts/`, `records/` — disassembly exports, runtime logs, device
+  records, session transcripts (mostly local-only per `.gitignore`)
+- `maintenance/` — workspace organization utility, its move record, and the
+  verification report
 - `poc/` — the 16 assessed PoC/0-day submissions + research reference
 - `submission/` — per-PoC writeups (#02/#23/#40/#42)
 - `repo-triage.md` — what each exploit repo in the workspace needs to run,

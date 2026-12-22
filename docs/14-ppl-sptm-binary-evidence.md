@@ -35,7 +35,7 @@
 
 ## 14.1 hotd0g — what it is, where it stops
 
-Source: `ios 27 sandbox scape/hotd0g-main/hotd0g-main/`.
+Source: `research/ios-27-sandbox/hotd0g-main/hotd0g-main/`.
 
 | Stage | Mechanism | Evidence |
 |---|---|---|
@@ -151,7 +151,7 @@ pinned receipt.
   - The userspace syslog captures (`lab/logs/syslog-*.jsonl`, 2026-12-10…17) contain **0** hits for
     `SPTM`/`PPL`/`pmap_cs`/`allow_invalid`; that is expected — `syslog_relay` does not carry kernel boot text
     (known PPL strings are absent from it too), so it is not evidence of non-enforcement either way.
-- The only SPTM decompilation in the corpus (`ios 27 reaserch/natsuk1-main/reports/SPTM_27.2_TTBAT_2026-11-04.md`,
+- The only SPTM decompilation in the corpus (`research/ios-27/natsuk1-main/reports/SPTM_27.2_TTBAT_2026-11-04.md`,
   SPTM 820.40.24 / 24B115) was measured on **iPhone14,7 / T8110 (A15)** — technique reference, not a measurement
   of this phone. Its own result: no public SPTM bypass on 27.2 from sandbox (Rocket/Gruber dead; public PE dead;
   TTBAT-skip alive but needs a paddr primitive).
@@ -273,7 +273,7 @@ produce activation — the record remains Apple-rooted (`_verify_activation_reco
 | `D:\…\ipsw\kernelcache.24C69.macho` | Darwin 27.3.0 xnu-13432.62.1~10 T8101; `__DATA_SPTM` at vm `0xfffffff0080fc000` size `0x4c000` foff `0x10f8000`; same pmap_cs set; no `allow_invalid` |
 | `lab/pulled/kernelcache.24A446.bin`, `kernelcache.24B119.bin` | SPTM segment/strings already in 27.0 and 27.2 T8101 kernels |
 | `analysis/ibss.bin` / `ibec.bin` / `iboot.bin` / `llb.bin` | one identical T8101 bootloader payload (`t8101`, `SPTM.TXM.CL4`, `lay_out_sptm_objects`, Exclave FUD paths) |
-| `ios 27 sandbox scape/hotd0g-main/…/README.md`, `poc/hotd0g/Hotd0gShim.m`, `…/project.pbxproj` | hotd0g mechanism, XPC caller requirement, plain-app target (no entitlements) |
+| `research/ios-27-sandbox/hotd0g-main/…/README.md`, `poc/hotd0g/Hotd0gShim.m`, `…/project.pbxproj` | hotd0g mechanism, XPC caller requirement, plain-app target (no entitlements) |
 | `analysis/dsc_hotd0g_hits2.txt`, `docs/12-ios27-chain-plan.md` App. I.1/I.3 | selectors exist in 24B156 DSC; NOT REACHABLE pre-activation |
 | `docs/13-ios27-corpus-triage.md` §13.1–13.4 | 13-service hello surface; `installation_proxy` etc. `InvalidService`; corpus gate table |
 | `poc/ios-26-activation-research-main/…/README.md:25,45`; `ranking_vulnb.md` | #27 claim; missing writeup (404); different test device; not in ranking |

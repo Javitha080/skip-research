@@ -1,6 +1,6 @@
 # 04 — Activation Lock Research Map (combined, both workspaces)
 
-The master research mapping for the stated objective — **Activation Lock bypass research** — now integrating the `poc` workspace with the parent `github reserchers` collection. Supersedes/extends `../github reserchers/research-map/05-ACTIVATION-LOCK-RESEARCH.md`.
+The master research mapping for the stated objective — **Activation Lock bypass research** — now integrating the `poc` workspace with the parent `research/researcher-collections` collection. Supersedes/extends `../../research/researcher-collections/research-map/05-ACTIVATION-LOCK-RESEARCH.md`.
 
 ---
 
@@ -16,7 +16,7 @@ Find My account binding → device identity & provisioning → activation record
 
 Both workspaces were assembled against different halves of that chain:
 
-| Chain link | Parent workspace (`github reserchers`) | This workspace (`poc`) |
+| Chain link | Parent workspace (`research/researcher-collections`) | This workspace (`poc`) |
 |---|---|---|
 | **Token / account layer** | 5 repos: ID-token validators, MMe/Find-My token decryptor, Apple Pay crypto ([02](../github%20reserchers/research-map/02-APPLE-AUTH-TOKENS.md)) | — |
 | **Device access layer** | WQToolkit, filza-wq, 3 scanners/RE tools ([01](../github%20reserchers/research-map/01-SCANNERS-AND-RE-TOOLING.md)) | **`worse_query` + `bad_query`** — the *origin* primitives those packages build on ([01](01-CONTAINER-QUERY-ESCAPES.md)); `property-lister` artifact extraction ([03](03-DEFENSE-AND-TOOLING.md)) |
@@ -101,4 +101,4 @@ Unchanged from the parent doc, with updated status:
 
 ---
 
-*Compiled from full source-level review of all 8 repos in `poc` + prior review of all 21 in `github reserchers`, 2026-12-09. Index: [00](00-MASTER-MAP.md) · [01](01-CONTAINER-QUERY-ESCAPES.md) · [02](02-EXPLOIT-POCS.md) · [03](03-DEFENSE-AND-TOOLING.md) · parent docs at `../github reserchers/research-map/`.*
+*Compiled from full source-level review of all 8 repos in `poc` + prior review of all 21 in `research/researcher-collections`, 2026-12-09. Index: [00](00-MASTER-MAP.md) · [01](01-CONTAINER-QUERY-ESCAPES.md) · [02](02-EXPLOIT-POCS.md) · [03](03-DEFENSE-AND-TOOLING.md) · parent docs at `../../research/researcher-collections/research-map/`.*

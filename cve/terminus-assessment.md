@@ -72,7 +72,7 @@ escape + SPTM bypass + code-signing/trustcache bypass + persistence.
 ## Companion finding: worse_query = CVE-2026-132413 (in workspace)
 
 The same writeup pins down an item already sitting in
-`ios 27 sandbox scape/worse_query-main/`:
+`research/ios-27-sandbox/worse_query-main/`:
 
 - App with an App Group container asks the container manager for a
   sandbox extension to an **arbitrary path** → escapes the app

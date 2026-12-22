@@ -32,7 +32,7 @@ is demonstrated, and the repo already routed around the whole problem —
 
 ## 2. Why hotd0g is the wrong tool
 
-hotd0g (`ios 27 sandbox scape/hotd0g-main/`) is a two-bug **userland** chain:
+hotd0g (`research/ios-27-sandbox/hotd0g-main/`) is a two-bug **userland** chain:
 
 | Stage | Bug | Yields |
 |---|---|---|
@@ -121,7 +121,7 @@ Same provenance, same missing-writeup problem.
 
 ### 4.2 The live SPTM analysis — real work, but on a different SoC
 
-`ios 27 reaserch/natsuk1-main/reports/SPTM_27.2_TTBAT_2026-11-04.md` (Ghidra, SPTM 820.40.24,
+`research/ios-27/natsuk1-main/reports/SPTM_27.2_TTBAT_2026-11-04.md` (Ghidra, SPTM 820.40.24,
 24B115) — **target was iPhone14,7 / T8110 = iPhone 14 / A15, not our iPhone 12 / A14.** Treat as
 technique reference (§3). Verdict table, all **Confirmed by decompilation on that device**:
 
@@ -221,12 +221,12 @@ vs GMMU TLBI. Unexplored, needs dynamics.
 | Path | What it establishes |
 |---|---|
 | `lab/reports/PROGRESS_REPORT_20261217.md` | wall **j** (SPTM+PPL walled), §3.4 data-only chain + per-CVE localization, §4 walls |
-| `ios 27 reaserch/natsuk1-main/reports/SPTM_27.2_TTBAT_2026-11-04.md` | SPTM 820.40.24 decompilation: TTBAT-skip alive, Rocket/Gruber dead, paddr routes closed, live AutoLog27 receipts |
+| `research/ios-27/natsuk1-main/reports/SPTM_27.2_TTBAT_2026-11-04.md` | SPTM 820.40.24 decompilation: TTBAT-skip alive, Rocket/Gruber dead, paddr routes closed, live AutoLog27 receipts |
 | `poc/ios-26-activation-research-main/.../README.md` | finding **#27** PPL bypass (Confirmed, arm64e), #28 physical R/W; `documentation/bounty/` absent |
 | `repo-triage.md` | hotd0g mechanism and `needs exec` foothold; post-escape activity is plain file I/O |
 | `analysis/maps/sandbox_map.md` | hotd0g Confirmed on 24B156 at instruction level |
 | `docs/12-ios27-chain-plan.md` | hotd0g NOT REACHABLE pre-activation |
 | `README.md` | target build, SoC claim, headline verdicts |
 | `analysis/FINDINGS.md:3` · `ACTIVATION-LOCK-RESEARCH.md:1` | **device identity: iPhone 12 / `iPhone13,2`·`iPhone13,3` / A14 `t8101` / boards `d53gap`·`d53pap`** |
-| `session-246f27ea-*.md:707-740` | 24B156 BuildManifest keys incl. `Ap,SecurePageTableMonitor`, `Ap,TrustedExecutionMonitor` |
+| `records/sessions/session-246f27ea-*.md:707-740` | 24B156 BuildManifest keys incl. `Ap,SecurePageTableMonitor`, `Ap,TrustedExecutionMonitor` |
 | `ACTIVATION-LOCK-RESEARCH.md:12,125,228` | no bootrom path on A14 — checkm8 stops at A11 |

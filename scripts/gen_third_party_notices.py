@@ -22,8 +22,7 @@ LICENSE_FILE = re.compile(r'(^|/)(LICENSE|LICENCE|COPYING|NOTICE)(\.|[^/]*$)', r
 
 # Directories that are this repository's own work, not vendored projects.
 OWN = {'scripts', 'docs', 'analysis', 'lab', 'poc', '.github', 'manifests',
-       'ios 27 reaserch', 'ios 27 sandbox scape', 'cve', 'store_activation_record',
-       'lockcrypto_verify_device_cert', 'ActivationRecordFromData'}
+       'research', 'artifacts', 'cve'}
 
 # Projects whose license constrains how this repository as a whole may be
 # used, as opposed to merely requiring that their own text travel with them.
@@ -113,6 +112,11 @@ def copyright_lines(text, limit=3):
 def upstream_of(path):
     """Map a license file path to the vendored project directory it belongs to."""
     parts = path.split('/')
+    # research/ and artifacts/ nest one level deeper than poc/: the project
+    # root is the third segment, e.g.
+    # research/ios-27-sandbox/hotd0g-main/hotd0g-main/LICENSE -> .../hotd0g-main
+    if parts[0] in ('research', 'artifacts'):
+        return '/'.join(parts[:3]) if len(parts) >= 3 else parts[0]
     if len(parts) >= 2 and parts[0] in OWN and parts[1] not in OWN:
         # e.g. poc/record11-main/record11-main/LICENSE -> poc/record11-main
         return '/'.join(parts[:2])

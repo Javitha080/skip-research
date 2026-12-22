@@ -8,8 +8,15 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 > the expanded `cve/` folder (AT7 campaign log, activation chain design, per-CVE
 > assessments, raw 27.3 advisory), 15 new third-party PoC/CVE find dirs at top level,
 > `lab/disasm/` growth (43 → 473 windows), and docs 13–14 + CI/LEGAL notes.
-> Sections 8–10 remain the 2026-12-08 snapshot; campaign state lives in
+> Sections 8-10 remain the 2026-12-08 snapshot; campaign state lives in
 > `cve/fixsites-at7.md` and `cve/activation-chain-design-20261222.md`.
+>
+> **Organization 2026-12-22:** root-level collections moved per `WORKSPACE.md`
+> — `github reserchers` → `research/researcher-collections/`, `ios 27 reaserch`
+> → `research/ios-27/`, `ios 27 sandbox scape` → `research/ios-27-sandbox/`;
+> loose assembly exports, runtime logs, and session transcripts → `artifacts/`
+> and `records/`. Paths in this document follow the new layout; the counts
+> remain as measured on the dates above.
 
 ## 1. Top level
 
@@ -22,7 +29,7 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 | `cve/` | dir | 23 files | iOS 27 → 27.3 CVE catalog, AT7 campaign log, chain design (see §5) |
 | `docs/` | dir | 19 files | Numbered research notes 01–14 + CI/LEGAL/README (see §4) |
 | `CVE-2026-114015-main/` … `AVETemporalPoC-CVE-2026-112705-main/` (15 dirs) | dirs | ~470 files | New PoC finds 2026-12-22: BoringSSL leaf-skip MITM (114015, live), WebKit JIT arb RW (145404, live), duper-cves 27.2→27.3 diffs, DarkSword sbx, ios-krw2, m2scaler, 3uFPSync, devicecheckd — verdicts in `repo-triage.md` + `cve/*-assessment.md` |
-| `github reserchers/` | dir | 280 files | 12 third-party repos (see §7) |
+| `research/researcher-collections/` | dir | 280 files | 12 third-party repos (see §7) |
 | `iActivator-main/` | dir | 111 files | iActivator activation tool (docs/04) |
 | `iCloud-bypass-via-USB-master/` | dir | 7 files | USB iCloud bypass notes (docs/05) |
 | `ios-activation-protocol-notes-main/` | dir | 18 files | Independent activation-protocol RE — corroborates L6 wall; reference `activation.py` (OPTIONS_SKIP, deviceActivation POST) |
@@ -121,7 +128,7 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 | `worse_query-main` | 17 | Query bug variant |
 | `WQGuard-main` | 140 | WQ guard research |
 
-## 7. `github reserchers/` repos
+## 7. `research/researcher-collections/` repos
 
 | Repo | Files | Relevance |
 |---|---|---|

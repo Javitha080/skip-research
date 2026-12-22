@@ -1,6 +1,6 @@
 # hotd0g — assessment (iOS 15.0–27.3 RC sandbox escape, public 0-day)
 
-Source: `ios 27 sandbox scape/hotd0g-main/hotd0g-main/` (README + `poc/`
+Source: `research/ios-27-sandbox/hotd0g-main/hotd0g-main/` (README + `poc/`
 Xcode project) + prior DSC presence scan of the target's own dyld shared
 cache (`analysis/dsc_hotd0g_hits.txt`, `analysis/dsc_hotd0g_extra.txt`,
 scripts `scripts/dsc_hotd0g_{scan,scan2,extra}.py`).

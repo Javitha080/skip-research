@@ -10,7 +10,7 @@ that license must be honoured as written -- including copyleft terms
 (GPL, MPL-2.0), the PolyForm Noncommercial restriction, and Apache-2.0's
 requirement that `NOTICE` text travel with the code.
 
-22 projects, 102 license files, 8 NOTICE files.
+27 projects, 109 license files, 8 NOTICE files.
 
 ## Restrictions that bind this repository
 
@@ -35,19 +35,18 @@ here instead of being left in the inventory.
 
 | Project | License | License files |
 |---|---|---|
+| `3uFPSync-main` | MIT | 1 |
 | `ApplePie-main` | Apache-2.0, GPL-3.0 | 2 |
 | `appleservices-family-private-master` | MIT, PolyForm-Noncommercial-1.0.0 | 2 |
 | `credentials-support-main` | Apache-2.0, custom / see file | 2 |
+| `CVE-2026-145404-PoC-main` | MIT | 2 |
 | `ghostunnel-master` | Apache-2.0, BSD, CC0-1.0, GPL-2.0, ISC, MIT, custom / see file | 78 |
 | `iActivator-main` | MIT | 1 |
 | `iCloud-bypass-via-USB-master` | GPL-3.0 | 1 |
-| `ios 27 sandbox scape/airlift-main` | MIT | 1 |
-| `ios 27 sandbox scape/evenworse_query-main` | MIT | 1 |
-| `ios 27 sandbox scape/hotd0g-main` | GPL-3.0 | 1 |
-| `ios 27 sandbox scape/kamui-escape-main` | MIT | 1 |
-| `ios 27 sandbox scape/worse_query-main` | GPL-3.0 | 1 |
-| `ios 27 sandbox scape/WQGuard-main` | MIT | 1 |
 | `ios-activation-protocol-notes-main` | MIT | 1 |
+| `ios-devicecheck-research-main` | MIT | 1 |
+| `ios-krw2-main` | MIT | 2 |
+| `LICENSE` | MIT | 1 |
 | `poc/CVE-2026-111497-PoC-main` | MIT | 1 |
 | `poc/ios-26-activation-research-main` | MIT | 1 |
 | `poc/iOS-kernel-UAF-main` | CC0-1.0 | 1 |
@@ -56,18 +55,27 @@ here instead of being left in the inventory.
 | `poc/R1nderPest-2.4release` | GPL-3.0 | 1 |
 | `poc/record11-main` | MIT | 1 |
 | `R1nderPest-main123` | GPL-3.0 | 1 |
+| `research/ios-27-sandbox/airlift-main` | MIT | 1 |
+| `research/ios-27-sandbox/evenworse_query-main` | MIT | 1 |
+| `research/ios-27-sandbox/hotd0g-main` | GPL-3.0 | 1 |
+| `research/ios-27-sandbox/kamui-escape-main` | MIT | 1 |
+| `research/ios-27-sandbox/worse_query-main` | GPL-3.0 | 1 |
+| `research/ios-27-sandbox/WQGuard-main` | MIT | 1 |
 | `rootca-main` | MPL-2.0 | 1 |
 
 ## License and copyright files
 
 | Path | License | Copyright / notice line |
 |---|---|---|
+| `3uFPSync-main/3uFPSync-main/LICENSE` | MIT | Copyright (c) 2026 khanhduytran0 |
 | `ApplePie-main/ApplePie-main/bin/dependencies/LICENSE` | Apache-2.0 | "Licensor" shall mean the copyright owner or entity authorized by |
 | `ApplePie-main/ApplePie-main/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
 | `appleservices-family-private-master/appleservices-family-private-master/internal/sap/LICENSE` | MIT | Copyright (c) 2021 Majd Alfhaily |
 | `appleservices-family-private-master/appleservices-family-private-master/LICENSE` | PolyForm-Noncommercial-1.0.0 | Required Notice: Copyright (c) 2026 wangshen233 and contributors |
 | `credentials-support-main/credentials-support-main/docs/apidoc/legal/LICENSE` | custom / see file |  |
 | `credentials-support-main/credentials-support-main/LICENSE` | Apache-2.0 | "Licensor" shall mean the copyright owner or entity authorized by |
+| `CVE-2026-145404-PoC-main/CVE-2026-145404-PoC-main/LICENSE` | MIT | Copyright (c) 2026 Speedyfriend67 |
+| `CVE-2026-145404-PoC-main/LICENSE` | MIT | Copyright (c) 2026 Speedyfriend67 |
 | `ghostunnel-master/ghostunnel-master/certloader/internal/test/LICENSE` | Apache-2.0 | "Licensor" shall mean the copyright owner or entity authorized by |
 | `ghostunnel-master/ghostunnel-master/certstore/LICENSE.md` | MIT | Copyright (c) 2017 Ben Toews. |
 | `ghostunnel-master/ghostunnel-master/LICENSE` | Apache-2.0 | "Licensor" shall mean the copyright owner or entity authorized by |
@@ -148,13 +156,11 @@ here instead of being left in the inventory.
 | `ghostunnel-master/ghostunnel-master/vendor/software.sslmate.com/src/go-pkcs12/LICENSE` | BSD | Copyright (c) 2015, 2018, 2019 Opsmate, Inc. All rights reserved. |
 | `iActivator-main/iActivator-main/LICENSE` | MIT | Copyright (c) 2026 mr1garik |
 | `iCloud-bypass-via-USB-master/iCloud-bypass-via-USB-master/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
-| `ios 27 sandbox scape/airlift-main/airlift-main/LICENSE` | MIT | Copyright (c) 2026 Johnny Franks |
-| `ios 27 sandbox scape/evenworse_query-main/evenworse_query-main/LICENSE` | MIT | Copyright (c) 2026 kindmops |
-| `ios 27 sandbox scape/hotd0g-main/hotd0g-main/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
-| `ios 27 sandbox scape/kamui-escape-main/kamui-escape-main/LICENSE` | MIT | Copyright (c) 2026 KAMUI contributors |
-| `ios 27 sandbox scape/worse_query-main/worse_query-main/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
-| `ios 27 sandbox scape/WQGuard-main/WQGuard-main/LICENSE` | MIT | Copyright (c) 2026 WQGuard Contributors |
 | `ios-activation-protocol-notes-main/ios-activation-protocol-notes-main/LICENSE` | MIT | Copyright (c) 2026 AthenDrakomin-hub |
+| `ios-devicecheck-research-main/ios-devicecheck-research-main/LICENSE` | MIT | Copyright (c) 2026 Leeksov |
+| `ios-krw2-main/ios-krw2-main/third_party/darksword/XPF/external/ChOma/LICENSE` | MIT | Copyright (c) 2023 Lars Fröder |
+| `ios-krw2-main/ios-krw2-main/third_party/darksword/XPF/LICENSE.md` | MIT | Copyright (c) 2024 Lars Fröder |
+| `LICENSE` | MIT | Copyright (c) 2026 Javitha080 and contributors. |
 | `poc/CVE-2026-111497-PoC-main/CVE-2026-111497-PoC-main/LICENSE` | MIT | Copyright (c) 2026 |
 | `poc/ios-26-activation-research-main/record11-main/LICENSE` | MIT | Copyright (c) 2025 한나김 |
 | `poc/iOS-kernel-UAF-main/iOS-kernel-UAF-main/LICENSE` | CC0-1.0 | exclusive Copyright and Related Rights (defined below) upon the creator |
@@ -163,6 +169,12 @@ here instead of being left in the inventory.
 | `poc/R1nderPest-2.4release/R1nderPest-2.4release/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
 | `poc/record11-main/record11-main/LICENSE` | MIT | Copyright (c) 2025 한나김 |
 | `R1nderPest-main123/R1nderPest-main/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
+| `research/ios-27-sandbox/airlift-main/airlift-main/LICENSE` | MIT | Copyright (c) 2026 Johnny Franks |
+| `research/ios-27-sandbox/evenworse_query-main/evenworse_query-main/LICENSE` | MIT | Copyright (c) 2026 kindmops |
+| `research/ios-27-sandbox/hotd0g-main/hotd0g-main/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
+| `research/ios-27-sandbox/kamui-escape-main/kamui-escape-main/LICENSE` | MIT | Copyright (c) 2026 KAMUI contributors |
+| `research/ios-27-sandbox/worse_query-main/worse_query-main/LICENSE` | GPL-3.0 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> |
+| `research/ios-27-sandbox/WQGuard-main/WQGuard-main/LICENSE` | MIT | Copyright (c) 2026 WQGuard Contributors |
 | `rootca-main/rootca-main/LICENSE` | MPL-2.0 |  |
 
 ## NOTICE files (Apache-2.0 attribution)

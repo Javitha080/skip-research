@@ -39,6 +39,7 @@ lab/venv-pmd3-10/
 ipsw-diffs-main/
 Legacy-iOS-Kit-main/
 github reserchers/
+research/researcher-collections/
 
 # === Tooling / scratch ===
 __pycache__/
@@ -47,3 +48,8 @@ __pycache__/
 0x1002d7fe8/
 hs_err_pid*.log
 replay_pid*.log
+
+# === Organization run artifacts — local only ===
+# attempt log embeds a full metadata inventory and device-identity filenames
+# (ECID/serial); never commit. See docs/CI-DECRYPT.md identifier policy.
+maintenance/organization-attempt-01.json

@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "checked_at": "2026-12-22T15:19:25+00:00",
+  "files_before": 329510,
+  "files_after": 329510,
+  "digest_before": "12f1f59c61761e2d57d40adf774a5a37a546022b6092483a890a80e5a1067a3c",
+  "digest_after": "4581282cd7238581e1dad05ee9333312938046288603ac276e78c6dac5e37ee7",
+  "moves_declared": 32,
+  "moves_applied": 32,
+  "moves_skipped_destination_exists": [],
+  "sources_missing": [],
+  "device_identity_files_moved": 2,
+  "unexplained_counts": {
+    "vanished": 0,
+    "appeared": 0
+  },
+  "unexplained_vanished_sample": [],
+  "unexplained_appeared_sample": []
+}
