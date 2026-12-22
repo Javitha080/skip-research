@@ -190,3 +190,25 @@ Net: the online state changes nothing in the activation protocol. The wall remai
 Apple-signed V2 baseband ticket, and the only daemon-level faults found on 24B156 are
 clean aborts (ObjC selector/type errors) or discarded resource samples - no memory
 corruption and no controllable primitive.
+
+## 8. Catalog extraction gaps (batch-2/3 triage, 2026-12-22/23)
+
+Two CVEs referenced by triaged PoC repos are absent from `cve/catalog.json` (484 records,
+5 advisories). Neither affects the component counts above - both are `needs exec`, outside
+the pre-activation surface - but the gaps are recorded so the catalog's coverage claims
+stay honest:
+
+- **CVE-2026-132412** - decmpfs decompressor missing chunk-size validation ("Missed a
+  Spot"). Its README says "Fixed: iOS 27.2 (24B115)" and links advisory 149230, whose
+  other lines ARE in the catalog -> **extraction gap** (the record should exist with
+  `fixed_in: 27.2`; patched on 24B156 either way, so surface status is unaffected).
+- **CVE-2026-112520** - decmpfs page-in integer underflow in
+  `AppleFSCompressionTypeZlib.kext` ("Bytes from the Abyss"). README claims a
+  **26.6.1** fix; absent from all five 27.x advisories -> **status unknown** (almost
+  certainly fixed before 27.0 GM, but nothing in the corpus proves it; its own PoC would
+  settle it). Until then treat as unknown-but-probably-patched.
+
+Also noted while cross-checking: **CVE-2026-145459** (MobileBackup, advisory 150281,
+in-the-wild, fixed 27.3.1) IS present and correct - `fixed_in: 27.3.1`, `app-only`,
+`file-rw`, `code-exec` -> open on 24B156 but requires exec + a backup flow, off this
+surface (see `docs/notes/repo-triage.md` batch 3, Q4).
