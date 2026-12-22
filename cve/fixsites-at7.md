@@ -1879,3 +1879,78 @@ ordering) so the paint-A getter is unambiguous.
 Status: NOT LIVE. The tree's PIVOT branch does not apply (the getter already
 lands mid-attempt, one update late, not only at finish). Run-24 as above needs
 an operator reload.
+
+## Run 24 verdict (2026-12-23 01:26:10 - 01:35:32, att 1-200, LOOP CAP, 0 deaths)
+
+Payload: SHA-256 270646CE9129DE04C9996AA89EFC0625827645D04F3C4E69EBCF5377D33C4C13
+(touch moved into frame(1) body; S.tPaint stamp; unconditional arm1-st). Log
+portal-20261221-123353.jsonl; 3,588 rows since first arm0-st. All counts below
+are from run24_verdict.py / run24_tally.py over that window.
+
+RELOCATION WORKED — the design behaved exactly as specified:
+
+- arm0-st=unloaded 200/200 (tp p50=141 ms, min 59, max 3787): the touch lands
+  pre-paint in update#0's rAF step and the face is still incomplete at that
+  instant on EVERY attempt — the promise is materialized before paint A can
+  complete it. (Run-23's failure mode — completion before touch — is gone.)
+- arm1-st=loaded 200/200, arm1-skip ff=1&added=1&done=1 199 (one att-1 group
+  merge): at update#1's vsync the face is always already loaded and S.done —
+  paint A owned the completing pump on every single attempt; h2 never even
+  registered. The "who owned it" split resolved unanimously to paint A.
+- reentry tG >= tPaint on 200/200 (post-layout: n=133, +3..9 ms, p50 5;
+  gap: n=67, +3..7 ms, p50 5), tPaint missing 0, tRaf=-1 on all 200 — the
+  predicted tRaf caveat materialized exactly (no inner rAF had stamped yet at
+  getter time), and tPaint proves every getter fired AFTER the touch, i.e. off
+  the materialized promise, never at the touch itself (run-23's ctx=raf
+  +0-3 ms shape is absent entirely).
+- Mutated 200/200 (removed=46 held=4131 blobs=1307), post survived 200/200.
+  LOOP-CAP att=200 at 01:35:32 (t=1797969930583). 0 deaths, 0 crash pages,
+  no screen-lock stall this cycle.
+
+GETTER-SITE SPLIT (the run-24 question):
+
+- ctx=post-layout frame=1: 133/200 (66.5%) — Get(then) fired inside update#0's
+  paint walk. This is the in-walk class the campaign has been chasing: the
+  getter runs during the guarded traversal, the handler frees the 384 B
+  z-order buffer (first removeChild -> clear() -> deallocateBuffer) while the
+  range-for's captured __begin/__end still name it (fixsites L1215-1216), then
+  sprays, then returns INTO the walk's next slot read.
+- ctx=gap frame=1: 67/200 (33.5%) — same materialized promise, but Success
+  arrived as a task after markGap: completion outside any walk, payload
+  absorbed (the run-23 class, now only a third instead of all).
+
+Both classes complete fast (<=9 ms from touch) — the gap split is not a slow
+completion, it is an async-task landing between phases.
+
+SURVIVAL DIAGNOSIS (why 133 in-walk frees x 0 deaths):
+
+The walk does continue after reentry (range-for captures begin/end once — no
+dirty-flag bail, L1215), so every post-layout attempt performed a real
+mid-walk free of the buffer the walk was iterating, and all 133 survived.
+Therefore the reclaim never places 0x41 at the read offset:
+
+- Path A (refill the 384 B pointer buffer): blobShot does
+  new Blob(["A".repeat(n)]) — a STRING part. If StringBuilder::append(String&&)
+  takes WTF's adoption fast path (empty builder holds the StringImpl directly),
+  no primary-heap fastMalloc(384) ever happens, the freed block is never taken,
+  and the walk reads stale-but-valid slot pointers = benign junk. This fits
+  every data point: run-13's 300..400 sweep 0/200, run-14's exact+dense+[256,1024]
+  step-8 sweep 0/200 (comment L496-504), and now 133/133 in-walk survivals.
+  Note runs 13/14 could NOT have tested this — their getters were outside the
+  walk; run-24 is the first real test of the spray, and it failed to land.
+- Path B (reclaim the 46 freed RenderLayer TZone blocks with events carrying
+  0x41414141 int fields): 0/200 as well — an Event must land in a freed
+  RenderLayer's exact TZone class at the slot the walk derefs.
+
+RUN-25 direction (reclaim-side only; trigger and pump attribution are solved):
+
+1. Force an eager primary-heap copy: switch blobShot to BYTE parts —
+   new Blob([new Uint8Array(n).fill(0x41)]) — a byte view cannot be adopted as
+   a String, so BlobBuilder must copy into its buffer: fastMalloc(N) on the
+   primary heap with raw 0x41, taken LIFO off the freelist head immediately
+   after the free (line 506 -> first shot, before the 46 teardowns churn the
+   class). Keep the string shots as a control arm.
+2. Optionally shrink the 33.5% gap-third (async Success) to double the
+   effective in-walk sample; not required for (1) to be testable.
+3. Verdict keys unchanged: arm0-st, arm1-st split, ctx class, tG/tPaint/tRaf,
+   deaths = reentry-without-post.
