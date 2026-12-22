@@ -1,8 +1,8 @@
 {
-  "recorded_at": "2026-12-22T15:19:25+00:00",
+  "recorded_at": "2026-12-22T19:36:26+00:00",
   "root": "C:\\Users\\Xe0n0\\Downloads\\Compressed\\skip reaserch",
   "run": "python maintenance/organize_workspace.py",
-  "verification": "see organization-verification.json - status ok, 329510 files before/after, 32/32 moves applied, 0 unexplained",
+  "verification": "regenerated on each apply; see organization-verification.json",
   "move_map": {
     "github reserchers": "research/researcher-collections",
     "ios 27 reaserch": "research/ios-27",
@@ -35,12 +35,168 @@
     "eval_ucrt_trust.asm": "artifacts/disassembly/eval_ucrt_trust.asm",
     "eval_ucrt_trust_core.asm": "artifacts/disassembly/eval_ucrt_trust_core.asm",
     "verify_ucrt.asm": "artifacts/disassembly/verify_ucrt.asm",
-    "verify_ucrt_tail.asm": "artifacts/disassembly/verify_ucrt_tail.asm"
+    "verify_ucrt_tail.asm": "artifacts/disassembly/verify_ucrt_tail.asm",
+    "3uFPSync-main": "collections/imports/3uFPSync-main",
+    "ApplePie-main": "collections/imports/ApplePie-main",
+    "appleservices-family-private-master": "collections/imports/appleservices-family-private-master",
+    "AVETemporalPoC-CVE-2026-112705-main": "collections/imports/AVETemporalPoC-CVE-2026-112705-main",
+    "credentials-support-main": "collections/imports/credentials-support-main",
+    "CVE-2026-112520-main": "collections/imports/CVE-2026-112520-main",
+    "CVE-2026-112554-main": "collections/imports/CVE-2026-112554-main",
+    "CVE-2026-112611-cg-shading-main": "collections/imports/CVE-2026-112611-cg-shading-main",
+    "CVE-2026-112706-CoreMedia-fd-leak-main": "collections/imports/CVE-2026-112706-CoreMedia-fd-leak-main",
+    "CVE-2026-113910-main": "collections/imports/CVE-2026-113910-main",
+    "CVE-2026-114015-main": "collections/imports/CVE-2026-114015-main",
+    "CVE-2026-132412-main": "collections/imports/CVE-2026-132412-main",
+    "CVE-2026-145404-PoC-main": "collections/imports/CVE-2026-145404-PoC-main",
+    "Dancho_Danchev_IOS_Exploit_DarkSword_iPhone_Injected": "collections/imports/Dancho_Danchev_IOS_Exploit_DarkSword_iPhone_Injected",
+    "duper-cves-main": "collections/imports/duper-cves-main",
+    "ghostunnel-master": "collections/imports/ghostunnel-master",
+    "iActivator-main": "collections/imports/iActivator-main",
+    "iCloud-bypass-via-USB-master": "collections/imports/iCloud-bypass-via-USB-master",
+    "iOS-Activate-master": "collections/imports/iOS-Activate-master",
+    "ios-activation-protocol-notes-main": "collections/imports/ios-activation-protocol-notes-main",
+    "ios-devicecheck-research-main": "collections/imports/ios-devicecheck-research-main",
+    "ios-krw2-main": "collections/imports/ios-krw2-main",
+    "Legacy-iOS-Kit-main": "collections/imports/Legacy-iOS-Kit-main",
+    "m2scaler-rw-main": "collections/imports/m2scaler-rw-main",
+    "R1nderPest-main123": "collections/imports/R1nderPest-main123",
+    "rootca-main": "collections/imports/rootca-main",
+    "tr4mpass-main": "collections/imports/tr4mpass-main",
+    "ACTIVATION-LOCK-RESEARCH.md": "docs/notes/ACTIVATION-LOCK-RESEARCH.md",
+    "repo-triage.md": "docs/notes/repo-triage.md"
   },
-  "applied_count": 32,
-  "skipped_destination_exists": [],
+  "applied_count": 51,
+  "applied_this_run": [
+    {
+      "source": "CVE-2026-132412-main",
+      "destination": "collections/imports/CVE-2026-132412-main"
+    },
+    {
+      "source": "CVE-2026-145404-PoC-main",
+      "destination": "collections/imports/CVE-2026-145404-PoC-main"
+    },
+    {
+      "source": "Dancho_Danchev_IOS_Exploit_DarkSword_iPhone_Injected",
+      "destination": "collections/imports/Dancho_Danchev_IOS_Exploit_DarkSword_iPhone_Injected"
+    },
+    {
+      "source": "Legacy-iOS-Kit-main",
+      "destination": "collections/imports/Legacy-iOS-Kit-main"
+    },
+    {
+      "source": "R1nderPest-main123",
+      "destination": "collections/imports/R1nderPest-main123"
+    },
+    {
+      "source": "appleservices-family-private-master",
+      "destination": "collections/imports/appleservices-family-private-master"
+    },
+    {
+      "source": "credentials-support-main",
+      "destination": "collections/imports/credentials-support-main"
+    },
+    {
+      "source": "duper-cves-main",
+      "destination": "collections/imports/duper-cves-main"
+    },
+    {
+      "source": "ghostunnel-master",
+      "destination": "collections/imports/ghostunnel-master"
+    },
+    {
+      "source": "iActivator-main",
+      "destination": "collections/imports/iActivator-main"
+    },
+    {
+      "source": "iCloud-bypass-via-USB-master",
+      "destination": "collections/imports/iCloud-bypass-via-USB-master"
+    },
+    {
+      "source": "iOS-Activate-master",
+      "destination": "collections/imports/iOS-Activate-master"
+    },
+    {
+      "source": "ios-activation-protocol-notes-main",
+      "destination": "collections/imports/ios-activation-protocol-notes-main"
+    },
+    {
+      "source": "ios-devicecheck-research-main",
+      "destination": "collections/imports/ios-devicecheck-research-main"
+    },
+    {
+      "source": "ios-krw2-main",
+      "destination": "collections/imports/ios-krw2-main"
+    },
+    {
+      "source": "m2scaler-rw-main",
+      "destination": "collections/imports/m2scaler-rw-main"
+    },
+    {
+      "source": "repo-triage.md",
+      "destination": "docs/notes/repo-triage.md"
+    },
+    {
+      "source": "rootca-main",
+      "destination": "collections/imports/rootca-main"
+    },
+    {
+      "source": "tr4mpass-main",
+      "destination": "collections/imports/tr4mpass-main"
+    }
+  ],
+  "already_applied": [
+    "09122026_120908_482_iPhone.log",
+    "09122026_121815_416_iPhone.log",
+    "0x1002d7fe8",
+    "3uFPSync-main",
+    "ACTIVATION-LOCK-RESEARCH.md",
+    "AVETemporalPoC-CVE-2026-112705-main",
+    "ActivationRecordFromData",
+    "ApplePie-main",
+    "CVE-2026-112520-main",
+    "CVE-2026-112554-main",
+    "CVE-2026-112611-cg-shading-main",
+    "CVE-2026-112706-CoreMedia-fd-leak-main",
+    "CVE-2026-113910-main",
+    "CVE-2026-114015-main",
+    "cert_key_match.asm",
+    "copyRootCertAndType.asm",
+    "copyRootCertificate.asm",
+    "eval_ucrt_trust.asm",
+    "eval_ucrt_trust_core.asm",
+    "github reserchers",
+    "hs_err_pid13664.log",
+    "hs_err_pid3980.log",
+    "hs_err_pid5416.log",
+    "hs_err_pid9412.log",
+    "ios 27 reaserch",
+    "ios 27 sandbox scape",
+    "lockcrypto_verify_device_cert",
+    "replay_pid5416.log",
+    "session-0cc2022d-342a-4b48-993a-5e62b3fc5bdb.md",
+    "session-246f27ea-7e93-4d57-8d3c-f8ef095900fe.md",
+    "session-5818f43a-d5d0-4a6d-a407-0f594a1ce02b.md",
+    "session-5fdb5188-df88-4a73-9a98-4615f173ba83.md",
+    "session-8721b642-e69b-48ac-a8ae-2ef7e6b6ccfc.md",
+    "session-9a31023d-cf52-4633-beee-5bd8db8c4c0e.md",
+    "session-cfc37dc7-3acd-49e5-b171-3a3562170314.md",
+    "session-e81c2f73-ee24-49c1-9154-9afeea0c66e3.md",
+    "session-f4bfc883-4b42-4bca-b2d8-792394c21c4f.md",
+    "session-fec1ebb8-fbe4-4324-9fd0-b7b8fabe24e4.md",
+    "store_activation_record",
+    "verify_ucrt.asm",
+    "verify_ucrt_tail.asm"
+  ],
+  "skipped_destination_exists": [
+    {
+      "source": "session-040ab40f-8bd4-4208-8907-f28a310325b1.md",
+      "destination": "records/sessions/session-040ab40f-8bd4-4208-8907-f28a310325b1.md"
+    }
+  ],
   "sources_missing": [],
   "device_identity_files_moved": 2,
+  "inventory_exclusions": "device records (ECID/serial filenames, counted only), session transcripts (volatile), this record + the verification report, .git, .playwright-mcp",
   "device_identity_note": "filenames withheld from this record (ECID/serial); reverse by pattern: *.shsh2 and iPhone13,2_*.plist now under artifacts/device-records/",
   "post_run_corrections": [
     {
