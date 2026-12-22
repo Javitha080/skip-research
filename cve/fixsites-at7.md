@@ -1954,3 +1954,16 @@ RUN-25 direction (reclaim-side only; trigger and pump attribution are solved):
    effective in-walk sample; not required for (1) to be testable.
 3. Verdict keys unchanged: arm0-st, arm1-st split, ctx class, tG/tPaint/tRaf,
    deaths = reentry-without-post.
+
+## Run 25 applied (2026-12-23 ~02:20, payload live - served SHA == disk)
+
+blobShot now fires byte part FIRST (new Blob([new Uint8Array(n).fill(0x41)]))
+then the string part as control, per direction (1) above; every other arm
+untouched (arm0/arm1 placement, h2, tPaint stamp, sweeps, TZone/ArrayBuffer
+fallbacks). Served body == disk: SHA-256
+B30717C1051371C97AC56D85282D200C330C5C42D1D419EEA4A262A9D0B1DA0E,
+byte-part line verified present in the served copy. Expected deltas vs
+run-24: blobs counter ~2x (each shot = 2 Blobs, byte + string), everything
+else identical. NOT STARTED - the phone loaded /exploit at 02:10 (old
+payload, no attempt loop: zero arm0-st rows after the 01:35:32 cap), so
+run-25 begins on the next operator reload.
