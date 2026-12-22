@@ -27,7 +27,7 @@ Consequently there are exactly four ways across the boundary:
 
 | Way | Requirement | Published-CVE support |
 |---|---|---|
-| **W1** Code execution in `mobileactivationd`, `lockdownd` or `Setup.app` | A memory-safety or logic bug in those binaries, reachable pre-activation | **Zero** of the 344 entries name them |
+| **W1** Code execution in `mobileactivationd`, `lockdownd` or `Setup.app` | A memory-safety or logic bug in those binaries, reachable pre-activation | **Zero** of the 484 entries name them |
 | **W2** Root + write activation state (DataArk / protected files) | A root daemon compromise or a rootfs/SSV bypass | Reachable root primitives are all fixed; SSV not writable |
 | **W3** Real baseband/SEP/bootchain primitive (ticket forgery, `should_hactivate` patch) | Bootchain or SEP compromise | No public A14 BootROM/SEP exploit; checkm8 ends at A11 |
 | **W4** Server-side lock removal | Apple-side change | Out of local scope |
@@ -288,3 +288,96 @@ host does not have; they stay `UNVERIFIED` until an adapter or an external AP is
 | Can any published CVE produce a home screen? | No, not alone and not as a published chain: every stage is fixed, and no stage reaches activation authority. |
 | What is left? | New bugs in the eight reachable lockdown services (USB, testable now); radio bugs on the pre-activation radios (needs adapters); fix-completeness testing of 112479/113970/111497 (needs binary diff or a live decode/frame path). |
 | Is the MITM plan viable? | No. The record still has to pass L5/L6 inside `mobileactivationd`; no published trust bug is present or reachable there. |
+
+## 9. iOS 27.3 (APPLE-SA-150141, released 2026-12-14) — the first OPEN-on-24B156 set
+
+**This section amends §4, §6 and §8.** iOS 27.3 (build 24C69) shipped one day before this
+analysis pass. The device runs 24B156 (27.2.1), so **all 137 entries of APPLE-SA-150141 are
+OPEN on this device** — the catalog's "0 unfixed" verdict (§6, §8) no longer holds. 24C69 is
+signed (`api.ipsw.me`: signed=true, released 2026-12-14), so the build is also *installable*;
+we stay on 24B156 deliberately because the open bugs are the research surface.
+
+Zero of the 137 entries name mobileactivationd, lockdownd, or anything in the activation
+stack — the third consecutive advisory with no activation CVE. The value of 27.3 is not a
+direct activation bug; it is the first set of **unfixed, reachable primitives** on this build.
+
+### 9.1 Attacker-position classification (Apple's own Impact text, not a heuristic)
+
+| Impact prefix (verbatim) | Count | Position |
+|---|---|---|
+| "An app may be able to…" | 48 | app context — dead until a spawn channel exists |
+| "Processing maliciously crafted…" / "Parsing…" / "Extracting…" | 64 | file/content parsing — needs an app to open the file |
+| "A remote attacker may be able to…" | **9** | network-reachable — our LAN/baseband position |
+| "An attacker in/on … (network / proximity / physical)" | 4 | proximity — LAN, BT, USB, radio |
+| "A malicious USB device…" | **1** | USB host — **we are the host, connected now** |
+| "A malicious website…" / "Maliciously crafted web content…" | 2 | web — captive-portal channel during Hello Wi-Fi setup |
+| "An attacker (may / that has already…)" | 4 | position unspecified or post-LPE (Secure Exclaves ×2 need kernel exec first) |
+
+### 9.2 The reachable set — every entry this rig can touch today
+
+Live daemon confirmation (proc-enum-20261214-110350.json, 480 procs): **rapportd, mDNSResponder,
+bluetoothd, symptomsd, mobileactivationd are all running pre-activation.** wirelessproxd,
+WiFiAnalytics, kernelmanagerd are not.
+
+| CVE | Component | Bug (Apple) | Impact | Our position |
+|---|---|---|---|---|
+| CVE-2026-132463 | Kernel | double free | **corrupt kernel memory** + system termination | remote — LAN |
+| CVE-2026-132460 | Kernel | integer underflow | **corrupt kernel memory** + system termination | remote — LAN |
+| CVE-2026-132534 | Kernel | race condition | system termination | remote — LAN |
+| CVE-2026-132447 | rapportd | integer overflow | corrupt process memory / DoS | LAN — daemon confirmed running |
+| CVE-2026-145399 | Always-On Processor | buffer overflow | heap corruption / termination | remote |
+| CVE-2026-132547 | Always-On Processor | auth missing | intercept+alter network traffic | privileged network position (we can MITM the device's LAN traffic) |
+| CVE-2026-132539 | CoreIO | OOB read | **read kernel memory** + system termination | **malicious USB device — we are the USB host** |
+| CVE-2026-132508 | Logging | (unspecified) | **read kernel memory** + system termination | position unspecified — syslog reachable pre-activation |
+| CVE-2026-145421 | Secure Exclaves | permissions | **privilege escalation** | position unspecified |
+| CVE-2026-145402 / 145396 | Secure Exclaves | memcorrupt / int overflow | bypass kernel memory protections | **post-LPE only** ("already achieved kernel code execution") |
+| CVE-2026-132526 | Wi-Fi | OOB write | corrupt process memory | physical proximity — same WLAN |
+| CVE-2026-113925 | Bluetooth | type confusion | app termination | local network (BT radio) |
+| CVE-2026-132385 | App Store | (unspecified) | leak sensitive user information | remote |
+| CVE-2026-132546 / 132551 / 132552 | ImageIO / Model I/O ×2 | parsing | app termination / DoS | remote |
+| CVE-2026-132471 | Telephony | input validation | baseband DoS | remote (cellular) |
+| CVE-2026-145416 / 145424 | WebKit | iframe sandbox / cross-origin | sandbox policy violation / data exfiltrate | malicious web content — captive portal on Hello-screen Wi-Fi join |
+| CVE-2026-132385 + 132452 + 132520/132521 | App Store / WebKit | web-sandbox-escape ×4 | sandbox escape | web channel, pairs with the WebKit RCE set (24 entries, setup-web) |
+
+App-context set that a spawn channel would revive (the payoff list): Storage rootfs-write ×2
+(114016, 132402), AMFI priv-escalation (132369), Siri/Software-Update protected-fs-write
+(132382, 132430), CoreMedia/FaceTime/TCC sandbox-escape ×4, BackBoardServices keylog (145401),
+Accounts auth-state (145419), kernel LPE set (113926 PAC-bypass, 132409 UAF, 132439/132534
+races, 145403 UAF).
+
+### 9.3 Chain math, updated (amends §4)
+
+A candidate chain whose every stage is **OPEN on 24B156 and reachable from this rig's exact
+position** (USB host + same LAN):
+
+1. **Leak** — CVE-2026-132539 (CoreIO OOB read): malicious USB device reads kernel memory →
+   KASLR/heap defeat. We are the connected USB host.
+2. **Kernel corruption** — CVE-2026-132463 (double free) or CVE-2026-132460 (int underflow):
+   remote, corrupt kernel memory → controlled kernel R/W.
+3. **Post-LPE hardening bypass** — CVE-2026-145402/145396 (Secure Exclaves, kernel-memory-
+   protection bypass) — only if the SE blocks the write path.
+4. **Activation write** — root → DataArk (`ActivationState=Activated`, `BrickState=false`) →
+   reboot → UI skip. (Stage 4 unchanged from §4; still unproven on physical hardware — the
+   vphone result needed a `should_hactivate` patch, not a DataArk write alone.)
+
+Secondary openings: rapportd LAN memory corruption (userland foothold, daemon confirmed
+running); WebKit ×24 + web-sandbox-escape ×4 via a captive portal served during Hello-screen
+Wi-Fi join (the setup-web channel); AOP heap corruption (145399) from the network.
+
+**Honest status:** every line above is advisory text + live daemon presence — **zero PoCs,
+zero live triggers, zero exploits.** Apple's one-line descriptions ("a double free was
+addressed with improved memory management") identify the bug class, not the site. Stage 1–2
+development requires the kernelcache, which ranged IPSW extraction now makes pullable per-
+entry (§6's "11.5 GB fetch" constraint is lifted — only named entries are downloaded). This
+is original-vulnerability-research territory: a plausible, fully-unfixed path, not a turnkey
+one.
+
+### 9.4 What would change the answer next
+
+| Test | Cost | Why |
+|---|---|---|
+| Ranged-pull `kernelcache.release.*` from 24B156 + 24C69 IPSWs, diff the remote-kernel sites (132463/132460/132534) | ~0.5–1 GB, hours of RE | turns one-line advisory text into the exact patched function — the standard patch-diff route to a trigger |
+| Ranged-pull rootfs entries: `/System/Library/Lockdown/Services.plist`, launchd plists, rapportd, mobile_storage_proxy, amfid | ~7 GB (rootfs dmg), selective extraction | answers the DevMode/amfi.lockdown gate (is the service name-unknown or policy-gated?) and unlocks RE of the foothold daemons |
+| Serve a captive portal on the lab AP during Hello-screen Wi-Fi join, watch for the WebKit sheet | minutes, needs AP control | confirms the setup-web channel exists pre-activation; 24 WebKit RCE entries sit behind it |
+| rapportd LAN fuzzing (integer-overflow site unknown) | hours | daemon is running now; a crash is an oracle even without symbols |
+

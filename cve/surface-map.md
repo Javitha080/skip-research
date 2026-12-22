@@ -42,23 +42,23 @@ installing one requires activation or a signed profile, both unavailable.
 
 | Surface tag | Entries | Components | Can attacker bytes arrive pre-activation? |
 |---|---|---|---|
-| `wifi-frame` | 7 | Wi-Fi (6), Wi-Fi Connectivity (1) | Yes, with an AP in range. 3 bugs fixed in 27.0, 3 in 27.2. |
-| `bt-radio` | 10 | Bluetooth (6), Core Bluetooth (2), AccessorySetupKit (1), AirPlay (1) | Yes, with a Bluetooth radio in range. 5 fixed in 27.0, 3 in 27.2, 2 in 27.2.1. |
-| `baseband-radio` | 5 | Baseband (3), Telephony (2) | Only with cellular coverage and a SIM profile; no SIM installed. |
-| `lan` | 4 | NetworkExtension (2), rapportd (1), AirPlay (1) | Only after joining a network; the hello screen's Wi-Fi join is the precondition. |
+| `wifi-frame` | 8 | Wi-Fi (7), Wi-Fi Connectivity (1) | Yes, with an AP in range. 4 fixed in 27.0, 3 in 27.2, **1 open (27.3)**. |
+| `bt-radio` | 11 | Bluetooth (7), Core Bluetooth (2), AccessorySetupKit (1), AirPlay (1) | Yes, with a Bluetooth radio in range. 5 fixed in 27.0, 3 in 27.2, 2 in 27.2.1, **1 open (27.3)**. |
+| `baseband-radio` | 6 | Baseband (3), Telephony (3) | Only with cellular coverage and a SIM profile; no SIM installed. **1 open (27.3)**. |
+| `lan` | 9 | Always-On Processor (2), mDNSResponder (2), NetworkExtension (2), rapportd (2), AirPlay (1) | Only after joining a network; the hello screen's Wi-Fi join is the precondition. **4 open (27.3)**. |
 | `thread-radio` | 1 | Thread | No Thread network joined. |
-| `usb-host` | 3 | USB (1), IOKit (2) | Yes, the host is attached and trusted. |
-| `setup-web` | 37 | WebKit (30), WebKit Canvas (2), WebKit Process Model (2), App Store (3) | **Conditional** on the captive-portal sheet existing and rendering attacker content. |
-| `kernel-interface` | 43 | Kernel (41), IOKit (2) | Only from a process that already runs and can call the interface. |
-| `cert-validation` | 6 | Security (6) | Only from a process evaluating a certificate; `mobileactivationd` does, but the bug is fixed and requires code in that process to exploit. |
+| `usb-host` | 4 | IOKit (2), CoreIO (1), USB (1) | Yes, the host is attached and trusted. **1 open (27.3, CoreIO `CVE-2026-132539`)**. |
+| `setup-web` | 71 | WebKit (55), App Store (5), WebKit Process Model (3), WebRTC (3), WebKit Canvas (2), WebKit Storage (2), libxslt (1) | **Yes — proven live** (AT1–AT6): the captive sheet loads attacker HTML and runs JS. **32 open (27.3/27.3.1)**. |
+| `kernel-interface` | 57 | Kernel (50), Secure Exclaves (3), APFS (2), IOKit (2) | Only from a process that already runs and can call the interface. **13 open (27.3)**. |
+| `cert-validation` | 6 | Security (6) | Only from a process evaluating a certificate; `mobileactivationd` does, but the bugs are fixed and require code in that process to exploit (plus `CVE-2026-114015` transport MITM, unmapped — see mechanisms.md). |
 | `lockdown-daemon` | 6 | Security (6) | The daemons are reachable; no catalog entry names their parsers. |
 | `sandbox-kernel` | 3 | Sandbox (1), Sandbox Profiles (2) | Only after code execution. |
 | `usb-host` / `kernel-interface` overlap | — | IOKit (2) | IOKit drivers are reachable from userland, not directly from USB descriptors. |
-| `app-only` | 86 | ImageIO 17, AVEVideoEncoder 11, SceneKit 10, CoreMedia 8, Model I/O 8, FontParser 7, and 25 more | No delivery path pre-activation. |
-| `unmapped` | 142 | Components not in the surface table (Accounts, Siri, Mail, etc.) | No delivery path unless a specific service is proven reachable. |
+| `app-only` | 162 | ImageIO 21, Model I/O 20, AVEVideoEncoder 14, SceneKit 14, CoreMedia 10, CoreAudio 8, Apple Neural Engine 7, and more | No delivery path pre-activation. |
+| `unmapped` | 149 | Components not in the surface table (Accounts, Siri, Mail, etc.) | No delivery path unless a specific service is proven reachable. |
 
 Counts are catalog entries, not unique CVEs across tags: a component can map to two surfaces
-(for example AirPlay → `bt-radio` and `lan`), and the 344 advisory entries are unique.
+(for example AirPlay → `bt-radio` and `lan`), and the 484 advisory entries are unique.
 
 ## 4. Surface-by-surface assessment
 
@@ -67,6 +67,8 @@ The trusted host can reach eight services. Published CVEs that apply:
 
 - `CVE-2026-112479` (USB, 27.2) — "malicious USB device may cause unexpected system termination
   or read kernel memory", OOB read, fixed before 24B156.
+- `CVE-2026-132539` (CoreIO, 27.3) — OOB read, **open on 24B156** (fixed only in 27.3+); we are
+  the USB host, so this one is reachable from our side of the cable.
 - `CVE-2026-84598` (MobileBackup, 27.0) and `CVE-2026-112612` (Accounts, 27.2) — arbitrary file
   read/write by a *trust-paired* host; the device is trust-paired, but the services that carry
   those paths are refused pre-activation.
@@ -77,14 +79,17 @@ published coverage is zero, which makes them the only USB route that is not alre
 advisory — and the only way to test them is original fuzzing against the live daemons.
 
 ### Wi-Fi
-Seven entries, all fixed by 27.2. The 27.0 set includes two radio-proximity memory-safety bugs
+Eight entries (seven fixed by 27.2; `CVE-2026-132526` added in 27.3 and **open on 24B156**).
+The 27.0 set includes two radio-proximity memory-safety bugs
 (`CVE-2026-86953` OOB write, `CVE-2026-86957` OOB read); the 27.2 set includes `CVE-2026-113909`
 ("corrupt process memory", input validation) and `CVE-2026-112622` (OOB read, radio range).
-Any of these would run in a pre-activation network daemon. All are fixed on 24B156 as published.
+Any of these would run in a pre-activation network daemon. All but `CVE-2026-132526` are fixed
+on 24B156 as published.
 Testing the fix requires an AP and a crafted frame set; this host has no Wi-Fi adapter.
 
 ### Bluetooth
-Ten entries. The strongest are `CVE-2026-65414` (27.0, OOB write → arbitrary code execution,
+Eleven entries (ten through 27.2.1; `CVE-2026-113925` added in 27.3 and **open on 24B156**).
+The strongest are `CVE-2026-65414` (27.0, OOB write → arbitrary code execution,
 remote), `CVE-2026-86919` (27.0, stack overflow from a *paired* Bluetooth device → arbitrary
 code execution), `CVE-2026-113970` (27.2.1, UAF, "attacker in Bluetooth range may corrupt
 process memory", NVD 8.8), and the 27.2.1 pairing-logic set (`CVE-2026-113964/113965/113968/113969`).
@@ -96,33 +101,40 @@ bypass is closed. Even if it were open, pairing is not lockdown trust: it gives 
 relationship, not a USB service or activation state.
 
 ### Baseband
-Five entries, all fixed in 27.0, all denial-of-service or validation issues. No SIM is present,
+Six entries (five fixed in 27.0; `CVE-2026-132471` Telephony added in 27.3, **open on 24B156**),
+all denial-of-service or validation issues. No SIM is present,
 so no carrier profile, no NAS/MM context. `SKeyStatus=0` and zero `SKeyHash` mean no ticket
 material exists to attack locally.
 
 ### Setup web sheet
-The only pre-activation surface that could run WebKit. 37 catalog entries map to `setup-web`
-(30 WebKit, 2 WebKit Canvas, 2 WebKit Process Model, 3 App Store). If the sheet exists, it is
-the single richest remote surface on the device: HTML/JS is attacker-controlled from any AP the
-user joins. If it does not exist (or if setup only shows a native Wi-Fi picker), these 37 are
-app-only and dead.
+The only pre-activation surface that could run WebKit. 71 catalog entries map to `setup-web`
+(55 WebKit, 5 App Store, 3 WebKit Process Model, 3 WebRTC, 2 WebKit Canvas, 2 WebKit Storage,
+1 libxslt) after the 27.3/27.3.1 additions — 32 of them postdate 24B156 and are **open as
+published**, including AT7's `CVE-2026-145377`, AT6's `CVE-2026-132515`, the JIT arb R/W
+`CVE-2026-145404`, and the `web-sandbox-escape ×4` (`132385`, `132452`, `132520`, `132521`).
 
-Status: **unverified**. Verifying needs an external AP with a captive portal and a way to
-observe whether the device opens a web view (DNS/HTTP logs on the AP). This host has Ethernet
-only, so the test cannot run from this PC.
+Status: **PROVEN live 2026-12-19/20** (superseding the earlier unverified verdict): the sheet
+exists at hello, resolves `captive.apple.com` through attacker DNS, loads attacker HTML over
+HTTP, executes JavaScript in WebContent, and has been crashed on demand (AT1–AT6 live,
+`cve/fixsites-at7.md`). The 27.3 open set is therefore not hypothetical — it is the campaign's
+active target, and the escape-stage gap beyond WebContent RCE is tracked in
+`activation-chain-design-20261222.md` §3.1.
 
 ### Radios in general
 Wi-Fi and Bluetooth are up before activation by design (setup needs them). That is the only
-reason any of the 344 entries are reachable at all. It also means the reachable set is small,
-radio-specific, and fully patched on 24B156.
+reason any of the 484 entries are reachable at all. It also means the reachable set is small
+and radio-specific; through 27.2.1 it was fully patched on 24B156, and the 27.3 additions
+(above) re-opened one Wi-Fi, one Bluetooth, one Telephony and one CoreIO entry.
 
 ## 5. What the surface map proves
 
-1. The published-CVE route is **fully gated by fix versions**: every entry mapped to a
-   pre-activation surface is fixed in 27.0, 27.2 or 27.2.1, and the device runs 27.2.1.
+1. The published-CVE route is **gated by fix versions**: every entry mapped to a
+   pre-activation surface was fixed in 27.0, 27.2 or 27.2.1 — until 27.3. The 27.3/27.3.1
+   advisories (140 entries, fixed only after 24B156) are open on the device as published; that
+   open set, not the older window, is where the live campaign works.
 2. The activation stack itself (`mobileactivationd`, `lockdownd`, DataArk, ticket validation)
-   has **zero** published CVEs in the 344 — it has never been the subject of an Apple security
-   note in this window.
+   has **zero** published CVEs across the full 484 — it has never been the subject of an Apple
+   security note in this window (full-text re-verified 2026-12-22).
 3. The only surfaces with no published coverage are the eight reachable lockdown services and
    the setup web sheet. Those are where a new bug would have to be, and both are testable only
    with the device in hand (USB) or an external AP (web sheet/Wi-Fi).

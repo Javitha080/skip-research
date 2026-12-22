@@ -395,3 +395,91 @@ the device FairPlay leaf chains to Apple Root CA instead, which is why the
 factory blob stops at `Failed to verify activation record certificate.` before
 the token-signature check. No private key for this anchor is in the binary.
 Evidence: `lab/tools/gate37.py`, `lab/disasm/gate37.txt`.
+
+## 13.15 Personalized DDI mount pre-activation: TSS signs, the device refuses
+
+Reopened at operator request. The hypothesis under test: mount a Developer
+Disk Image while `Unactivated`, get DVT/debugserver, and use the spawn channel
+to reach a root primitive.
+
+**Server side is open.** The 27B52 personalized DDI manifest
+(`PersonalizedImages/Xcode_iOS_DDI_Personalized`) contains the exact device
+identity (`ApBoardID 0x0C`, `ApChipID 0x8101`, `d53gap`), and `Image.dmg`
+(17,084,416 bytes) matches the `PersonalizedDMG` sha384 digest. Apple's TSS
+issued an `ApImg4Ticket` (IM4M, 2,932 bytes) for the device's ECID and its
+48-byte `PersonalizationNonce` while the device was Find My-locked and
+`Unactivated`. Signing is not gated by activation state. `ReceiveBytes`
+accepted the full image (`Status: Complete`) for `ImageType: Personalized`.
+
+**Device side refuses the mount.** `MountImage` returns
+`DeveloperModeIsNotEnabledError`. The daemon
+(`/usr/libexec/mobile_storage_proxy`) reads
+`security.mac.amfi.developer_mode_status` (string
+`Failed to read developer mode status: %{darwin.errno}d`), a kernel/AMFI
+value, not a preference file. Two nonce groups exist: `DeveloperDiskImage`
+has nonce A; `Debug`, `Demo`, `Factory`, `Automation`, `ProdAutomation`,
+`FieldService*`, `Quality` and `Repair` share nonce B. TSS signed a second
+ticket against nonce B; `FactoryDiskImage` also returned
+`DeveloperModeIsNotEnabledError`, so the gate is global to personalized
+mounts, not scoped to the Developer image.
+
+**Legacy path is removed.** `ImageType: Developer` uploads, then
+`MountImage` fails with `Unsupported disk image type: Developer`. The
+`ImageSignature` is hex-expanded into the staging path
+(`backingStore/<hex>/<hex>/<random>.dmg`), so a signature over ~127 bytes
+fails with `Failed to create path with signature ... in (null)`; a failed
+`MountImage` consumes the staged backing file.
+
+**The enable path is not exposed.** `com.apple.amfi.lockdown` exists in
+lockdownd's table but returns `InvalidService` on the pre-activation hello
+session. lockdownd marks developer services `DeveloperModeRequired` and
+refuses them with `Service '%@' is currently prohibited from running
+(developer mode not enabled).` Every DVT/debugserver name
+(`com.apple.dt.dvt`, `com.apple.debugserver.DVTSecureSocketProxy`,
+`com.apple.debugserver`, `com.apple.instruments.dtservicehub`,
+`com.apple.dt.simulatorcontrol`, `com.apple.coredevice.*`) is
+`InvalidService`.
+
+**Not a 27.3 fix.** `mobile_storage_proxy` is byte-identical in code between
+24B156 and 24C69; the only differences are `LC_UUID` and one 32-byte hash.
+This is the design.
+
+Conclusion: the DDI route is closed pre-activation at three independent
+layers: TSS is open, mounting requires the AMFI developer-mode bit, and the
+only service that sets that bit is not exposed until activation. Reopening
+requires a pre-activation code-exec primitive to reach the sysctl state.
+Evidence: `lab/snapshots/ddi-mount-20261215-220902.json`,
+`ddi-legacy-20261215-222157.json`, `ddi-types-20261215-222345.json`,
+`amfi-20261215-225710.json`; tools `lab/tools/ddi_*.py`,
+`lab/tools/amfi_probe.py`.
+
+## 13.16 Track A closure: the record route is not a logic bypass
+
+A1/A3 closed the activation-record logic route on 24B156. Recorded here so it
+is not reopened:
+
+- **EnforceValidActivationRecord** — closed. Three code sites total:
+  `0x1002f1eb4` (`_shouldEnforceValidActivationRecord+0x30`) and
+  `0x1002f204c` (`_shouldEnforceValidUCRT+0x30`) are `_data_ark_copy` reads of
+  slot `0x1003d1678`; `0x1002fe1f8` (`_handle_activate+0x13c8`) is the only
+  writer, a post-activation `_data_ark_set` latch of `kCFBooleanTrue` in the
+  commit path. The NSUserDefaults override is gated by `_is_internal_build`
+  (`0x1002eca14`), false on retail. No pre-activation lever.
+- **SkipCertificateValidation** — closed. Two references only:
+  `_storeDCRT+0x1a4` (`0x1002d8cdc`) consumes the option, and
+  `_perform_sydro_data_migration_tasks+0x9d8` (`0x100305674`) hardcodes
+  `{UseCommittedDAK: @YES, SkipCertificateValidation: @YES}` for the keychain
+  DCRT migration call at `0x1003056bc`. It does not touch activation-record
+  validation and is not host-influenced.
+- **ARS key source** — H2 confirmed. `0x10031fdf8` is
+  `_baa_rkproperties_from_data`; its fields are BAA/RK attestation material
+  (`RKCertificationPub` +0x50, `RKSigningPub` +0x58, Image4 manifests
+  +0x60/+0x68/+0x70, UIK/UCRT/SCRT, MFi, VM attestation), not handshake or
+  session keys. The only parse gate is
+  `_baa_rkproperties_has_required_fields` (`0x10031f690`) at `0x100320014`,
+  requiring offsets 0/8/0x10/0x18/0x50/0x98.
+- **Track A status** — logic bypass closed, converted to Track A' parser
+  target. A2 cancelled. The remaining value is memory-corruption surface in
+  `mobileactivationd`'s host-fed parsers, using the existing VA map and the
+  status oracle (−42928 / −42901 / −42023 / −42916 / −42018).
+

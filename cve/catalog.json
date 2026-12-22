@@ -27,86 +27,130 @@
    "initial_release": "2026-11-09T00:00:00Z",
    "current_release": "2026-11-09T00:00:00Z",
    "entries": 9
+  },
+  "27.3": {
+   "advisory": "APPLE-SA-150141",
+   "url": "https://support.apple.com/en-us/150141",
+   "sha256": "afad39445f8b06e0e581121e8088cb4af11f3fd670a64399fd271c232de54c28",
+   "document_version": "1",
+   "initial_release": "2026-12-14T00:00:00Z",
+   "current_release": "2026-12-14T00:00:00Z",
+   "entries": 137
+  },
+  "27.3.1": {
+   "advisory": "APPLE-SA-150281",
+   "url": "https://support.apple.com/en-us/150281",
+   "sha256": "45840ceff0d84ca5d1d76b8dbf0a5988ebc5a1e7909820459a3cef6fc89e577a",
+   "document_version": "1",
+   "initial_release": "2026-12-21T00:00:00Z",
+   "current_release": "2026-12-21T00:00:00Z",
+   "entries": 3
   }
  },
  "counts": {
-  "total": 344,
+  "total": 484,
   "by_release": {
    "27.0": 163,
    "27.2": 172,
-   "27.2.1": 9
+   "27.2.1": 9,
+   "27.3": 137,
+   "27.3.1": 3
   },
   "by_component": {
-   "Kernel": 41,
-   "WebKit": 30,
-   "ImageIO": 17,
-   "AVEVideoEncoder": 11,
-   "SceneKit": 10,
-   "CoreMedia": 8,
-   "Model I/O": 8,
+   "WebKit": 55,
+   "Kernel": 50,
+   "ImageIO": 21,
+   "Model I/O": 20,
+   "AVEVideoEncoder": 14,
+   "SceneKit": 14,
+   "CoreMedia": 10,
+   "CoreUI": 9,
+   "CoreAudio": 8,
+   "Apple Neural Engine": 7,
+   "Bluetooth": 7,
    "FontParser": 7,
-   "Bluetooth": 6,
+   "Wi-Fi": 7,
+   "CoreGraphics": 6,
+   "Messages": 6,
+   "Photos Storage": 6,
    "Security": 6,
-   "Wi-Fi": 6,
-   "Apple Neural Engine": 5,
-   "CoreAudio": 5,
-   "CoreUI": 5,
-   "Messages": 5,
-   "Photos Storage": 5,
-   "Siri": 5,
-   "Accounts": 4,
-   "AppleAVD": 4,
-   "CoreGraphics": 4,
+   "Siri": 6,
+   "Accounts": 5,
+   "App Store": 5,
+   "AppleAVD": 5,
+   "RealityKit": 5,
+   "Storage": 5,
+   "Audio": 4,
+   "Shortcuts": 4,
    "Spotlight": 4,
    "Accelerate Framework": 3,
+   "Accessibility": 3,
    "App Intents": 3,
-   "App Store": 3,
    "Apple Intelligence": 3,
+   "AppleJPEG": 3,
    "Baseband": 3,
    "CloudKit": 3,
+   "Compression": 3,
+   "Contacts": 3,
    "CoreText": 3,
    "Heimdal": 3,
+   "IOSurfaceAccelerator": 3,
    "Mail": 3,
    "MediaRemote": 3,
-   "RealityKit": 3,
-   "Shortcuts": 3,
-   "Storage": 3,
-   "Accessibility": 2,
+   "MobileBackup": 3,
+   "Secure Exclaves": 3,
+   "TCC": 3,
+   "Telephony": 3,
+   "WebKit Process Model": 3,
+   "WebRTC": 3,
+   "APFS": 2,
+   "Always-On Processor": 2,
+   "BOM": 2,
    "Calendar": 2,
+   "ColorSync": 2,
    "Core Bluetooth": 2,
    "CoreUtils": 2,
+   "FaceTime": 2,
    "Foundation": 2,
+   "Game Center": 2,
    "HomeKit": 2,
+   "IOHIDFamily": 2,
    "IOKit": 2,
    "IOMobileFrameBuffer": 2,
-   "MobileBackup": 2,
    "NetworkExtension": 2,
    "Power Management": 2,
+   "SMB": 2,
    "Sandbox Profiles": 2,
+   "Software Update": 2,
    "SpringBoard": 2,
-   "TCC": 2,
-   "Telephony": 2,
+   "UIKit": 2,
    "WebKit Canvas": 2,
-   "WebKit Process Model": 2,
-   "WebRTC": 2,
+   "WebKit Storage": 2,
    "copyfile": 2,
+   "iCloud": 2,
    "libarchive": 2,
-   "APFS": 1,
+   "mDNSResponder": 2,
+   "rapportd": 2,
    "AccessorySetupKit": 1,
    "AirPlay": 1,
+   "AppKit": 1,
    "Apple Account": 1,
    "AppleDouble": 1,
    "AppleKeyStore": 1,
-   "Audio": 1,
+   "AppleMobileFileIntegrity": 1,
    "AuthKit": 1,
    "Authentication Services": 1,
+   "BackBoardServices": 1,
    "BackgroundAssets": 1,
    "Camera": 1,
-   "ColorSync": 1,
-   "Compression": 1,
-   "Contacts": 1,
+   "Compute Graph": 1,
+   "CoreAccessories": 1,
+   "CoreAnimation": 1,
+   "CoreIO": 1,
    "CoreML": 1,
+   "CoreMedia Playback": 1,
    "CoreMotion": 1,
+   "CoreSpeech": 1,
    "DesktopServices": 1,
    "DeviceCheck": 1,
    "Disk Images": 1,
@@ -114,20 +158,22 @@
    "FileProvider": 1,
    "Files": 1,
    "Filters": 1,
+   "FrontBoard": 1,
    "Graphics": 1,
    "HFS": 1,
-   "IOHIDFamily": 1,
    "IOStorageFamily": 1,
    "IOSurface": 1,
-   "IOSurfaceAccelerator": 1,
+   "IOThunderboltFamily": 1,
    "Image Capture": 1,
    "LinkPresentation": 1,
+   "Logging": 1,
    "Managed Configuration": 1,
    "Maps": 1,
    "MediaAnalysis": 1,
    "MobileAccessoryUpdater": 1,
    "MobileGestalt": 1,
    "Music": 1,
+   "Pro Res": 1,
    "Quick Look": 1,
    "RawCamera": 1,
    "Reminders": 1,
@@ -138,7 +184,6 @@
    "Sandbox": 1,
    "Screen Time": 1,
    "Siri Suggestions": 1,
-   "Software Update": 1,
    "SwiftUI": 1,
    "Symptom Framework": 1,
    "Sync Services": 1,
@@ -146,45 +191,43 @@
    "TextKit": 1,
    "Thread": 1,
    "Time Zone": 1,
-   "UIKit": 1,
    "USB": 1,
    "Wallet": 1,
    "Watch App": 1,
    "WebKit JavaScript Bindings": 1,
    "Wi-Fi Connectivity": 1,
    "XPC": 1,
+   "boringssl": 1,
    "brotli": 1,
    "exFAT": 1,
    "file_cmds": 1,
-   "iCloud": 1,
    "iWork": 1,
-   "mDNSResponder": 1,
-   "rapportd": 1
+   "libxslt": 1
   },
   "by_surface": {
-   "unmapped": 142,
-   "app-only": 86,
-   "kernel-interface": 43,
-   "setup-web": 37,
-   "bt-radio": 10,
-   "wifi-frame": 7,
+   "app-only": 162,
+   "unmapped": 149,
+   "setup-web": 71,
+   "kernel-interface": 57,
+   "bt-radio": 11,
+   "lan": 9,
+   "wifi-frame": 8,
+   "baseband-radio": 6,
    "cert-validation": 6,
    "lockdown-daemon": 6,
-   "baseband-radio": 5,
-   "lan": 4,
+   "usb-host": 4,
    "sandbox-kernel": 3,
-   "usb-host": 3,
    "thread-radio": 1
   },
   "by_impact_class": {
-   "dos": 138,
-   "info-disclosure": 64,
-   "kernel-memory": 37,
-   "memory-corruption": 34,
-   "code-exec": 17,
+   "dos": 197,
+   "info-disclosure": 74,
+   "memory-corruption": 69,
+   "kernel-memory": 55,
+   "code-exec": 19,
+   "sandbox-escape": 8,
    "pairing-bypass": 7,
-   "sandbox-escape": 6,
-   "root": 3,
+   "root": 4,
    "arbitrary-file-rw": 2,
    "kernel-code-exec": 2,
    "trust-bypass": 1
@@ -268,6 +311,34 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-86971",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113919",
+   "component": "Accessibility",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "A privacy issue was addressed by moving sensitive data.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Stanislav Jelezoglo"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113919",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -370,9 +441,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "auth-state",
    "impact_class": [
     "info-disclosure"
    ],
@@ -399,9 +470,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "auth-state",
    "impact_class": [
     "arbitrary-file-rw",
     "info-disclosure",
@@ -433,9 +504,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "auth-state",
    "impact_class": [],
    "acknowledgments": [
     {
@@ -450,6 +521,34 @@
    ]
   },
   {
+   "cve": "CVE-2026-145419",
+   "component": "Accounts",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "auth-state",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mo7 Dawoud"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145419",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-65404",
    "component": "Accounts",
    "impact": "A malicious application may be able to bypass Privacy preferences",
@@ -459,9 +558,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "auth-state",
    "impact_class": [],
    "acknowledgments": [
     {
@@ -509,6 +608,87 @@
    ]
   },
   {
+   "cve": "CVE-2026-132547",
+   "component": "Always-On Processor",
+   "impact": "An attacker in a privileged network position may be able to intercept and alter network traffic",
+   "description": "This issue was addressed with improved authentication.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "lan"
+   ],
+   "primitive": "aop-memcorrupt",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Will Estes"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132547",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145399",
+   "component": "Always-On Processor",
+   "impact": "A remote attacker may be able to cause unexpected application termination or heap corruption",
+   "description": "A buffer overflow was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "lan"
+   ],
+   "primitive": "aop-memcorrupt",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Will Estes"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145399",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113928",
+   "component": "APFS",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "An out-of-bounds write was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-memory",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Jacob Hazak from Zero-Defense Labs"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113928",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84523",
    "component": "APFS",
    "impact": "An app may be able to cause unexpected system termination or write kernel memory",
@@ -518,9 +698,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "kernel-interface"
    ],
-   "primitive": "unmapped",
+   "primitive": "kernel-memory",
    "impact_class": [
     "kernel-memory",
     "dos"
@@ -684,6 +864,58 @@
    ]
   },
   {
+   "cve": "CVE-2026-132385",
+   "component": "App Store",
+   "impact": "A remote attacker may be able to leak sensitive user information",
+   "description": "This issue was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-sandbox-escape",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Joel Ahlstedt"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132385",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132404",
+   "component": "App Store",
+   "impact": "Processing maliciously crafted web content may lead to unexpected behavior",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-sandbox-escape",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "ZeroClicks.ai Lab"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132404",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-86888",
    "component": "App Store",
    "impact": "A local app may be able to read a persistent account identifier",
@@ -708,6 +940,36 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-86888",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145386",
+   "component": "AppKit",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "A logic issue was addressed with improved file handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Csaba Fitzl",
+      "Gergely Kalman"
+     ],
+     "organization": "@theevilbit"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145386",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -835,7 +1097,7 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -855,6 +1117,68 @@
    ]
   },
   {
+   "cve": "CVE-2026-113923",
+   "component": "Apple Neural Engine",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Cieuly Tan",
+      "Adrien Sacco",
+      "Chris Bailey - Short Circuit",
+      "greenbynox"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113923",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132465",
+   "component": "Apple Neural Engine",
+   "impact": "An app may be able to cause unexpected system termination",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Jakob Pammer",
+      "Vladislav Shevchenko"
+     ],
+     "organization": "Positive Technologies"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132465",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-65408",
    "component": "Apple Neural Engine",
    "impact": "An app may be able to cause unexpected system termination",
@@ -864,7 +1188,7 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -892,7 +1216,7 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -921,7 +1245,7 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -949,7 +1273,7 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -1068,6 +1392,36 @@
    ]
   },
   {
+   "cve": "CVE-2026-145441",
+   "component": "AppleAVD",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "ozgun kultekin",
+      "wakefield"
+     ],
+     "organization": "wakefield.co"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145441",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-65407",
    "component": "AppleAVD",
    "impact": "An app may be able to cause unexpected system termination",
@@ -1125,6 +1479,96 @@
    ]
   },
   {
+   "cve": "CVE-2026-132424",
+   "component": "AppleJPEG",
+   "impact": "Processing a maliciously crafted image may lead to unexpected app termination",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Jurczyk of Google Project Zero"
+     ],
+     "organization": "Google Project Zero"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132424",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132426",
+   "component": "AppleJPEG",
+   "impact": "Processing a maliciously crafted image may lead to unexpected app termination",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Jurczyk of Google Project Zero"
+     ],
+     "organization": "Google Project Zero"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132426",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132427",
+   "component": "AppleJPEG",
+   "impact": "Processing a maliciously crafted image may lead to unexpected app termination",
+   "description": "A buffer overflow was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Juan Pablo Lopez Yacubian",
+      "Kwak Kiyong",
+      "Song Nuri",
+      "Mateusz Jurczyk of Google Project Zero"
+     ],
+     "organization": "@Pwnkai23"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132427",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84593",
    "component": "AppleKeyStore",
    "impact": "An app may be able to cause unexpected system termination",
@@ -1151,6 +1595,33 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-84593",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132369",
+   "component": "AppleMobileFileIntegrity",
+   "impact": "An app may be able to gain elevated privileges",
+   "description": "A logic issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "priv-escalation",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Kun Peeks"
+     ],
+     "organization": "@SwayZGl1tZyyy"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132369",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -1186,6 +1657,93 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-112546",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132349",
+   "component": "Audio",
+   "impact": "Processing a maliciously crafted audio file may disclose restricted memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy",
+      "r3pwnx",
+      "ret2happy"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132349",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132350",
+   "component": "Audio",
+   "impact": "An app may be able to disclose process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Red Team X - Nik Tsytsarkin",
+      "Piotr Jerzy Duszynski"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132350",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145427",
+   "component": "Audio",
+   "impact": "Processing a maliciously crafted audio file may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Ashish Kunwar",
+      "ret2happy",
+      "Meta Red Team X - Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145427",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -1489,6 +2047,98 @@
    ]
   },
   {
+   "cve": "CVE-2026-132485",
+   "component": "AVEVideoEncoder",
+   "impact": "An app may be able to cause unexpected system termination",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132485",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132490",
+   "component": "AVEVideoEncoder",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132490",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145426",
+   "component": "AVEVideoEncoder",
+   "impact": "An app may be able to cause unexpected system termination or write kernel memory",
+   "description": "An out-of-bounds write issue was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Anna Groza",
+      "Franco Belman at Blackwing Intelligence"
+     ],
+     "organization": "@pwnlambda"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145426",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-65410",
    "component": "AVEVideoEncoder",
    "impact": "An app may be able to cause unexpected system termination",
@@ -1572,6 +2222,32 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-84616",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145401",
+   "component": "BackBoardServices",
+   "impact": "An unprivileged app may be able to log keystrokes in other apps including those using secure input mode",
+   "description": "A logic issue was addressed with improved validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "keylog",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145401",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -1750,6 +2426,34 @@
    ]
   },
   {
+   "cve": "CVE-2026-113925",
+   "component": "Bluetooth",
+   "impact": "An attacker on the local network may cause an unexpected app termination",
+   "description": "A type confusion issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "bt-radio"
+   ],
+   "primitive": "bt-rce/dos",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "greenbynox"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113925",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-113970",
    "component": "Bluetooth",
    "impact": "An attacker in Bluetooth range may be able to corrupt process memory",
@@ -1846,6 +2550,90 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-84613",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132524",
+   "component": "BOM",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory",
+   "description": "A memory corruption issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132524",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132549",
+   "component": "BOM",
+   "impact": "Extracting a maliciously crafted archive may lead to unexpected modification of file permissions",
+   "description": "A permissions issue was addressed with improved path validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132549",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-114015",
+   "component": "boringssl",
+   "impact": "An attacker in a privileged network position may be able to intercept network traffic",
+   "description": "A certificate validation issue was addressed with improved certificate validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3.1",
+   "advisory": "APPLE-SA-150281",
+   "advisory_url": "https://support.apple.com/en-us/150281",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Substrate",
+      "with subsequent reports from OpenAI Codex Security - Jeffrey Crowell",
+      "Tyler Nighswander with Anthropic Research",
+      "Katherine Joan Leaver"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-114015",
+    "https://support.apple.com/en-us/150281"
    ]
   },
   {
@@ -2044,6 +2832,34 @@
    ]
   },
   {
+   "cve": "CVE-2026-132459",
+   "component": "ColorSync",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "pwn.ai"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132459",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-86988",
    "component": "ColorSync",
    "impact": "Processing a maliciously crafted image may result in disclosure of process memory",
@@ -2071,6 +2887,34 @@
    ]
   },
   {
+   "cve": "CVE-2026-112411",
+   "component": "Compression",
+   "impact": "An app may be able to disclose kernel memory",
+   "description": "A memory initialization issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "kernel-info",
+   "impact_class": [
+    "kernel-memory"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Tucker Willenborg"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-112411",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-113910",
    "component": "Compression",
    "impact": "An app may be able to disclose kernel memory",
@@ -2080,9 +2924,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "kernel-info",
    "impact_class": [
     "kernel-memory"
    ],
@@ -2096,6 +2940,64 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113910",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132470",
+   "component": "Compression",
+   "impact": "An app may be able to disclose kernel memory",
+   "description": "A memory initialization issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "kernel-info",
+   "impact_class": [
+    "kernel-memory"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple",
+      "an anonymous researcher"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132470",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132483",
+   "component": "Compute Graph",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory",
+   "description": "An out-of-bounds write was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Garin R"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132483",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -2124,6 +3026,60 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113908",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132417",
+   "component": "Contacts",
+   "impact": "An app may be able to access information about a user's contacts",
+   "description": "A privacy issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132417",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132489",
+   "component": "Contacts",
+   "impact": "An app may be able to access information about a user’s contacts",
+   "description": "A permissions issue was addressed with improved validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Ye Zhang",
+      "Nicolas Seriot"
+     ],
+     "organization": "@VAR10CK"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132489",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -2237,6 +3193,66 @@
    ]
   },
   {
+   "cve": "CVE-2026-132467",
+   "component": "CoreAccessories",
+   "impact": "An app may be able to cause unexpected system termination or corrupt process memory",
+   "description": "A heap buffer overflow was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple",
+      "Jonghoon Han",
+      "Harrison Schmidt",
+      "Andrey Chernykh"
+     ],
+     "organization": "Aegis"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132467",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145436",
+   "component": "CoreAnimation",
+   "impact": "An app may be able to capture a user's screen",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Soh Satoh"
+     ],
+     "organization": "@soh_satoh"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145436",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-112638",
    "component": "CoreAudio",
    "impact": "An attacker in radio range may be able to cause unexpected system termination",
@@ -2326,6 +3342,91 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113912",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113920",
+   "component": "CoreAudio",
+   "impact": "An app may be able to cause unexpected system termination or corrupt process memory",
+   "description": "The issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Surej Sekhar"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113920",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132423",
+   "component": "CoreAudio",
+   "impact": "An app may be able to cause unexpected system termination or corrupt process memory",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Red Team X - Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132423",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132438",
+   "component": "CoreAudio",
+   "impact": "Processing maliciously crafted web content may result in the disclosure of process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Substrate",
+      "Meta Red Team X - Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132438",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -2510,6 +3611,91 @@
    ]
   },
   {
+   "cve": "CVE-2026-114001",
+   "component": "CoreGraphics",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Product Security",
+      "Substrate"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-114001",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145398",
+   "component": "CoreGraphics",
+   "impact": "Processing maliciously crafted web content may result in the disclosure of process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145398",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132539",
+   "component": "CoreIO",
+   "impact": "A malicious USB device may be able to cause unexpected system termination or read kernel memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "usb-host"
+   ],
+   "primitive": "kernel-info/panic",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Ankur Saini of Volexity"
+     ],
+     "organization": "Volexity"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132539",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-112688",
    "component": "CoreMedia",
    "impact": "Parsing a file may lead to an unexpected app termination or arbitrary code execution",
@@ -2569,6 +3755,64 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-112706",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132418",
+   "component": "CoreMedia",
+   "impact": "An app may be able to cause unexpected process termination or disclose process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "sandbox-escape",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132418",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145400",
+   "component": "CoreMedia",
+   "impact": "Processing a maliciously crafted media file may lead to disclosure of process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "sandbox-escape",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Red Team X - Nik Tsytsarkin",
+      "Andrew Calvano of Meta Product Security"
+     ],
+     "organization": "Meta Product Security"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145400",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -2741,6 +3985,32 @@
    ]
   },
   {
+   "cve": "CVE-2026-132531",
+   "component": "CoreMedia Playback",
+   "impact": "Processing a maliciously crafted media file may lead to disclosure of process memory",
+   "description": "An uninitialized memory issue was addressed with improved memory initialization.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Red Team X - Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132531",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84624",
    "component": "CoreML",
    "impact": "A sandboxed app may be able to access restricted files",
@@ -2793,6 +4063,32 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-43737",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145439",
+   "component": "CoreSpeech",
+   "impact": "An app may be able to bypass Privacy preferences",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145439",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -2875,6 +4171,124 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-84596",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132400",
+   "component": "CoreUI",
+   "impact": "Parsing a maliciously crafted file may lead to an unexpected app termination",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Jurczyk of Google Project Zero"
+     ],
+     "organization": "Google Project Zero"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132400",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132401",
+   "component": "CoreUI",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Jurczyk of Google Project Zero"
+     ],
+     "organization": "Google Project Zero"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132401",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132403",
+   "component": "CoreUI",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory",
+   "description": "An out-of-bounds write was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Jurczyk of Google Project Zero"
+     ],
+     "organization": "Google Project Zero"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132403",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132511",
+   "component": "CoreUI",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Jurczyk of Google Project Zero",
+      "Meta Red Team X - Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132511",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -3190,6 +4604,65 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-84510",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132466",
+   "component": "FaceTime",
+   "impact": "A malicious app may be able to break out of its sandbox",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "sandbox-escape",
+   "impact_class": [
+    "sandbox-escape"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy",
+      "Narendra Singh"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132466",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132510",
+   "component": "FaceTime",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "sandbox-escape",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132510",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -3576,6 +5049,91 @@
    ]
   },
   {
+   "cve": "CVE-2026-132523",
+   "component": "FrontBoard",
+   "impact": "A sandboxed app may be able to access sensitive user data",
+   "description": "An authorization issue was addressed with improved validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132523",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132441",
+   "component": "Game Center",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Stanislav Jelezoglo"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132441",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132445",
+   "component": "Game Center",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "An issue in code signature validation was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "onetwo",
+      "Eine Tasse Kaffee"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132445",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84492",
    "component": "Graphics",
    "impact": "An app may be able to cause unexpected system termination",
@@ -3771,6 +5329,34 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-86978",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132443",
+   "component": "iCloud",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "This issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Abodi Dawoud"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132443",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -4140,6 +5726,120 @@
    ]
   },
   {
+   "cve": "CVE-2026-113882",
+   "component": "ImageIO",
+   "impact": "Processing a maliciously crafted image may lead to unexpected app termination",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Spark Zero"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113882",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132442",
+   "component": "ImageIO",
+   "impact": "Processing a maliciously crafted image may lead to unexpected app termination",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hassan Badran",
+      "Arash Ale Ebrahim from SYSPWN",
+      "SCy-Phy Research Group of CISPA Helmholtz Center for Information Security"
+     ],
+     "organization": "CISPA Helmholtz Center for Information Security"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132442",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132530",
+   "component": "ImageIO",
+   "impact": "Processing a maliciously crafted image may result in disclosure of process memory",
+   "description": "A memory initialization issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132530",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132546",
+   "component": "ImageIO",
+   "impact": "A remote attacker may be able to cause unexpected app termination",
+   "description": "This issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Krzywicki"
+     ],
+     "organization": "iVerify.io"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132546",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-64750",
    "component": "ImageIO",
    "impact": "Processing a maliciously crafted image may result in memory corruption",
@@ -4331,7 +6031,7 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -4350,6 +6050,36 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-112515",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113927",
+   "component": "IOHIDFamily",
+   "impact": "An app may be able to leak sensitive kernel state",
+   "description": "This issue was addressed with improved redaction of sensitive information.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Ernesto Martínez García",
+      "Kun Peeks",
+      "Hcamael",
+      "章鱼哥@aipy"
+     ],
+     "organization": "ecomaikgolf.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113927",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -4543,6 +6273,68 @@
    ]
   },
   {
+   "cve": "CVE-2026-132377",
+   "component": "IOSurfaceAccelerator",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "kernel-memory",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple",
+      "greenbynox",
+      "Franco Belman at Blackwing Intelligence",
+      "Vladislav Shevchenko"
+     ],
+     "organization": "Positive Technologies"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132377",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145423",
+   "component": "IOSurfaceAccelerator",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "kernel-memory",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145423",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-64760",
    "component": "IOSurfaceAccelerator",
    "impact": "An app may be able to leak sensitive kernel state",
@@ -4552,9 +6344,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "kernel-memory",
    "impact_class": [],
    "acknowledgments": [
     {
@@ -4569,6 +6361,34 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-64760",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132555",
+   "component": "IOThunderboltFamily",
+   "impact": "An app may be able to cause unexpected system termination",
+   "description": "A use after free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "yarshure"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132555",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -5006,6 +6826,41 @@
    ]
   },
   {
+   "cve": "CVE-2026-113926",
+   "component": "Kernel",
+   "impact": "An app with arbitrary kernel read and write capability may be able to bypass Pointer Authentication",
+   "description": "The issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "정우 하",
+      "Junsu Han",
+      "Kyeongjin Kim",
+      "Sangwon Ryu",
+      "Yeojin Kim",
+      "Youngin Won of Team PAC",
+      "BoB 15th",
+      "Adrien Sacco",
+      "xia0o0o0o"
+     ],
+     "organization": "@repz_ret"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113926",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-113987",
    "component": "Kernel",
    "impact": "An app may be able to cause unexpected system termination",
@@ -5032,6 +6887,247 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113987",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132409",
+   "component": "Kernel",
+   "impact": "An app may be able to gain root privileges",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "root"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Paweł Płatek of Trail of Bits"
+     ],
+     "organization": "Trail of Bits"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132409",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132416",
+   "component": "Kernel",
+   "impact": "An app may be able to determine kernel memory layout",
+   "description": "A logic issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "kernel-memory"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Pasquale Scola"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132416",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132439",
+   "component": "Kernel",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "A race condition was addressed with improved locking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Abhijeet Singh"
+     ],
+     "organization": "www.linkedin.com/in/abhiunix/"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132439",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132460",
+   "component": "Kernel",
+   "impact": "A remote attacker may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "An integer underflow was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Billy Jheng Bing Jhong",
+      "Pan Zhenpeng"
+     ],
+     "organization": "@Peterpan0927"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132460",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132463",
+   "component": "Kernel",
+   "impact": "A remote attacker may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "A double free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "agenticensor",
+      "Tim Michaud",
+      "Billy Jheng Bing Jhong",
+      "Pan Zhenpeng",
+      "Aditya Kumar",
+      "foxllb"
+     ],
+     "organization": "@TimGMichaud"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132463",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132534",
+   "component": "Kernel",
+   "impact": "A remote attacker may be able to cause unexpected system termination",
+   "description": "A race condition was addressed with improved state handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Tim Michaud"
+     ],
+     "organization": "@TimGMichaud"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132534",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132537",
+   "component": "Kernel",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Meta Red Team X - Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132537",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145403",
+   "component": "Kernel",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kernel-rw/lpe",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Tucker Willenborg",
+      "Eddy Tsalolikhin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145403",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -5870,6 +7966,36 @@
    ]
   },
   {
+   "cve": "CVE-2026-125350",
+   "component": "libxslt",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A double free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Luc From Noventiq RedTeam",
+      "Ben Sparks",
+      "an anonymous researcher"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-125350",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-112621",
    "component": "LinkPresentation",
    "impact": "Processing a maliciously crafted image may result in memory corruption",
@@ -5897,6 +8023,36 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-112621",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132508",
+   "component": "Logging",
+   "impact": "An attacker may be able to cause unexpected system termination or read kernel memory",
+   "description": "A race condition was addressed with improved state handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "kernel-info/dos",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Stefan Esser"
+     ],
+     "organization": "Calif"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132508",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -6046,9 +8202,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "lan"
    ],
-   "primitive": "unmapped",
+   "primitive": "info-leak",
    "impact_class": [],
    "acknowledgments": [
     {
@@ -6060,6 +8216,39 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-112607",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113931",
+   "component": "mDNSResponder",
+   "impact": "Processing a maliciously crafted network packet may result in disclosure of process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "lan"
+   ],
+   "primitive": "info-leak",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Thanatos Tian",
+      "Mohamed Abdelaal",
+      "alireza roohbakhsh",
+      "고대현",
+      "@4ncientH)",
+      "Nicolas Seriot",
+      "Pasquale Scola"
+     ],
+     "organization": "HKPolyU"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113931",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -6281,6 +8470,32 @@
    ]
   },
   {
+   "cve": "CVE-2026-132548",
+   "component": "Messages",
+   "impact": "An app may be able to unexpectedly leak a user's credentials",
+   "description": "An authorization issue was addressed with additional entitlement checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Nik Tsytsarkin"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132548",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-86959",
    "component": "Messages",
    "impact": "Processing a maliciously crafted image may lead to unexpected process termination",
@@ -6328,6 +8543,36 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-86924",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145459",
+   "component": "MobileBackup",
+   "impact": "Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+   "description": "The issue was addressed by restricting folders where SQLite databases are processed during backup.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3.1",
+   "advisory": "APPLE-SA-150281",
+   "advisory_url": "https://support.apple.com/en-us/150281",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "file-rw",
+   "impact_class": [
+    "code-exec"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Maddie Stone of OpenAI",
+      "Bill Marczak of The Citizen Lab at The University of Toronto’s Munk School"
+     ],
+     "organization": "OpenAI and Bill Marczak of The Citizen Lab at The University of Toronto’s Munk School"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145459",
+    "https://support.apple.com/en-us/150281"
    ]
   },
   {
@@ -6605,6 +8850,35 @@
    ]
   },
   {
+   "cve": "CVE-2026-113893",
+   "component": "Model I/O",
+   "impact": "Processing a maliciously crafted USD file may lead to unexpected app termination",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Musaab Khan"
+     ],
+     "organization": "@bxff"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113893",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-113953",
    "component": "Model I/O",
    "impact": "Processing a maliciously crafted USD file may lead to unexpected app termination",
@@ -6637,6 +8911,340 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113953",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113959",
+   "component": "Model I/O",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy",
+      "Thanatos Tian",
+      "Jonathan Fritz @jonathanfritz_",
+      "BUNNY0417"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113959",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113999",
+   "component": "Model I/O",
+   "impact": "Processing a maliciously crafted USD file may lead to unexpected app termination",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Saoud Khalifah"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113999",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132313",
+   "component": "Model I/O",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Musaab Khan"
+     ],
+     "organization": "@bxff"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132313",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132314",
+   "component": "Model I/O",
+   "impact": "Processing a maliciously crafted file may result in unexpected app termination or disclosure of process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "f4&Zhiniang Peng with HUST",
+      "Meta Red Team X - Nik Tsytsarkin",
+      "an anonymous researcher",
+      "Musaab Khan"
+     ],
+     "organization": "@bxff"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132314",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132323",
+   "component": "Model I/O",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "dnpushme&Zhiniang Peng with Deepseek",
+      "Thanatos Tian",
+      "Artem Shymshyrian",
+      "an anonymous researcher",
+      "Substrate",
+      "Chris Bailey - Short Circuit",
+      "ret2happy"
+     ],
+     "organization": "HKPolyU"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132323",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132330",
+   "component": "Model I/O",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process termination",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "ret2happy"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132330",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132436",
+   "component": "Model I/O",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or arbitrary code execution",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "code-exec",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple",
+      "Aditya Kumar",
+      "Piotr Jerzy Duszynski",
+      "YingMuo"
+     ],
+     "organization": "@YingMuo"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132436",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132551",
+   "component": "Model I/O",
+   "impact": "A remote attacker may be able to cause a denial-of-service",
+   "description": "A memory corruption issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Musaab Khan"
+     ],
+     "organization": "@bxff"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132551",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132552",
+   "component": "Model I/O",
+   "impact": "A remote attacker may be able to cause a denial-of-service",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Musaab Khan"
+     ],
+     "organization": "@bxff"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132552",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132553",
+   "component": "Model I/O",
+   "impact": "An app may be able to cause a denial-of-service",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Musaab Khan"
+     ],
+     "organization": "@bxff"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132553",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145430",
+   "component": "Model I/O",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Daniele Castronovo"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145430",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -6810,6 +9418,34 @@
    ]
   },
   {
+   "cve": "CVE-2026-132437",
+   "component": "Photos Storage",
+   "impact": "An app may be able to bypass certain Privacy preferences",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mathis Mansière",
+      "Prafull Dhiman",
+      "준우 이"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132437",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-65397",
    "component": "Photos Storage",
    "impact": "An app may be able to access sensitive user data",
@@ -6949,6 +9585,39 @@
    ]
   },
   {
+   "cve": "CVE-2026-132434",
+   "component": "Pro Res",
+   "impact": "An app may be able to cause unexpected system termination or corrupt process memory",
+   "description": "An out-of-bounds write was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Aviv Grafi",
+      "Meta Product Security",
+      "HajiM",
+      "章鱼哥@aipy"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132434",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-86925",
    "component": "Quick Look",
    "impact": "An app may be able to access sensitive user data",
@@ -7003,7 +9672,7 @@
    "surfaces": [
     "lan"
    ],
-   "primitive": "unmapped",
+   "primitive": "lan-rce/dos",
    "impact_class": [
     "pairing-bypass"
    ],
@@ -7017,6 +9686,35 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113969",
     "https://support.apple.com/en-us/149715"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132447",
+   "component": "rapportd",
+   "impact": "An attacker on the local network may be able to cause unexpected system termination or corrupt process memory",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "lan"
+   ],
+   "primitive": "lan-rce/dos",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Garin R"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132447",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -7078,6 +9776,69 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-112491",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113962",
+   "component": "RealityKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "ozgun kultekin",
+      "wakefield",
+      "Stefano Vettorazzi",
+      "sean mutuku",
+      "ret2happy",
+      "YingMuo"
+     ],
+     "organization": "wakefield.co"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113962",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132305",
+   "component": "RealityKit",
+   "impact": "Processing a maliciously crafted USD file may lead to an out-of-bounds write",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "PETOWORKS의 Bugeun Choi",
+      "Narendra Singh",
+      "Ashish Kunwar"
+     ],
+     "organization": "@Bugeun___"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132305",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -7444,6 +10205,124 @@
    ]
   },
   {
+   "cve": "CVE-2026-113973",
+   "component": "SceneKit",
+   "impact": "Processing a maliciously crafted 3D model may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Hcamael",
+      "章鱼哥@aipy"
+     ],
+     "organization": "aipyaipy.com"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113973",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113975",
+   "component": "SceneKit",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "f4&Zhiniang Peng with HUST"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113975",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-113977",
+   "component": "SceneKit",
+   "impact": "Processing a maliciously crafted 3D model may lead to memory corruption",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Yujung Choi",
+      "an anonymous researcher"
+     ],
+     "organization": "@Dusker"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-113977",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132386",
+   "component": "SceneKit",
+   "impact": "An app may be able to cause a denial-of-service",
+   "description": "A buffer overflow was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Narendra Singh"
+     ],
+     "organization": "@_3P1C"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132386",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84487",
    "component": "SceneKit",
    "impact": "Processing a maliciously crafted file may result in disclosure of process memory",
@@ -7686,6 +10565,85 @@
    ]
   },
   {
+   "cve": "CVE-2026-145396",
+   "component": "Secure Exclaves",
+   "impact": "An attacker that has already achieved kernel code execution may be able to bypass kernel memory protections",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kmem-bypass",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Stefan Esser"
+     ],
+     "organization": "Calif"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145396",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145402",
+   "component": "Secure Exclaves",
+   "impact": "An attacker that has already achieved kernel code execution may be able to bypass kernel memory protections",
+   "description": "A memory corruption issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kmem-bypass",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145402",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145421",
+   "component": "Secure Exclaves",
+   "impact": "An attacker may be able to elevate their privileges",
+   "description": "A permissions issue was addressed with additional restrictions.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "kernel-interface"
+   ],
+   "primitive": "kmem-bypass",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145421",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-112652",
    "component": "Security",
    "impact": "An malicious app may be able to bypass certificate validation",
@@ -7925,6 +10883,33 @@
    ]
   },
   {
+   "cve": "CVE-2026-132450",
+   "component": "Shortcuts",
+   "impact": "A shortcut may be able to use sensitive data with certain actions without prompting the user",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Owen Pawling"
+     ],
+     "organization": "@owenpawling"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132450",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84600",
    "component": "Shortcuts",
    "impact": "A malicious shortcut may be able to send messages without user confirmation",
@@ -7961,9 +10946,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "protected-fs-write",
    "impact_class": [
     "info-disclosure"
    ],
@@ -7990,9 +10975,9 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "protected-fs-write",
    "impact_class": [
     "info-disclosure"
    ],
@@ -8010,6 +10995,32 @@
    ]
   },
   {
+   "cve": "CVE-2026-132382",
+   "component": "Siri",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "description": "A path handling issue was addressed with improved validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "protected-fs-write",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "silo"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132382",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84614",
    "component": "Siri",
    "impact": "An attacker with physical access may be able to access contacts from the lock screen",
@@ -8019,9 +11030,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "protected-fs-write",
    "impact_class": [],
    "acknowledgments": [
     {
@@ -8045,9 +11056,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "protected-fs-write",
    "impact_class": [
     "info-disclosure"
    ],
@@ -8075,9 +11086,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "protected-fs-write",
    "impact_class": [
     "info-disclosure"
    ],
@@ -8126,6 +11137,92 @@
    ]
   },
   {
+   "cve": "CVE-2026-132557",
+   "component": "SMB",
+   "impact": "An app may be able to cause unexpected system termination or read kernel memory",
+   "description": "An integer overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Roman Zabicki"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132557",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145387",
+   "component": "SMB",
+   "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "kernel-memory",
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145387",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132430",
+   "component": "Software Update",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "protected-fs-write",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "kaltzl",
+      "Nguyen Duc Anh of Noventiq"
+     ],
+     "organization": "Noventiq"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132430",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84609",
    "component": "Software Update",
    "impact": "An app may be able to modify protected system files",
@@ -8135,9 +11232,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "protected-fs-write",
    "impact_class": [
     "info-disclosure"
    ],
@@ -8360,6 +11457,65 @@
    ]
   },
   {
+   "cve": "CVE-2026-114016",
+   "component": "Storage",
+   "impact": "An app may be able to access user-sensitive data",
+   "description": "A permissions issue was addressed with additional restrictions.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "rootfs-write",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "mzfr",
+      "이재영",
+      "Nicolas Seriot",
+      "Anon Tuttu Venus"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-114016",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132402",
+   "component": "Storage",
+   "impact": "An app may be able to access sensitive user data",
+   "description": "An authorization issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "rootfs-write",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "mzfr",
+      "Bhaswanth Chigurupati",
+      "Abodi Dawoud"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132402",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-65345",
    "component": "Storage",
    "impact": "An app may be able to access user-sensitive data",
@@ -8525,6 +11681,39 @@
    ]
   },
   {
+   "cve": "CVE-2026-132413",
+   "component": "TCC",
+   "impact": "An app may be able to break out of its sandbox",
+   "description": "A race condition was addressed with additional validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "app-only"
+   ],
+   "primitive": "sandbox-escape",
+   "impact_class": [
+    "sandbox-escape"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Spencer Zach",
+      "Dragon Fruit Security",
+      "Taj C",
+      "Johnny Franks",
+      "Huy Nguyen"
+     ],
+     "organization": "@spenny381"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132413",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-84527",
    "component": "TCC",
    "impact": "An app may be able to access sensitive user data",
@@ -8534,9 +11723,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "sandbox-escape",
    "impact_class": [
     "info-disclosure"
    ],
@@ -8563,9 +11752,9 @@
    "advisory": "APPLE-SA-149034",
    "advisory_url": "https://support.apple.com/en-us/149034",
    "surfaces": [
-    "unmapped"
+    "app-only"
    ],
-   "primitive": "unmapped",
+   "primitive": "sandbox-escape",
    "impact_class": [
     "info-disclosure"
    ],
@@ -8584,6 +11773,34 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-86886",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132471",
+   "component": "Telephony",
+   "impact": "A remote attacker may be able to cause a denial-of-service",
+   "description": "A denial-of-service issue was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "baseband-radio"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Andy Davis"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132471",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -8713,6 +11930,34 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-86887",
     "https://support.apple.com/en-us/149034"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132541",
+   "component": "UIKit",
+   "impact": "An app may be able to fingerprint the user",
+   "description": "A session management issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "unmapped"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "info-disclosure"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Kevin Whelan"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132541",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {
@@ -9469,6 +12714,722 @@
    ]
   },
   {
+   "cve": "CVE-2026-132406",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "This issue was addressed through improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Tariq Al-Rashid",
+      "Marouane Dahmani",
+      "OpenAI Codex Security - Amy Burnett"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132406",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132408",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Luke Francis"
+     ],
+     "organization": "@lukefr09"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132408",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132411",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to unexpected behavior",
+   "description": "A type confusion issue was addressed with improved state handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [],
+   "acknowledgments": [],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132411",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132415",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Euntae Jang",
+      "Ongbokchi",
+      "Yeongsik Moon",
+      "OpenAI Codex Security - Amy Burnett",
+      "Chris Rohlf with Anthropic Research"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132415",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132509",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "OpenAI Codex Security - Amy Burnett"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132509",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132512",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132512",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132514",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
+   "description": "A type confusion issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132514",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132515",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A stack overflow was addressed with improved input validation.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Narendra Singh",
+      "Stuart Wallace"
+     ],
+     "organization": "@_3P1C"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132515",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132517",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A type confusion issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "OpenAI Codex Security - Amy Burnett",
+      "Chris Rohlf in collaboration with Claude",
+      "Anthropic Research"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132517",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132518",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132518",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132519",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132519",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132522",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may result in the disclosure of process memory",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Chris Rohlf with Anthropic Research"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132522",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132525",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
+   "description": "A type confusion issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132525",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132528",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A race condition was addressed with improved locking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132528",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145377",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Vlad Stolyarov",
+      "assisted by Claude",
+      "Euntae Jang"
+     ],
+     "organization": "Anthropic"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145377",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145397",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "An out-of-bounds write issue was addressed with improved memory handling.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "OpenAI Codex Security - Amy Burnett",
+      "Tyler Nighswander with Anthropic Research"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145397",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145404",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A type confusion issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Marc Newlin of SkySafe",
+      "Vlad Stolyarov",
+      "assisted by Claude",
+      "OpenAI Codex Security - Amy Burnett",
+      "Edouard Bochin",
+      "Tao Yan",
+      "ZeroClicks.ai Lab",
+      "Bahyun Lee",
+      "Myungyong Lee"
+     ],
+     "organization": "Anthropic"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145404",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145405",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Myungyong Lee"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145405",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145406",
+   "component": "WebKit",
+   "impact": "An app may be able to read sensitive location information",
+   "description": "This issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Wojciech Regula of SecuRing"
+     ],
+     "organization": "wojciechregula.blog"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145406",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145407",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
+   "description": "An out-of-bounds read was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "dos"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Mateusz Krzywicki"
+     ],
+     "organization": "iVerify.io"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145407",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145409",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "OpenAI Codex Security - Amy Burnett",
+      "장은태"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145409",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145410",
+   "component": "WebKit",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Euntae Jang"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145410",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145416",
+   "component": "WebKit",
+   "impact": "Maliciously crafted web content may violate iframe sandboxing policy",
+   "description": "A logic issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "AMRN Tech",
+      "杉山 壮太"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145416",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145424",
+   "component": "WebKit",
+   "impact": "A malicious website may exfiltrate data cross-origin",
+   "description": "A cross-origin issue was addressed with improved tracking of security origins.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Yeongsik Moon",
+      "Leonardo Souza",
+      "Ozgun Kultekin of wakefield",
+      "hamayanhamayan"
+     ],
+     "organization": "wakefield.co"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145424",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-145443",
+   "component": "WebKit",
+   "impact": "A website may be able to determine a user's IP address with Private Relay turned on",
+   "description": "An information disclosure issue was addressed with improved state management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3.1",
+   "advisory": "APPLE-SA-150281",
+   "advisory_url": "https://support.apple.com/en-us/150281",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-rce",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Talal Haj Bakry",
+      "Tommy Mysk of Mysk Inc. @mysk_co"
+     ],
+     "organization": "Mysk Inc. @mysk_co"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-145443",
+    "https://support.apple.com/en-us/150281"
+   ]
+  },
+  {
    "cve": "CVE-2026-64753",
    "component": "WebKit",
    "impact": "Processing maliciously crafted web content may disclose sensitive user information",
@@ -9806,6 +13767,99 @@
    ]
   },
   {
+   "cve": "CVE-2026-132452",
+   "component": "WebKit Process Model",
+   "impact": "Processing maliciously crafted web content may disclose sensitive user information",
+   "description": "A logic issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "web-sandbox-escape",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Myungyong Lee",
+      "Hamed Rabah",
+      "Adem Vessell",
+      "Mykhailo Galyts",
+      "Mohd Haji",
+      "BUNNY0417",
+      "Craig Wright @ Armadin",
+      "도균 김"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132452",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132520",
+   "component": "WebKit Storage",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "OpenAI Codex Security - Amy Burnett",
+      "Yeongsik Moon"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132520",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132521",
+   "component": "WebKit Storage",
+   "impact": "Processing maliciously crafted web content may lead to memory corruption",
+   "description": "A use-after-free issue was addressed with improved memory management.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [
+    {
+     "names": [
+      "Vlad Stolyarov",
+      "assisted by Claude",
+      "OpenAI Codex Security - Amy Burnett"
+     ],
+     "organization": "Anthropic"
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132521",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-113901",
    "component": "WebRTC",
    "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
@@ -9815,7 +13869,7 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "setup-web"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -9836,6 +13890,32 @@
    ]
   },
   {
+   "cve": "CVE-2026-132513",
+   "component": "WebRTC",
+   "impact": "Processing maliciously crafted web content may result in the disclosure of process memory",
+   "description": "The issue was addressed with improved checks.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "setup-web"
+   ],
+   "primitive": "unmapped",
+   "impact_class": [],
+   "acknowledgments": [
+    {
+     "names": [
+      "Apple"
+     ]
+    }
+   ],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132513",
+    "https://support.apple.com/en-us/150141"
+   ]
+  },
+  {
    "cve": "CVE-2026-86973",
    "component": "WebRTC",
    "impact": "Processing maliciously crafted web content may lead to an unexpected process crash",
@@ -9845,7 +13925,7 @@
    "advisory": "APPLE-SA-149230",
    "advisory_url": "https://support.apple.com/en-us/149230",
    "surfaces": [
-    "unmapped"
+    "setup-web"
    ],
    "primitive": "unmapped",
    "impact_class": [
@@ -9943,6 +14023,28 @@
    "references": [
     "https://www.cve.org/CVERecord?id=CVE-2026-113909",
     "https://support.apple.com/en-us/149230"
+   ]
+  },
+  {
+   "cve": "CVE-2026-132526",
+   "component": "Wi-Fi",
+   "impact": "An attacker in physical proximity may be able to corrupt process memory",
+   "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+   "available_for": "iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
+   "fixed_in": "27.3",
+   "advisory": "APPLE-SA-150141",
+   "advisory_url": "https://support.apple.com/en-us/150141",
+   "surfaces": [
+    "wifi-frame"
+   ],
+   "primitive": "wifi-rce/dos",
+   "impact_class": [
+    "memory-corruption"
+   ],
+   "acknowledgments": [],
+   "references": [
+    "https://www.cve.org/CVERecord?id=CVE-2026-132526",
+    "https://support.apple.com/en-us/150141"
    ]
   },
   {

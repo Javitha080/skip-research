@@ -1,7 +1,15 @@
-# Workspace Inventory — 2026-12-08
+# Workspace Inventory — 2026-12-08 (rev. 2026-12-22)
 
 Full survey of `C:\Users\Xe0n0\Downloads\Compressed\skip reaserch` plus the external
 analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
+
+> **Revision 2026-12-22:** counts refreshed and new material indexed — the live
+> attack-track campaign (AT1–AT6 proven, AT7 in flight, harness `lab/tools/portal/`),
+> the expanded `cve/` folder (AT7 campaign log, activation chain design, per-CVE
+> assessments, raw 27.3 advisory), 15 new third-party PoC/CVE find dirs at top level,
+> `lab/disasm/` growth (43 → 473 windows), and docs 13–14 + CI/LEGAL notes.
+> Sections 8–10 remain the 2026-12-08 snapshot; campaign state lives in
+> `cve/fixsites-at7.md` and `cve/activation-chain-design-20261222.md`.
 
 ## 1. Top level
 
@@ -11,8 +19,9 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 | `ActivationRecordFromData/` | dir | 1 file | Decompiled C of `_load_and_validate_activation_record` (0x1002efdd8) — the base-path caller |
 | `ApplePie-main/` | dir | 131 files | ApplePie bypass tool (docs/01) — write stages NOT run (destructive) |
 | `appleservices-family-private-master/` | dir | 248 files | Private Apple services API surface (docs/06) |
-| `cve/` | dir | 11 files | iOS 27.2.1 CVE catalog (see §5) |
-| `docs/` | dir | 13 files | Numbered research notes 01–12 + README (see §4) |
+| `cve/` | dir | 23 files | iOS 27 → 27.3 CVE catalog, AT7 campaign log, chain design (see §5) |
+| `docs/` | dir | 19 files | Numbered research notes 01–14 + CI/LEGAL/README (see §4) |
+| `CVE-2026-114015-main/` … `AVETemporalPoC-CVE-2026-112705-main/` (15 dirs) | dirs | ~470 files | New PoC finds 2026-12-22: BoringSSL leaf-skip MITM (114015, live), WebKit JIT arb RW (145404, live), duper-cves 27.2→27.3 diffs, DarkSword sbx, ios-krw2, m2scaler, 3uFPSync, devicecheckd — verdicts in `repo-triage.md` + `cve/*-assessment.md` |
 | `github reserchers/` | dir | 280 files | 12 third-party repos (see §7) |
 | `iActivator-main/` | dir | 111 files | iActivator activation tool (docs/04) |
 | `iCloud-bypass-via-USB-master/` | dir | 7 files | USB iCloud bypass notes (docs/05) |
@@ -28,13 +37,15 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 |---|---|---|
 | `lab/advisories/` | 45 | Apple 27.2.1 advisory raw + `raw/apple-27.2.1-parsed.json` |
 | `lab/captures/` | 6 | Earlier packet captures |
-| `lab/disasm/` | 43 | mobileactivationd disasm windows: `handle_activate.asm` (100 KB), `dispatcher.asm`, `verify_record_token_gate.asm`, `load_validate.asm`, `copyRootCertificate.txt`, `auth_stubs.json`, … |
+| `lab/disasm/` | 473 | Disassembly windows: mobileactivationd (`handle_activate.asm` 100 KB, `dispatcher.asm`, `verify_record_token_gate.asm`, `load_validate.asm`, `hactivate_decide.asm`, …), plus WebKit/kernel windows from the AT7 fix-site RE |
 | `lab/logs/` | 50 | JSONL evidence: `portal-web-20261208-0700.jsonl`, `proxy-proxy-20261208.jsonl`, `dns-redirect-20261208-081850.log` |
 | `lab/payloads/` | 8 | Test payloads |
-| `lab/pulled/` | 1,597 | Pulled 24B156 device files + rootfs extraction |
+| `lab/pulled/` | 1,626 | Pulled 24B156 device files + rootfs extraction |
+| `lab/reports/` | 1 | `PROGRESS_REPORT_20261217.md` |
 | `lab/snapshots/` | 97 | Evidence JSONs (`ma-sha1-*`, `ma-calibrate-*`, `tunnel-flow-*`, `root_pems/`) |
+| `lab/src/` | 5 | mDNS/DNS source heads (reference for the hand-parsed DNS rig) |
 | `lab/tmp/` | 11 | Scratch |
-| `lab/tools/` | 172 (+2 new) | Python tooling: `ma_tunnel_flow.py`, `ma_xref.py`, `ma_hactivation_xref.py`, `dns_redirect.py`, `portal_rig.py`, `http_proxy.py`, `ma_sha1_probe.py`, `ma_attest_parse.py`, … |
+| `lab/tools/` | 1,330 | Python tooling incl. **`lab/tools/portal/`** (24 files — the AT1–AT7 captive-portal WebKit harness: spec, pages, server) plus `ma_tunnel_flow.py`, `dns_redirect.py`, `portal_rig.py`, `http_proxy.py`, … |
 | `lab/venv-pmd3-10/` | 17,156 | pymobiledevice3 venv |
 | `lab/device-info.json` | 5,926 B | Device identifiers (SENSITIVE — do not publish) |
 | `lab/ioreg-ioservice.txt` | 1.4 MB | IORegistry dump |
@@ -60,13 +71,18 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 | `04-iactivator.md` | 6,811 | iActivator |
 | `05-icloud-bypass-usb.md` | 5,175 | USB bypass |
 | `06-appleservices.md` | 6,874 | appleservices-family-private |
-| `07-ios-activation-notes.md` | 10,691 | ios-activation-protocol-notes |
-| `08-lab-and-next-steps.md` | 16,411 | Lab state / next steps |
+| `07-ios-activation-notes.md` | 11,499 | ios-activation-protocol-notes |
+| `08-lab-and-next-steps.md` | 19,599 | Lab state / next steps |
 | `09-ios27-advisory-landscape.md` | 13,429 | 27.2.1 advisory landscape |
 | `10-layer6-teardown.md` | 21,846 | L6 cert-chain teardown |
 | `11-six-write-chain.md` | 11,295 | Six-write chain |
-| `12-ios27-chain-plan.md` | 41,521 | Master chain plan (needs blocker closure update) |
-| `README.md` | 9,058 | docs index |
+| `12-ios27-chain-plan.md` | 75,842 | Master chain plan (§1.1 error ladder, §1.3 `should_hactivate`, Chain H vphone control) |
+| `13-ios27-corpus-triage.md` | 26,604 | iOS-27 corpus triage |
+| `13-ppl-sptm-bypass-assessment.md` | 14,458 | PPL/SPTM bypass assessment (note: duplicate number with corpus-triage) |
+| `14-ppl-sptm-binary-evidence.md` | 22,130 | PPL/SPTM binary evidence |
+| `CI-DECRYPT.md` | 6,988 | CI decryption workflow (FCS key as secret) |
+| `LEGAL-PUBLISHING.md` | 14,301 | Legal / publishing rules |
+| `README.md` | 9,481 | docs index |
 
 ## 5. `cve/`
 
@@ -78,6 +94,17 @@ analysis cache at `D:\Pentesting\rea\tmp\opencode`. File counts measured live.
 | `surface-map.md` | 13,386 | Attack surface map (needs blocker closure update) |
 | `mechanisms.md` | 8,100 | Mechanism notes |
 | `sources.md` | 5,620 | Source tracking |
+| `activation-chain-design-20261222.md` | ~19,000 | **Staged Activation Lock bypass chain**: sheet foothold → escape → one MobileGestalt boolean (`ShouldHactivate`) → home screen; proven/inferred/experiment split, ranked experiments E1–E8 |
+| `fixsites-at7.md` | 102,230 | AT7 campaign log: CVE-2026-145377 WebKit fix-site RE, run-by-run verdicts 1–23, decision trees |
+| `portal-audit-20261221.md` | — | F1–F8 portal harness audit findings |
+| `c1-classification.md` | — | C1 (CVE-2026-132515) crash-only classification — gates AT6 vs AT7 |
+| `webkit-27.3.md` | — | 27.3 WebKit advisory analysis (incl. web-sandbox-escape ×4 open on 24B156) |
+| `darksword-assessment.md` | — | DarkSword sbx0/sbx1 assessment (iOS-26-only → dead on 27) |
+| `hotd0g-assessment.md` | — | hotd0g assessment (app-gated → unreachable from WebContent) |
+| `ios-krw2-assessment.md` | — | ios-krw2 assessment (no Mac/Xcode path) |
+| `m2scaler-assessment.md` | — | m2scaler assessment (device PoC, parked) |
+| `terminus-assessment.md` | — | terminus assessment |
+| `raw/*.json` | — | Untouched Apple CSAF documents (27.0 / 27.2 / 27.2.1 / 27.3) |
 | `build_catalog.py` | 9,653 | Catalog builder |
 | `README.md` | 4,205 | Index |
 
@@ -132,10 +159,10 @@ as signing/verification reference, not as an activation-record shortcut.
 3. **Wi-Fi lockdown TLS reset at hello** — mitigated by USB lockdown path; DNS interception now works (94 queries captured).
 4. **Crash contents gated pre-unlock** — unchanged.
 5. **No rootfs write / code exec** — installation_proxy/springboardservices/mobilegestalt/afc2 refused.
-6. **Captive/portal interception** — DNS step DONE (94 queries incl. albert.apple.com); HTTP probe step pending (phone never queried `captive.apple.com` yet).
+6. **Captive/portal interception** — DONE end-to-end: DNS + HTTP + WebContent proven; sheet harness `lab/tools/portal/` runs AT1–AT6 live on-device (AT7 in flight — see `cve/fixsites-at7.md`).
 7. **Ranged extraction / disk space** — resolved.
 8. **crashreportcopymobile gate** — closed.
-9. **Doc closures pending** — docs/12, ACTIVATION-LOCK-RESEARCH, lab/session, cve/surface-map.
+9. **Doc closures** — docs/12 closed (§1.1 error ladder, §1.3 `should_hactivate`); ACTIVATION-LOCK-RESEARCH has the live addendum; `cve/surface-map.md` unchanged; chain synthesis landed in `cve/activation-chain-design-20261222.md`.
 10. **pymobiledevice3** — works.
 11. **iOS version support** — Hackt1vator ≤26 out of scope; only 24B156 signed.
 

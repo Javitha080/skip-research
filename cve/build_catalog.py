@@ -5,6 +5,12 @@ Inputs (raw, unmodified Apple advisories):
     cve/raw/ios-27.0-149034.json    APPLE-SA-149034  iOS 27 / iPadOS 27
     cve/raw/ios-27.2-149230.json    APPLE-SA-149230  iOS 27.2 / iPadOS 27.2
     cve/raw/ios-27.2.1-149715.json  APPLE-SA-149715  iOS 27.2.1 / iPadOS 27.2.1
+    cve/raw/ios-27.3-150141.json    APPLE-SA-150141  iOS 27.3 / iPadOS 27.3
+
+fixed_in semantics:
+    fixed_in <= 27.2.1  -> the fix is present in the target build 24B156 (bug CLOSED).
+    fixed_in == 27.3    -> the fix shipped AFTER 24B156; the bug is PRESENT (OPEN)
+                           on the target. 27.3 entries are the usable-vuln set.
 
 Outputs:
     cve/catalog.json   one record per CVE, normalized
@@ -25,6 +31,8 @@ SOURCES = {
     "27.0": ("cve/raw/ios-27.0-149034.json", "APPLE-SA-149034", "https://support.apple.com/en-us/149034"),
     "27.2": ("cve/raw/ios-27.2-149230.json", "APPLE-SA-149230", "https://support.apple.com/en-us/149230"),
     "27.2.1": ("cve/raw/ios-27.2.1-149715.json", "APPLE-SA-149715", "https://support.apple.com/en-us/149715"),
+    "27.3": ("cve/raw/ios-27.3-150141.json", "APPLE-SA-150141", "https://support.apple.com/en-us/150141"),
+    "27.3.1": ("cve/raw/ios-27.3.1-150281.json", "APPLE-SA-150281", "https://support.apple.com/en-us/150281"),
 }
 
 # Components whose code is reachable with no app context, on a hello-locked
@@ -60,6 +68,31 @@ SURFACE = {
     "App Store": ["setup-web"],  # WebContent sandbox escape class
     # Everything else needs an app, an unlocked UI, or a file the attacker
     # cannot deliver before activation.
+    # 27.3 additions (OPEN on 24B156 -- fix shipped after the target build).
+    "mDNSResponder": ["lan"],            # crafted network packet -> OOB read
+    "Always-On Processor": ["lan"],      # remote / privileged-network-position
+    "CoreIO": ["usb-host"],              # malicious USB device -> kernel read
+    "Siri": ["app-only"],                # path handling -> protected fs write
+    "Software Update": ["app-only"],     # authorization -> protected fs write
+    "TCC": ["app-only"],                 # race -> sandbox escape
+    "FaceTime": ["app-only"],            # OOB write -> sandbox escape
+    "AppleMobileFileIntegrity": ["app-only"],  # AMFI logic -> elevated privileges
+    "Accounts": ["app-only"],
+    "BackBoardServices": ["app-only"],
+    "Secure Exclaves": ["kernel-interface"],
+    "APFS": ["kernel-interface"],
+    "IOSurfaceAccelerator": ["app-only"],
+    "Compression": ["app-only"],         # kernel info leak needs a decode caller
+    "libxslt": ["setup-web"],
+    "WebKit Storage": ["setup-web"],
+    "WebRTC": ["setup-web"],
+    "BOM": ["app-only"],
+    "Apple Neural Engine": ["app-only"],
+    "IOThunderboltFamily": ["app-only"],
+    "IOHIDFamily": ["app-only"],
+    "CoreAccessories": ["app-only"],
+    "FrontBoard": ["app-only"],
+    "Game Center": ["app-only"],
     "ImageIO": ["app-only"],
     "CoreGraphics": ["app-only"],
     "CoreMedia": ["app-only"],
@@ -101,6 +134,24 @@ PRIMITIVE = {
     "App Store": "web-sandbox-escape",
     "CoreMedia": "sandbox-escape",
     "copyfile": "quarantine-bypass",
+    # 27.3 primitives (OPEN on 24B156), stage-ordered toward a home screen.
+    "Kernel": "kernel-rw/lpe",           # now includes REMOTE kernel bugs (132463/132534/132460) + UAF->root (132409)
+    "mDNSResponder": "info-leak",
+    "rapportd": "lan-rce/dos",
+    "Always-On Processor": "aop-memcorrupt",
+    "CoreIO": "kernel-info/panic",
+    "Siri": "protected-fs-write",        # stage-4 primitive: fs write
+    "Software Update": "protected-fs-write",
+    "TCC": "sandbox-escape",             # stage-3 primitive
+    "FaceTime": "sandbox-escape",
+    "AppleMobileFileIntegrity": "priv-escalation",
+    "Accounts": "auth-state",
+    "BackBoardServices": "keylog",
+    "Secure Exclaves": "kmem-bypass",
+    "APFS": "kernel-memory",
+    "IOSurfaceAccelerator": "kernel-memory",
+    "Compression": "kernel-info",
+    "Logging": "kernel-info/dos",
 }
 
 IMPACT_CLASS = [
@@ -182,9 +233,9 @@ def main() -> None:
     (ROOT / "catalog.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     lines = []
-    lines.append("# iOS 27 -> 27.2.1 CVE catalog\n")
+    lines.append("# iOS 27 -> 27.3.1 CVE catalog\n")
     lines.append("Generated from Apple CSAF JSON only. Counts are entry counts per advisory; "
-                 "the three advisories share no CVE, so the union is the sum.\n")
+                 "the advisories share no CVE, so the union is the sum.\n")
     lines.append("| Release | Advisory | Entries | Document version | Source SHA-256 |")
     lines.append("|---|---|---|---|---|")
     for rel, meta in release_meta.items():

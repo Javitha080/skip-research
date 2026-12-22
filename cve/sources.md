@@ -1,6 +1,6 @@
 # Sources and verification ledger
 
-Retrieved 2026-12-07. Every raw file is stored unmodified under `cve/raw/` and hashed below.
+Retrieved 2026-12-07 (27.3 and 27.3.1 added 2026-12-22). Every raw file is stored unmodified under `cve/raw/` and hashed below.
 
 ## Primary: Apple CSAF JSON
 
@@ -9,10 +9,13 @@ Retrieved 2026-12-07. Every raw file is stored unmodified under `cve/raw/` and h
 | iOS 27 / iPadOS 27 | APPLE-SA-149034 | https://support.apple.com/en-us/149034 · JSON: https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/149034.json | `1ac13876dd9605fc0f99b460520811c3edad4676002d836044f701da113ef140` |
 | iOS 27.2 / iPadOS 27.2 | APPLE-SA-149230 | https://support.apple.com/en-us/149230 · JSON: https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/149230.json | `d9c9f988bb4f2fc2d524d838e51e608516018728d38fbfc9513f1956d16cce56` |
 | iOS 27.2.1 / iPadOS 27.2.1 | APPLE-SA-149715 | https://support.apple.com/en-us/149715 · JSON: https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/149715.json | `641e054b98f299d710aa6a3de20fe21266b460d4e839dbcfb167f7f9254c6a5a` |
+| iOS 27.3 / iPadOS 27.3 | APPLE-SA-150141 | https://support.apple.com/en-us/150141 · JSON: https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/150141.json | `afad39445f8b06e0e581121e8088cb4af11f3fd670a64399fd271c232de54c28` |
+| iOS 27.3.1 / iPadOS 27.3.1 | APPLE-SA-150281 | https://support.apple.com/en-us/150281 · JSON: https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/150281.json | `45840ceff0d84ca5d1d76b8dbf0a5988ebc5a1e7909820459a3cef6fc89e577a` |
 
 Document metadata as shipped: 149034 is a combined iOS/iPadOS advisory; 149230 was revised to
-version 2 on 2026-11-19; 149715 is the 27.2.1 advisory with 9 entries. The three share no CVE, so
-the union is 344.
+version 2 on 2026-11-19; 149715 is the 27.2.1 advisory with 9 entries; 150141 (27.3, 137 entries)
+and 150281 (27.3.1, 3 entries) were retrieved 2026-12-22. No advisory shares a CVE with any other,
+so the union is 484.
 
 ### Coverage of the intermediate releases (checked 2026-12-08)
 
@@ -22,7 +25,8 @@ releases table (`lab/advisories/raw/apple-security-releases.html`) states for bo
 > "This update has no published CVE entries."
 
 So there are no missing advisories between 149034 and 149230: the three CSAF documents above are
-the complete set of published CVEs for iOS 27 → 27.2.1, and the union of 344 is the full catalog.
+the complete set of published CVEs for iOS 27 → 27.2.1, and the union of 344 is the full catalog
+for that window (27.3 and 27.3.1 extend it to 484, above).
 (27.0.1 and 27.1 exist as builds — 24A446 is listed as an unsigned pre-fix build — they just
 carry no CVE entries.)
 
