@@ -2087,3 +2087,89 @@ on 24B156) conclusive; got=sc => clear() ran or the probe flushed layout
 Debris counters (removed=46 held=5438 blobs=2614), arm split, tG/tPaint
 and ctx classification should all match run-25 - the probe is the only
 delta.
+
+## Run 26 applied note - stalled at att56 (2026-12-23 14:47:47, screen-lock)
+
+Attempts 1-56 ran 14:45:03 - 14:47:47 (2.8 s/attempt), then total silence:
+zero rows of any kind after 14:47:47 (not even the att57 navigation), while
+the portal answers 200 from the rig.  Attempt 56 completed FULLY (reentry ->
+inwalk-hit -> arm1 -> survived POST -> hit-test -> timing rows all present),
+the scheduler's 2.5 s reload timer + 15 s watchdog were armed, and neither
+fired => page timers frozen, not crashed: phone screen locked / Safari
+backgrounded at ~14:47:48.  Same signature as run-22's stall@att46.  No
+death, no crash row, monitor still waiting; attempt counter travels in the
+URL (att=56), so resume = wake phone -> watchdog fires -> navigation to
+att57.  First oracle read stands at got=span 56/56 (sib1 absent from the
+neg list at probe time on every attempt - hypothesis A refuted at probe
+time; full verdict pending the remaining 144 attempts).
+
+## Rig upgrade (2026-12-23, batch 4): boringfail MITM channel + ldprobe post-escape leg
+
+Batch 4 triage (docs/notes/repo-triage.md) added two usable pieces; both
+are being wired into the campaign WITHOUT changing the AT1-AT7 OPEN set -
+they extend what happens AFTER stage-1, and what the rig can see.
+
+### 1. CVE-2026-114015 malformed-leaf MITM (mitmproxy PR #8731 `--boringfail`)
+
+- Build: isolated venv `D:\Pentesting\rea\tmp\opencode\mitmvenv` (CPython
+  3.11.15; system 3.14 unsupported by mitmproxy 12.x), PR head fetched as
+  branch `pr8731` into `D:\Pentesting\rea\tmp\opencode\mitmproxy-pr`
+  (files changed: addons/boringfail.py + boringfail_cert.py, net/tls.py
+  create_client_proxy_context(server_chain_file=..., server_private_key=...),
+  addons/__init__.py registration, cmdline.py option, tests).
+- Mechanism: `--boringfail` (bool option) -> tls_start_client hook builds
+  [malformed leaf: attacker key + validity TLVs corrupted to b"X"*len]
+  + [genuine upstream chain], cached at <confdir>/boringfail/<host>-<port>.pem.
+  Vulnerable Apple BoringSSL (our 27.2.1, fixed 27.3.1) authenticates the
+  handshake with index 0's key while Security validates index 1 as leaf ->
+  TLS interception WITHOUT installing a CA on the phone.
+- Activation (when needed): phone Wi-Fi -> HTTP Proxy -> Manual ->
+  192.168.8.166:<port>.  Manual proxy forces TCP CONNECT (no HTTP/3, so
+  the QUIC caveat does not apply).  Revert = proxy Off.  Enable only for
+  targeted observation windows - it intentionally breaks validation for
+  non-vulnerable clients (everything else on the rig network).
+- Never-sign-in stays in force: the channel observes/injects HTTPS
+  responses (Safari/WebKit fetches, OCSP, Apple API traffic triggered by
+  exploit attempts); no credentials are entered while it is up.
+- Campaign value: makes WebContent's HTTPS side-effects VISIBLE - today
+  every AT attempt talks plain HTTP to our portal and HTTPS is a black
+  box.  Stage-1 attempts (132385/132452/132520/132521) that cause
+  WebKit to fetch, report (CSP), or validate will show up here; response
+  injection is available if a stage-1 primitive needs a shaped reply.
+  NOT an input to AT1-AT7 (local rendering bugs on HTTP).
+
+### 2. ldprobe - the post-escape leg (stage-1 -> lockdownd)
+
+- Technique (code-verified, ldprobe ProbeApp.swift): sandboxed app reaches
+  its OWN lockdownd TCP 62078 with no loopback VPN: dual-stack socket,
+  destination ::ffff:<local-v4> (IPv4-mapped IPv6), IPV6_BOUND_IF=lo0
+  (bypasses the sandbox's local-port-62078 rule), source bound from a
+  locally-deliverable non-loopback non-ptp v4 interface (en0 Wi-Fi, or
+  bridge100 172.20.10.1/28 from Personal Hotspot with zero clients).
+  QueryType returns com.apple.mobile.lockdown, UNAUTHENTICATED - but no
+  pairing bypass: privileged services still need a valid pairing record.
+  Tested 26.4.2/27.0/27.0.1; NOT yet on 27.2.1.  Pure cellular (pdp_ip0)
+  and airplane mode do not work.
+- Chain position: stage-1 (one of the four OPEN web-sandbox-escape CVEs)
+  lands WebContent outside its sandbox profile -> native code in that
+  process (WebKit JIT pages exist by design; the escape must provide the
+  read/exec step) -> ldprobe socket sequence -> lockdownd QueryType ->
+  FINDINGS 8.8's open question: enforce_fine_grained_entitlements only
+  runs when SCVEnabled is set - UNVERIFIED on our device, determines what
+  a state==4 client can actually invoke.
+- Prerequisite flagged: getting ANY native probe on-device needs signing
+  (SideKite README drop = Apple-ID or cert signing; Apple-ID path would
+  put an account on the phone - never-sign-in rule => operator decision
+  required; cert path needs a dev cert we do not have yet).  Alternative:
+  ship the ldprobe sequence as payload for the escaped WebContent process
+  itself (no install), pending stage-1 landing.
+- Open items: verify technique on 27.2.1 (needs exec on device), confirm
+  bridge100 path, enumerate lockdown services reachable with the phone's
+  own pairing state, check SCVEnabled on-device (lockdown_query key).
+
+### 3. CVE-2026-112477 (IOSurface UAF) - closed reference
+
+Source's own iOS testing: sel18-dereg fully removes the list entry, stale-
+read does not reproduce on iOS (macOS only), kalloc_type zones close
+reclaim; companion write CVE-2026-112705 fixed on 24B156 per FINDINGS 8.7.
+Not actionable - kept as reference only.
