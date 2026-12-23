@@ -137,6 +137,18 @@ oracle (wrapper fields read attacker-reclaimed bytes). Upstream test:
 WebProcess** mid-flow, i.e. it couples to AT6 (crash → sheet reload → phase
 B in the new process, state hand-off via `localStorage`). Keep as plan B.
 
+### CVE-2026-132521 - WebKit Storage UAF, fix-site NOT yet identified
+Second Storage UAF of the pair (webkit-27.3.md row 14): "A use-after-free
+issue was addressed with improved memory management"; Storage APIs need
+script to open/touch → likely script-gated, still JIT-less; impact line =
+memory corruption (Apple groups it with the stage-1 escape set). No
+bz/commit in-corpus yet — activation-chain-design-20261222.md already
+carries the Move: **run the proven patch-diff pipeline on 132521 (and
+132452) via commits.webkit.org**. Status: OPEN on 24B156; primitive
+remapped catalog.json/catalog.md `unmapped` → `web-uaf` (2026-12-23 —
+both Storage UAFs were stale-tagged; 132520's mapping was already in
+this doc).
+
 ### Excluded as primary — CVE-2026-132519 (bz=328108, `e018f67a7d8c`)
 The cleanest oracle of the set (their own test reads back wrong property
 values: `readLane.f/g`), true (a) wrong-slot OOB r/w — but it lives in

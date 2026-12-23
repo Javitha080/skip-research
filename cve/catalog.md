@@ -637,8 +637,8 @@ Generated from Apple CSAF JSON only. Counts are entry counts per advisory; the a
 | CVE-2026-112639 | WebKit Process Model | 27.2 | Processing maliciously crafted web content may lead to arbitrary code execution | web-sandbox-escape | setup-web |
 | CVE-2026-113897 | WebKit Process Model | 27.2 | A remote attacker may be able to break out of Web Content sandbox | web-sandbox-escape | setup-web |
 | CVE-2026-132452 | WebKit Process Model | 27.3 | Processing maliciously crafted web content may disclose sensitive user information | web-sandbox-escape | setup-web |
-| CVE-2026-132520 | WebKit Storage | 27.3 | Processing maliciously crafted web content may lead to memory corruption | unmapped | setup-web |
-| CVE-2026-132521 | WebKit Storage | 27.3 | Processing maliciously crafted web content may lead to memory corruption | unmapped | setup-web |
+| CVE-2026-132520 | WebKit Storage | 27.3 | Processing maliciously crafted web content may lead to memory corruption | web-uaf | setup-web |
+| CVE-2026-132521 | WebKit Storage | 27.3 | Processing maliciously crafted web content may lead to memory corruption | web-uaf | setup-web |
 | CVE-2026-113901 | WebRTC | 27.2 | Processing maliciously crafted web content may lead to an unexpected process crash | unmapped | setup-web |
 | CVE-2026-132513 | WebRTC | 27.3 | Processing maliciously crafted web content may result in the disclosure of process memory | unmapped | setup-web |
 | CVE-2026-86973 | WebRTC | 27.2 | Processing maliciously crafted web content may lead to an unexpected process crash | unmapped | setup-web |

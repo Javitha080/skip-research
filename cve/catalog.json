@@ -13811,7 +13811,7 @@
    "surfaces": [
     "setup-web"
    ],
-   "primitive": "unmapped",
+   "primitive": "web-uaf",
    "impact_class": [
     "memory-corruption"
    ],
@@ -13840,7 +13840,7 @@
    "surfaces": [
     "setup-web"
    ],
-   "primitive": "unmapped",
+   "primitive": "web-uaf",
    "impact_class": [
     "memory-corruption"
    ],
