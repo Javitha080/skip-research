@@ -137,17 +137,58 @@ oracle (wrapper fields read attacker-reclaimed bytes). Upstream test:
 WebProcess** mid-flow, i.e. it couples to AT6 (crash → sheet reload → phase
 B in the new process, state hand-off via `localStorage`). Keep as plan B.
 
-### CVE-2026-132521 - WebKit Storage UAF, fix-site NOT yet identified
+### CVE-2026-132452 — fix site IDENTIFIED (2026-12-23 22:45)
+bz=327394 → commit **`069e4b069429b37868ce6f4756636064c91da1de`** (2026-12-23,
+pvollan; canonical 331449@main; branch 321067.358 = 871511ae2a01):
+"The WebContent process can obtain read access to images via the
+TranscodeChosenFiles message" (rdar://185707009). Vulnerable shape:
+WebContent names arbitrary paths in the `transcodeChosenFiles` IPC and the
+UI process read them with no prior-approval check → fix adds
+`WebProcessProxy::addPreviouslyApprovedFileURL` authorization at
+`WebPageProxy::transcodeChosenFiles`. = **WebContent → UI-process
+arbitrary image-path read**, a stage-1 cross-process read outside
+WebContent's sandbox. Upstream test:
+`http/tests/ipc/transcode-chosen-files-sender-authorization.html`.
+Note: an earlier working-note SHA `969f6473f1ff…` does not exist on
+WebKit/WebKit (404); bz + rdar both verify `069e4b06`.
+
+### CVE-2026-132521 — fix-site CANDIDATES, A vs C unresolved (2026-12-23 22:45)
 Second Storage UAF of the pair (webkit-27.3.md row 14): "A use-after-free
-issue was addressed with improved memory management"; Storage APIs need
-script to open/touch → likely script-gated, still JIT-less; impact line =
-memory corruption (Apple groups it with the stage-1 escape set). No
-bz/commit in-corpus yet — activation-chain-design-20261222.md already
-carries the Move: **run the proven patch-diff pipeline on 132521 (and
-132452) via commits.webkit.org**. Status: OPEN on 24B156; primitive
-remapped catalog.json/catalog.md `unmapped` → `web-uaf` (2026-12-23 —
-both Storage UAFs were stale-tagged; 132520's mapping was already in
-this doc).
+issue was addressed with improved memory management" (NVD: CWE-416, CVSS
+8.8). Advisory-cited **bz=333832** (Apple CSAF WebKit Bugzilla field);
+`show_bug.cgi?id=333832` returns Bug Access Denied without auth, and no
+public DB carries a CVE→commit link (OSV 404, GHSA/NVD reference Apple
+pages only, zero GitHub repos). Reporters: Vlad Stolyarov (Anthropic,
+assisted by Claude) + OpenAI Codex Security (Amy Burnett) — dual credit.
+
+Three embargo-window Storage commits, all
+`Originally-landed-as @safari-7626-branch`, all merged to main Dec 18–21,
+all OPEN on 24B156:
+
+| # | commit | rdar | canonical | branch | nature | UAF? |
+|---|---|---|---|---|---|---|
+| A | `ac2af825ef2fe09a5fe2216d0f4fdc4f3d7d29d6` (Dec-21, szewai) | 188301144 | 331220@main | 321067.312 | page-defined `Array.prototype` getter runs while generating an IDB index key (sparse-array put) → getter aborts the transaction → operation's arguments freed while still in use; fix = `getDirectIndex()` (own properties only, no prototype `[[Get]]`) | **yes — deterministic, synchronous re-entrancy, plain IndexedDB API, JIT-less** |
+| B | `002dd5cc3f361c86c61e17f0f655713e635bb6f4` (Dec-19, szewai; parent of AT7's fix) | 189012074 | 331034@main | 321067.319 | `continuePrimaryKey` re-check after key conversion runs script → operation scheduled on a finished transaction / second iteration on one request | **no** — state/logic bug, no free → **excluded** (advisory is CWE-416) |
+| C | `8a27090c9e5b2d8a19f748215fb34f278773daef` (Dec-18, szewai) | 189932017 | 330951@main | 321067.473 | `IDBRequest::stop()` clears Weak handles only for `m_result`, not `m_source`/`m_pendingCursor` → writes into the freed JS heap on worker stop; fix = clear all three | **yes — but narrow race (their own words)** |
+
+Disambiguation evidence, both directions:
+- **for A:** its upstream test lives under `LayoutTests/sar4/` (external-intake
+  convention; C's test is plain `LayoutTests/` = internal-discovery look);
+  radar 188301144 sits ~1.5k below 132520's 188302622 — same intake batch,
+  and Amy Burnett/Codex is credited on BOTH 132520 and 132521; safari-branch
+  landing 312 vs 132520's 314 = same review session; the Anthropic+Codex dual
+  credit fits two teams independently finding the same getter re-entrancy.
+- **for C:** the fix text IS the advisory boilerplate ("improved memory
+  management" = Weak-handle clearing); bz333832 was filed late (bz331771 is
+  cited by a Nov-15 commit, so 333832 > mid-Nov) which fits C's later radar;
+  C merged to main first.
+
+**Verdict: unresolved between A and C; B excluded.** Stage-1 PoC priority:
+**A first** — deterministic synchronous UAF via plain `IDBObjectStore.put()`,
+no race, the same re-entrancy shape as AT7 — with C as the backup (narrow
+worker-terminate race). Either way both are open on 24B156 and the stage-1
+set membership is unchanged. Also confirmed this pass: **132520 = `68179f8e`
+(bz cited in-commit)**, advisory parse gives 132520 = bz 326842.
 
 ### Excluded as primary — CVE-2026-132519 (bz=328108, `e018f67a7d8c`)
 The cleanest oracle of the set (their own test reads back wrong property
