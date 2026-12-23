@@ -2124,10 +2124,29 @@ they extend what happens AFTER stage-1, and what the rig can see.
   handshake with index 0's key while Security validates index 1 as leaf ->
   TLS interception WITHOUT installing a CA on the phone.
 - Activation (when needed): phone Wi-Fi -> HTTP Proxy -> Manual ->
-  192.168.8.166:<port>.  Manual proxy forces TCP CONNECT (no HTTP/3, so
+  192.168.8.166:8080.  Manual proxy forces TCP CONNECT (no HTTP/3, so
   the QUIC caveat does not apply).  Revert = proxy Off.  Enable only for
   targeted observation windows - it intentionally breaks validation for
   non-vulnerable clients (everything else on the rig network).
+  NOT while run-26/27 is in flight: a dead proxy = dead phone network.
+- **VERIFIED 2026-12-23 ~16:30** (mitmdump -p 8080 --set boringfail=true,
+  confdir isolated at D:\Pentesting\rea\tmp\opencode\mitmconf, inbound
+  firewall rules for mitmdump already present):
+  - unverified handshake OK (TLSv1.3, TLS_AES_256_GCM_SHA384) to
+    www.apple.com AND example.com through CONNECT - vulnerable-client
+    path completes without any CA on the client;
+  - peer chain = [cert0 malformed, 13-byte X-run in DER = exact
+    corrupt_validity_times UTCTime overwrite, cryptography strict-parse
+    REJECTED] + [cert1 genuine CN=www.apple.com, issuer Apple Public EV
+    Server RSA CA 1 - G1, valid 2026-11-11..2027-05-13];
+  - validating client (ssl.create_default_context) correctly REJECTED;
+  - plain HTTP through proxy 200 (chunked body intact).
+  Test harness: D:\Pentesting\rea\tmp\opencode\test_boringfail.py
+  (exit 0).  Environment: mitmproxy 13.0.0.dev (branch pr8731 @ 70c61f8)
+  in mitmvenv on Python 3.14.7 (PR requires-python >=3.12; mitmproxy_rs
+  0.12.16 ships no cp311 wheels - the 3.11 venv attempt could not see
+  the release).  Live phone test = operator sets the Wi-Fi proxy, then
+  Safari must load https://www.apple.com with NO cert warning.
 - Never-sign-in stays in force: the channel observes/injects HTTPS
   responses (Safari/WebKit fetches, OCSP, Apple API traffic triggered by
   exploit attempts); no credentials are entered while it is up.
