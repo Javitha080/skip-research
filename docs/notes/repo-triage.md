@@ -145,3 +145,126 @@ entry") close two directions we had open in batch-2's m2scaler row - no re-tread
 - No `CLAUDE.md` / `AGENTS.md` / `CONTEXT*.md` agent-instruction files in either drop.
 - `duper-cves` (1) keeps its batch-2 "AI-GENERATED ... re-verify" notice; GestaltX is a
   normal human-maintained OSS README (badges, star-history, credits to 11 upstream tools).
+
+## Batch 4 - mitmproxy PR #8731 + 3 drops (CVE-2026-112477-main, ldprobe-main, sidekite-main), triaged 2026-12-23
+
+Scan first (scan_new_drops.py): 15 files, 0 injection / instruction-file / PEM /
+token / exfil hits; the single regex hit (word "jailbreak", sidekite README:41)
+reviewed in context = feature line "Browse app sources and jailbreak repositories",
+benign.  Drops are nested one level (GitHub zip layout: `<repo>/<repo>/...`).
+
+### mitmproxy PR #8731 - `--boringfail`, CVE-2026-114015 malformed-leaf MITM (OPEN on 24B156)
+
+- **CVE-2026-114015** (GHSA-94qc-mq7w-44rx): Apple's
+  `boringssl_helper_copy_certificates_from_CRYPTO_BUFFERs` (libboringssl bridge to
+  Security.framework) **skips any cert that fails `SecCertificateCreateWithBytes`**
+  instead of aborting.  Malformed leaf at index 0 (rejected by Security, accepted by
+  BoringSSL's SPKI-only `ssl_cert_parse_pubkey`) -> Security validates the genuine
+  chain at index 1 as effective leaf, while the handshake is authenticated with the
+  attacker's key from index 0 -> **full TLS MITM without installing a CA**.
+  Fixed: iOS/iPadOS 18.7.13 / 27.3.1, iPadOS 17.7.12 / 26.7.5, macOS 14.8.10 /
+  15.8.5 / 26.7.5 / 27.3.1, watchOS 26.6.2 / 27.3.1, tvOS/visionOS/Safari 27.3.1.
+  Exposure estimate: iOS 12 / macOS 10.14 (2018) onward.  **Our 27.2.1 (24B156) is
+  in the vulnerable window.**
+- PR mechanics (3 commits, d611029 + baa85ba + autofix 70c61f8, author 3j27,
+  branch gotofail2): new addon `boringfail.py` (146 L) + `boringfail_cert.py`
+  (220 L); `tls_start_client` hook builds `[malformed leaf] + [genuine chain]`
+  per (host, port), cached under `<confdir>/boringfail/`, registered BEFORE
+  TlsConfig in `default_addons()`; eager mode reuses `server.certificate_list`
+  from the established upstream TLS, lazy mode fetches in-process (pyOpenSSL,
+  VERIFY_NONE); setup failure logs a warning and falls back to normal CA
+  interception (negative-cached, not retried per connection).
+- Malformed-leaf variant differs from the already-dropped Go repro
+  (`collections/imports/CVE-2026-114015-main`): PR corrupts the two validity
+  UTCTime/GeneralizedTime TLVs in place (`b"X"*len`, pure-DER walk); the Go repro
+  truncates TBSCertificate after SPKI (missing signatureAlgorithm/signatureValue).
+  Both are rejectable-by-Security / parseable-by-BoringSSL; OpenSSL's
+  `use_certificate_chain_file` loads the corrupted-validity bytes that
+  cryptography's X.509 parser rejects (hence raw-chain loading in
+  `net/tls.py::create_client_proxy_context(server_chain_file=..., server_private_key=...)`).
+- Caveats (stated in PR): **intentionally breaks validation for non-vulnerable
+  clients** (they reject the malformed leaf -> use only against our phone);
+  HTTP/3 unaffected (block UDP 443 to force TCP, as the Go drop's arpspoof
+  helper does); live-tested on vulnerable macOS 26.6.2: `nscurl` rc=0 / HTTP2 200
+  **without `-k`**, plain `curl` rc=60 (validation active).  Credits: Substrate
+  (finder), OpenAI Codex Security + Anthropic researchers (later reports),
+  Alex Radocea/SPR (public analysis).
+- **Campaign value**: network-position primitive, not code-exec - does not change
+  the AT1-AT7 OPEN set, but gives the rig CA-less observation/modification of the
+  phone's TLS (Safari/WebKit fetches, Apple services) with either implementation
+  ready (Go drop = CONNECT/transparent+ARP on Linux; mitmproxy addon = cross-
+  platform, phone-side manual Wi-Fi proxy is the simple Windows path).  No
+  `cve/catalog.json` entry exists yet for 114015 - this section + the imports
+  README are the current record.
+
+### CVE-2026-112477-main - IOSurfaceRootUserClient UAF, source's own iOS verdict = dead
+
+- Two C PoCs (Russian comments, `nj_entry_*` symbols): sel17 INSERT (async,
+  24 B `{1, (key<<32)|0xABCD, 0xEF01}`) creates a node in the list at
+  `[UC+0x188]`; sel18 UNLINK/dereg (async + sync variants) removes it; probe
+  17->18->17, plus a 32x open/insert/dereg/close farm and an IOSurface-release
+  walker (`0xa00255c0`, caller `0xA012B9C`) over `[uc+0x188]`.
+- **Source's own verdict (kc270, iOS 27.0.x 24A437/24A446)**: sel18-dereg
+  *fully removes* the entry -> 17->18->17 leaves no live record -> **stale-read
+  does not reproduce on iOS**; kalloc_type zones close reclaim type-confusion.
+  Same sequence DOES reproduce on macOS.  Explicitly "NOT a kernel write and NOT
+  a KASLR leak".
+- The corpus's limited kernel write is **CVE-2026-112705 (AVE2/NTL)** - which our
+  own `analysis/FINDINGS.md` 8.7 proves **Fixed on 27.2.1** (all 10 bounds-check
+  sites resolve to real `cmp w8,#8; b.hs` rejects).
+- Drop is a fragment of a private harness (RJail26 `build2.sh`/`modes.c`
+  referenced; `README.md` is 1 B - the referenced README with the 112705 writeup
+  is missing).  **Verdict: not actionable on this build** (iOS side dead per
+  source, companion write fixed per our analysis); reference only.
+
+### ldprobe-main - sandbox -> own lockdownd (TCP 62078) reachability on iOS 26.4+/27
+
+- Research note + PoC (AGPL-3.0, zhosix; same author as SideKite): a normal
+  **sandboxed** iOS app can reach its own `lockdownd` on 62078 **without any
+  loopback VPN**, given a locally-deliverable, non-loopback, non-point-to-point
+  IPv4 interface (Wi-Fi `en0`, or `bridge100` 172.20.10.1/28 created by Personal
+  Hotspot with zero tethered clients).  Mechanism: IPv4-mapped IPv6 destination
+  `::ffff:<ip>` on a dual-stack socket + `IPV6_BOUND_IF = lo0` (bypasses the
+  sandbox's local port-62078 rule) + source bound from that local v4 interface
+  (satisfies lockdownd's iOS 26.4+ peer/source-address check).  `QueryType`
+  returns `com.apple.mobile.lockdown`, **unauthenticated**; does NOT bypass
+  pairing - privileged services still need a valid Classic pairing record.
+  Tested 26.4.2 / 27.0 / 27.0.1 (not 27.2.1; pure-cellular pdp_ip0 and
+  airplane-mode do NOT work).
+- Code-verified against README claims: `IPV6_BOUND_IF` setsockopt (ProbeApp.swift
+  L574), `::ffff:` mapping (L621-622), lo0 bind (L592/L628), port-62078 attempts
+  (L846-903), sandbox negative controls v4 127.0.1/0.0.0.0 and v6 ::1/:: (L907-917),
+  interface enumeration `["lo0","en0","bridge100","awdl0","llw0","nan0"]` (L804).
+- **Campaign value**: the missing **post-escape leg** for chain stage-1 - one of
+  the four OPEN web-sandbox-escape CVEs lands WebContent outside its sandbox, and
+  ldprobe defines what that buys on the lockdownd side (QueryType + whatever a
+  state==4 client can invoke - see FINDINGS 8.8: the fine-grained entitlement
+  gate is only enforced when `SCVEnabled` is set, unverified on our device).
+  Requires an on-device app to run the technique (signing), i.e. it pairs with
+  SideKite below or a dev cert; not WebContent-reachable by itself.
+
+### sidekite-main - on-device iOS signing/injection tool (README-only drop)
+
+- Single README (EN + zh) for **SideKite** (zhosix): Apple ID + certificate
+  signing, batch IPA signing, JIT with auto-activation, **dylib injection with
+  weak/required dependency control**, plugin management, IPA/DEB/dylib surgery,
+  WebDAV/HTTP file transfer, idevice-based install; unsigned IPA, iOS 17+.
+  The scan's "jailbreak" hit is the app-source feature line (see scan above).
+  ldprobe's transport is implemented in SideKite (wireless device-mode
+  management); companion = SideKite Pair (macOS/Windows).
+- **Campaign value**: tooling only - the candidate way to get a native probe
+  (LDProbe itself, or any on-device diagnostic) onto the phone without a cable.
+  Apple ID signing needs an account (never-sign-in constraint applies to OUR
+  track's rules on the device, not to tooling choices - flag before use);
+  certificate-based signing needs a dev cert.
+
+### Q5 - Does batch 4 change the OPEN set for the Hello track?
+
+**No new WebContent-reachable finding; one new live primitive.** 114015 is OPEN
+on 24B156 but is a network-position (MITM) capability, not code-exec - it changes
+what the RIG can observe, not what WebContent can reach.  112477 is dead on iOS
+per the source's own testing and its companion write (112705) is fixed on our
+build per FINDINGS 8.7.  ldprobe is a post-escape destination (needs stage-1 to
+land first) plus on-device exec; SideKite is the installer for that exec.  The
+AT1-AT7 primary (145377) and chain stage-1 set (132385/132452/132520/132521)
+are unchanged.
