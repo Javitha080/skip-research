@@ -152,7 +152,7 @@ WebContent's sandbox. Upstream test:
 Note: an earlier working-note SHA `969f6473f1ff…` does not exist on
 WebKit/WebKit (404); bz + rdar both verify `069e4b06`.
 
-### CVE-2026-132521 — fix-site CANDIDATES, A vs C unresolved (2026-12-23 22:45)
+### CVE-2026-132521 — fix-site CANDIDATES, A vs C unresolved (2026-12-24 deep pass: confined to {A, C})
 Second Storage UAF of the pair (webkit-27.3.md row 14): "A use-after-free
 issue was addressed with improved memory management" (NVD: CWE-416, CVSS
 8.8). Advisory-cited **bz=333832** (Apple CSAF WebKit Bugzilla field);
@@ -171,24 +171,67 @@ all OPEN on 24B156:
 | B | `002dd5cc3f361c86c61e17f0f655713e635bb6f4` (Dec-19, szewai; parent of AT7's fix) | 189012074 | 331034@main | 321067.319 | `continuePrimaryKey` re-check after key conversion runs script → operation scheduled on a finished transaction / second iteration on one request | **no** — state/logic bug, no free → **excluded** (advisory is CWE-416) |
 | C | `8a27090c9e5b2d8a19f748215fb34f278773daef` (Dec-18, szewai) | 189932017 | 330951@main | 321067.473 | `IDBRequest::stop()` clears Weak handles only for `m_result`, not `m_source`/`m_pendingCursor` → writes into the freed JS heap on worker stop; fix = clear all three | **yes — but narrow race (their own words)** |
 
-Disambiguation evidence, both directions:
-- **for A:** its upstream test lives under `LayoutTests/sar4/` (external-intake
-  convention; C's test is plain `LayoutTests/` = internal-discovery look);
-  radar 188301144 sits ~1.5k below 132520's 188302622 — same intake batch,
-  and Amy Burnett/Codex is credited on BOTH 132520 and 132521; safari-branch
-  landing 312 vs 132520's 314 = same review session; the Anthropic+Codex dual
-  credit fits two teams independently finding the same getter re-entrancy.
-- **for C:** the fix text IS the advisory boilerplate ("improved memory
-  management" = Weak-handle clearing); bz333832 was filed late (bz331771 is
-  cited by a Nov-15 commit, so 333832 > mid-Nov) which fits C's later radar;
-  C merged to main first.
+Disambiguation evidence (2026-12-24 deep pass — patches fetched and read
+in full; 5 main + 2 branch patches on disk in `patches/`):
 
-**Verdict: unresolved between A and C; B excluded.** Stage-1 PoC priority:
-**A first** — deterministic synchronous UAF via plain `IDBObjectStore.put()`,
-no race, the same re-entrancy shape as AT7 — with C as the backup (narrow
-worker-terminate race). Either way both are open on 24B156 and the stage-1
-set membership is unchanged. Also confirmed this pass: **132520 = `68179f8e`
-(bz cited in-commit)**, advisory parse gives 132520 = bz 326842.
+**Constraint proof — 132521 ∈ {A, C}:** parsed all 29 `WebKit Bugzilla:
+NNNN ↔ CVE` pairs out of the live advisory HTML (4 validated against
+commit-level ground truth: 145377=328382, 132520=326842, 132452=327394,
+132521=333832). The other WebKit UAF CVEs: 132408=333829, 132415=333836,
+145409=333825, 145410=327526, 145416=326965. Mapped by commit search:
+145410 = `149e85cf` (web-animations `commitStyles()` ASan), 145416 =
+`0c97c86f` (iframe sandbox-flag inheritance). The 3338xx bzs
+(325→329→332→336, adjacent) are a **disclosure-time batch filed together
+— no commit can cite them** (branch commits A/C also cite radar-only;
+GitHub commit search = 0 hits for every batch bz; bz333832 post-dates the
+Oct fixes), so the "fix cites its bz" convention (holds for AT7/132452/
+132520 — all old-bz CVEs) simply does not apply here. Enumerated the full
+embargo window: **70 `safari-7626-branch` merges Dec 14–24; the only IDB
+UAFs among them are A, C, B, `68179f8e`**. 132521 is grouped "WebKit
+Storage" (= IDB), 132520=`68179f8e`, B is not a UAF → **132521 must be A
+or C**, and the loser must be one of {132408, 132415, 145409} (grouped
+generic "WebKit" despite IDB subsystem), leaving the other two of those
+three to the non-IDB radar-only UAF merges {`7375fa61` WKWebpagePreferences,
+`ecfae0b1` worker run-loop re-entry, `c373d65b` Style::Builder} — one of
+which then ships without a CVE. No fourth IDB candidate exists.
+
+Evidence both directions:
+- **for A:** radar 188301144 was filed **minutes** from 132520's
+  188302622 (same reporter session — 132520's fix cites 188302622
+  directly) and A landed on the branch at .312, two slots before
+  132520's .314 = one fixer's back-to-back session; Codex is credited
+  on 132521; A's deterministic synchronous re-entrancy via plain
+  `put()` matches the Anthropic/Claude profile (AT7 was also a
+  re-entrancy UAF) — "assisted by Claude" on a bug of that shape.
+- **for A, against:** Codex is credited on FOUR CVEs (132520, 132521,
+  132415, 145409), so the session-pairing also fits A=132415 — and
+  132415's credit line contains Yeongsik Moon (co-reporter of 132520,
+  absent from 132521's credit), which the shared-session reading would
+  predict.
+- **for C:** the advisory boilerplate ("improved memory management") is
+  literally C's fix (Weak-handle lifetime clearing); credit order lists
+  Anthropic first = Anthropic's radar should be the cited primary, and
+  C's radar 189932017 is not in Codex's Oct-12 session → Anthropic
+  filed first, Codex's 132521 report post-dates their Oct-12 batch.
+- **for C, against:** C's shape (narrow worker-terminate timing race,
+  their own test "a race, so a single pass does not prove much") fits
+  neither credited reporter's profile (Anthropic = re-entrancy, Codex =
+  deterministic state bugs like 132520).
+
+Correction to the previous pass: **sar4 does NOT discriminate** — on the
+branch BOTH A's and C's tests live under `LayoutTests/sar4/` (the
+branch-only embargo-intake folder; 404 on main, both tests land at plain
+`LayoutTests/storage/` after the main merge). sar4 marks both as embargo
+security fixes, nothing more.
+
+**Verdict: still unresolved between A and C — but now provably confined to
+{A, C} (B excluded, no fourth candidate exists).** Stage-1 PoC priority
+unchanged: **A first** — deterministic synchronous UAF via plain
+`IDBObjectStore.put()` with a page-defined `Array.prototype` getter, no
+race, the same re-entrancy shape as AT7 — with C (narrow worker-terminate
+race) as backup. Both OPEN on 24B156 either way; stage-1 set membership
+unchanged. Also confirmed: **132520 = `68179f8e`** (bz 326842 cited
+in-commit; advisory parse agrees).
 
 ### Excluded as primary — CVE-2026-132519 (bz=328108, `e018f67a7d8c`)
 The cleanest oracle of the set (their own test reads back wrong property
