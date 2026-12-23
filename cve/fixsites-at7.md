@@ -2221,3 +2221,28 @@ Source's own iOS testing: sel18-dereg fully removes the list entry, stale-
 read does not reproduce on iOS (macOS only), kalloc_type zones close
 reclaim; companion write CVE-2026-112705 fixed on 24B156 per FINDINGS 8.7.
 Not actionable - kept as reference only.
+
+
+## Run-26 verdict (2026-12-23, complete) - AT7 geometry result
+
+Full-file analysis (run26_verdict.py): 31 segments, 33,401 phone rows,
+12-21 12:51 .. 12-23 20:56, ~2,310 attempts total.
+
+- **0 deaths, 0 crashes across the entire campaign** (survived=2310,
+  death=0; runs restart implicitly at att=200).
+- Run-26's new in-walk payload (segments 28-30: stall@56 + post-wake
+  102 + final 9): **168/168 probes got=span**, finish hit-test 168/168
+  got=sib2.  Timing healthy (tG med 188-372 ms; one 91 s lock-stall
+  outlier in segment 21).
+- Interpretation: at getter time #sib1 is ALWAYS already removed from
+  the negative-z list - teardown completes before the getter lands, in
+  every attempt.  The getter never lands inside the paintList
+  iteration, which is the only window where the freed-Vector UAF can
+  fire.  Survival = geometry, not quarantine luck.
+- Verdict: walk-position is the remaining variable.
+  **Run-27 = earlier pump / longer walk** (shift the getter's landing
+  into mid-walk).  AT7 oracle has NOT fired yet (needs death or
+  hit-test misreport); AT7 stays OPEN.
+- Sheet died 20:56:52 (Settings excursion during proxy setup); to
+  resume: proxy OFF (114015 phone test already PROVEN - see below),
+  DNS manual 192.168.8.166 kept, sheet re-raises, deploy run-27.
