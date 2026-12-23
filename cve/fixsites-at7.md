@@ -2185,6 +2185,23 @@ they extend what happens AFTER stage-1, and what the rig can see.
 - Open items: verify technique on 27.2.1 (needs exec on device), confirm
   bridge100 path, enumerate lockdown services reachable with the phone's
   own pairing state, check SCVEnabled on-device (lockdown_query key).
+  **SCVEnabled evidence sweep (2026-12-23, find_scv.py over lab/pulled,
+  lab/snapshots, analysis, cve, docs, research, poc, records,
+  maintenance):** no provisioning plist in the 24B156 rootfs sets the
+  key; NO binary other than lockdownd itself references the string (all
+  text files + files <2 MB); the string cluster (RemoveLockdownLog,
+  ForceHeartbeat, LogToDisk, ExtendedLogging, DebugKDB, SCVEnabled/
+  SCVDisabled) is a debug/ops toggle group.  => gate (FINDINGS 8.8)
+  almost certainly INACTIVE on our device (unset => the SCVEnabled
+  branch never runs) => post-escape finegrained-get/set/remove and
+  state-4 GetActivationState are NOT entitlement-gated by it; remaining
+  gates = pairing/session state (QueryType already known unauthenticated
+  per ldprobe).  Residual caveats: files >2 MB were not scanned for the
+  string, and a runtime writer could exist outside the fresh rootfs;
+  definitive = device-side read (USB plug via wifi_lockdown_tls.py, or
+  post-escape read of the SecureCopyValue store).  ld_scv3.py (capstone
+  xrefs over pulled lockdownd, slots 0x1000bdb28/0x1000bdb30) staged
+  for the static half.
 
 ### 3. CVE-2026-112477 (IOSurface UAF) - closed reference
 
