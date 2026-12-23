@@ -2246,3 +2246,84 @@ Full-file analysis (run26_verdict.py): 31 segments, 33,401 phone rows,
 - Sheet died 20:56:52 (Settings excursion during proxy setup); to
   resume: proxy OFF (114015 phone test already PROVEN - see below),
   DNS manual 192.168.8.166 kept, sheet re-raises, deploy run-27.
+
+
+## Run-26 CORRECTED diagnosis + run-27 design - 2026-12-23 21:50
+
+Supersedes the "walk-position" interpretation in the run-26 verdict
+above.  The DATA stands (168 probes, got=span 100%, removed=46,
+held=5438, blobs=2614, 0 deaths); the READING was wrong.
+
+### Why the getter IS mid-walk (walk-position is dead)
+
+- The run-26 probe runs INSIDE the getter AFTER the getter's own
+  teardown (exploit.html L520-541 precede the probe at L1097) - it
+  can only show "the removal took effect", never "teardown preceded
+  the getter".  got=span = clear() ran synchronously = the free
+  exists (hypothesis A "deferred clear" refuted); it says nothing
+  about landing position.
+- Landing position was settled by run-12/13 timing + the fix's own
+  chain: FCP@959 -> tG@964 (run-13), i.e. the getter fires during
+  the FIRST contentful paint = #sc's negative-z walk slot 0
+  (negative-z layers paint first), with the synchronous SFNT
+  finalization inside the ::highlight() 1ch resolution = the fix's
+  verbatim step 2.  ctx=post-layout 106/112 (run-26) = before
+  markGap = inside update #0's paint window.  47 slots are pending
+  after slot 0 - the walk WILL re-read the freed buffer (fix:
+  "the walk goes on to dereference freed memory").
+- tGap-tG >= 11 ms of paint after the getter (run-12 min) also
+  rules out a trailing highlight pass.
+
+### What run-26 added + the source check
+
+- removed=46, held=5438, blobs=2614 CONSTANT over 112 attempts -
+  spray density is maximal (run-12's held 2824 < 3800 long fixed),
+  0 deaths.  With run-14's "no blob size ever owned the freed
+  block", the failing link is RECLAIM: fastMalloc(384) from script
+  never lands in the freed Vector<RenderLayer*> block.
+- BlobBuilder.cpp (WebKit main, fetched 2026-12-23):
+  append(ArrayBufferView) = m_appendableData.tryAppend(span) - a
+  real COPY into Vector<uint8_t> (= FastMalloc = pas primary), so
+  byte-part blobs DO fastMalloc(n) per source; append(String) =
+  tryUTF8Bytes -> exact Vector + move (ASCII may adopt per run-25;
+  non-ASCII MUST convert).  Source and device disagree: blobs (both
+  variants) never hit.  Live hypotheses:
+  (i) build-config heap split (Vector<uint8_t> vs
+      Vector<RenderLayer*> on different freelists),
+  (ii) deterministic internal take inside removeChild between
+      clear() and the first blob,
+  (iii) growth-path mismatch (tryAppend vs Vector(size) exact).
+
+### Run-27: allocator tournament (deployed, SHA A79C56979CF1A420A45229DA915DA8775FE68E1052A97564FBFED196ED1E946F, 88,425 B, node --check OK)
+
+Four arms cycled by ATT % 4, tagged &arm= on the load and mutated
+beacons (arm attribution for any death):
+
+- arm0 control: byte + ASCII string blobs (run-26 spray, baseline).
+- arm1 steal-beat/grooming: inside the getter, BEFORE
+  removeChild(sib1), remove #gsib1 from a second stacking context
+  #sc2 (48 neg children, its own exact fastMalloc(384) neg list,
+  built + hit-tested at setup) - frees a same-class hole at the
+  freelist head so any internal take inside removeChild consumes
+  the hole instead of the target block; then byte-blobs as control.
+- arm2 conversion: new Blob(["\u00e9".repeat(k)]) with k = n>>1 over
+  the same size sweeps - Latin-1 StringImpl, UTF-8 is 2 B/char, so
+  tryUTF8Bytes MUST allocate a fresh exact Vector (constructor
+  path, not tryAppend).
+- arm3 SSV: MessageChannel port.postMessage(new Uint8Array(n)
+  into an unenabled port - synchronous structured-clone
+  Vector<uint8_t> at a different allocation site (JSC/SSV), held
+  by the port queue across the walk's read; size = header + n,
+  the existing [256,1024] sweeps cover class(384).
+
+Oracle chain, phases, trigger, run-26 probe, crash pages all
+unchanged.  Death = mutated without post (unchanged); a death in
+arm N names the working allocator -> subsequent runs concentrate.
+
+### Deployment gate
+
+- Phone Wi-Fi PROXY must be OFF (captive probe must reach our
+  portal); DNS manual 192.168.8.166 kept.  The 114015 phone test is
+  already PROVEN (355 connection lines from 192.168.8.191 through
+  the proxy, zero cert rejections, strict-client control leg
+  rejected) - no reason to keep the proxy up.
