@@ -1967,3 +1967,123 @@ run-24: blobs counter ~2x (each shot = 2 Blobs, byte + string), everything
 else identical. NOT STARTED - the phone loaded /exploit at 02:10 (old
 payload, no attempt loop: zero arm0-st rows after the 01:35:32 cap), so
 run-25 begins on the next operator reload.
+
+## Run 25 verdict (2026-12-23 08:47:32 - 08:56:56, att 1-200, LOOP CAP, 0 deaths)
+
+Payload: SHA-256 B30717C1051371C97AC56D85282D200C330C5C42D1D419EEA4A262A9D0B1DA0E
+(byte-part blobShot). Same log; counts from run25_verdict.py / run25_audit.py
+(windowed at ts >= 08:47).
+
+OUTCOME (identical survival shape to run-24):
+
+- LOOP CAP att=200 at 08:56:56 (t=1797996414548). 199 complete attempt
+  groups (att=146's load row absent - one lost request, no beacons from it
+  either), 0 deaths, 0 crash/detect rows anywhere in the window, monitor
+  exit 0. Row noise overall ~5/10k: att=19/132 lost their early ctor/arm0
+  rows, att=69 its mutated row, att=72 its post row.
+- att=72 is NOT a death despite reentry-without-post: finish() sends post
+  FIRST, yet timing + hit-test + the cb=att=73 scheduleNext row all arrived
+  after the missing post - the page demonstrably ran to completion; the post
+  GET was dropped in transit.
+- Payload confirmed on every mutated row: removed=46 held=5438 blobs=2614 =
+  exactly 2x run-24's 1307/4131 (byte Blob + string Blob both kept, one
+  extra keep per shot).
+- arm0-st=unloaded 199 (tp p50=123 ms, min 58, max 3860); arm1-st=loaded
+  199, arm1-skip ff=1&added=1&done=1 199; tG >= tPaint 199/199 (post-layout
+  n=109, +3..10 ms, p50 5; gap n=90, +3..6 ms, p50 5), tPaint missing 0,
+  tRaf=-1 on all 199; hit-test got=sib2 199/199.
+- ctx split: 109 post-layout (54.8%) / 90 gap (45.2%). The in-walk share
+  dropped from run-24's 66.5% (133/200) to 54.8% (~1.7 sigma - note, do
+  not over-read; the spray runs AFTER the getter fires, so no causal path
+  from byte parts to completion timing is claimed).
+
+THE FINDING - reclaim fails even with forced eager copies:
+
+- The byte part (Uint8Array view = Primitive Gigacage; BlobBuilder's copy =
+  exact fastMalloc on the pas PRIMARY heap per L1202-1206) fires first in
+  every shot, immediately after each free, at every size run-14's sweep
+  covered ([256,1024] step-8 = every class at any granularity >= 8).
+- Run-24's adoption hypothesis is REFUTED by the recorded source truth:
+  BlobBuilder::append(String) -> tryUTF8Bytes -> Vector<uint8_t> bytes(n)
+  was always an exact primary-heap fastMalloc (L1223-1229). Both arms were
+  always correct allocators - run-25 changed nothing about the semantics.
+- Cumulative: runs 13 + 14 + 24 + 25 = 242 classified in-walk frees x 0
+  deaths, each attempt also destroying 46 RenderLayer TZone blocks (path B)
+  whose churn alone should occasionally junk a stale deref. Apple's own
+  commit message says the walk "goes on to dereference freed memory with
+  attacker-reclaimable contents" - their crash needed NO spray (the
+  teardown's own allocations suffice).
+
+Therefore ONE load-bearing assumption is false on 24B156. Candidates:
+
+- (A) clear() does not run synchronously on-device: the renderer removal
+  from inside a rendering update is deferred past the walk (RenderTreeBuilder
+  queuing), so the list stays live, the walk reads live slots, and survival
+  is structural. Explains ALL four runs with one assumption.
+- (B) the walk does not resume into the freed slots: the getter lands after
+  paintList() finished (timing rows show tG 3-5 ms AFTER FCP; the FCP stamp's
+  exact position relative to the layer walk is ambiguous).
+- (C) allocator-side quarantine on device - weakest: it would have to miss
+  BOTH the buffer and the TZone objects identically 242 times.
+
+## Run 26 design - decisive (A) oracle, payload change = one probe
+
+APPLIED (see run-26 applied note below for the as-built shape): the probe
+point is #sib1's box CENTER, calibrated once per attempt in startArmed()
+from sib1's own getBoundingClientRect() (sib1 is still in the DOM there;
+layout settled, outside every walk), so the getter performs a bare
+document.elementFromPoint(PROBE.x, PROBE.y) with no layout read of its
+own.  Geometry: sib1 = k=1 -> top 44, height 44 -> center y = 66 in #sc;
+#first ends ~47 (26px span + 8px padding), sib2 starts at 88, so ONLY
+sib1's layer can cover the point - the hit result is binary
+(sib1 | sc).  The getter beacons kind=inwalk-hit&got=<id|tag>&pt=....
+
+- Semantics: hitTestList walks the list AS IS - it keeps its
+  LayerListMutationDetector and can meet a dirty list (fix message: "at worst
+  a dropped layer"), i.e. it does not rebuild before walking.
+  - got=sib1 => the neg list STILL CONTAINS sib1: the renderer removal was
+    DEFERRED past the getter (hypothesis A conclusive - reachable only if
+    clear() never ran and the probe did not flush layout). The free the
+    campaign has been spraying at does not exist mid-walk on 24B156.
+  - got!=sib1 (sc/body/null/first/sib2...) => sib1 is absent from the list:
+    either clear() ran synchronously (model holds; (B)/(C) remain) OR
+    elementFromPoint's internal layout flush processed a deferred teardown
+    and rebuilt - two explanations, recorded with the exact got value; the
+    aggregate pattern across 199 attempts (which non-sib1 id shows, whether
+    it matches finish()'s post-state) reads them apart, and a flush would be
+    the first evidence that any mid-getter DOM/layout query re-enters
+    rendering.
+  - throw/crash => the hitTestList secondary UAF path (L1164-1167) - also a
+    result, and the monitor will flag it.
+- Everything else stays byte-for-byte identical to run-25 (arm placement,
+  h2, tPaint stamp, sweeps, TZone/ArrayBuffer fallbacks) so the probe is the
+  only delta.  tG is stamped at getter ENTRY (L446), before the probe, so
+  the probe cannot shift tG or the ctx classification; only the attempt's
+  tail grows by the probe's few ms.
+
+## Run 26 applied (2026-12-23, staged - awaiting operator reload)
+
+Payload SHA-256 7385E93AD317ABC6E6AF31881112D0635FDEE78EEB17B879B522F535709A8772
+(exploit.html, 85219 bytes).  Three edits only, everything else byte-for-byte
+run-25:
+
+1. `var PROBE = null;` declaration next to S (top-level scope, L372).
+2. startArmed() calibrates PROBE per attempt from sib1's own rect
+   (getBoundingClientRect center; sib1 still in the DOM at arming, layout
+   settled, outside every walk) - try/catch, null on failure.
+3. Getter tail, after the mutated beacon and before `return undefined`:
+   bare document.elementFromPoint(PROBE.x, PROBE.y) -> beacon
+   kind=inwalk-hit&got=<id|tag>&pt=x,y, or kind=inwalk-hit-threw&err=...
+   on throw; skipped entirely when PROBE is null.
+
+Pre-flight: served == disk (HTTP 200, SHA match, probe decl + calibration +
+getter call all present in served body, byte-part control arm intact);
+node --check on the extracted script block = OK.  Monitor re-armed (tails
+from EOF, 45 min window) - run-26 begins on the next operator reload.
+
+Expected read: got=sib1 => hypothesis A (removal deferred, no mid-walk free
+on 24B156) conclusive; got=sc => clear() ran or the probe flushed layout
+(records which, aggregate decides); got=other/crash => also informative.
+Debris counters (removed=46 held=5438 blobs=2614), arm split, tG/tPaint
+and ctx classification should all match run-25 - the probe is the only
+delta.
