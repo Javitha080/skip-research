@@ -31,8 +31,9 @@
   The earlier chained progression noindex -> noabort -> baseline -> twoindex
   -> spray crashed ~1-2 ms after the noabort upgrade transaction committed
   (2026-12-27 19:05/19:20/19:26/19:29 live runs), before any noabort beacon
-  could leave the WebContent, so the default is now the single-phase
-  noabort oracle:
+  could leave the WebContent.  The single-phase noabort oracle was validated
+  live 20:55:56 (gf=1, req-success + tx-complete, one commit <2,2>, no
+  crash); the default is now the single-phase spray reclaim test.  Phases:
     noindex   — store created with NO index, put of the same sparse-array
                 value, getter armed but never invoked (no index key to
                 generate).  Control: put succeeds, tx complete, gf=0, no
@@ -108,14 +109,15 @@
   var SPRAY_BYTES = 531;   // + 4-byte version + 1-byte tag + 8-byte length = 544
   var SPRAY_COUNT = 64;
   var ALL_MODES = ["noindex", "noabort", "baseline", "twoindex", "spray"];
-  // Single non-crashing oracle phase for the portal iframe.  The chained
-  // progression died in baseline ~1-2 ms after noabort committed, losing
-  // every noabort beacon; run one phase per page load instead.
-  var DEFAULT_MODES = ["noabort"];
+  // One phase per page load for the portal iframe.  The chained progression
+  // died in baseline ~1-2 ms after noabort committed, losing every noabort
+  // beacon.  noabort was validated live 20:55:56 (gf=1, tx-complete, single
+  // commit, no crash); the default is now the spray reclaim test.
+  var DEFAULT_MODES = ["spray"];
 
   // Parse ?mode=... before installing the Array.prototype getter.  The portal
-  // sheet only appends ?cb=<ms>, so the default progression is what the sheet
-  // runs; explicit ?mode= is for manual single-phase checks.
+  // sheet only appends ?cb=<ms>, so the default phase is what the sheet runs;
+  // explicit ?mode= is for manual single-phase checks.
   var modeParam = null;
   try {
     if (typeof URLSearchParams === "function")

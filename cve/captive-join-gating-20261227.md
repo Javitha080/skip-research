@@ -445,7 +445,7 @@ lines (one per phase upgrade; the page does `deleteDatabase` + `open(DB_NAME, 1)
   `crash pull OUT [REMOTE_FILE]`; the first attempt had them swapped:
   `GET_FILE_INFO … OBJECT_NOT_FOUND`.)
 
-### 10.8 Page change: single-phase `noabort` default (uncommitted at time of writing)
+### 10.8 Page change: single-phase `noabort` default (committed in `a40a813e`)
 
 `lab/tools/portal/pages/crash-132521.html`:
 - `var DEFAULT_MODES = ["noabort"];` (was the 5-phase chain);
@@ -475,4 +475,82 @@ confirmations are optional.
 Capture for the next run: alpha10 (`C:\Users\Xe0n0\AppData\Local\Temp\alpha10\`:
 launcher PID 11788, syslog PID 8980, sniff PID 6800; `alpha10-syslog.txt`,
 `alpha10-watch.txt`, `alpha10-host.txt`, `ips\`) started 19:47:33, `dur=3600`
-→ live to ~20:47:33.
+→ live to ~20:47:33. alpha10 expired with zero events (phone asleep through
+20:47:33; syslog 114 MB, no CNA/join/WebSheet lines, JSONL still 140 rows).
+alpha11 launched 20:48:58 (`dur=3600` → live to ~21:48:58; syslog PID 10444,
+sniff PID 10148).
+
+---
+
+## 11. 20:55 single-phase `noabort` oracle — `gf=1`, `req-success` + `tx-complete`, no crash
+
+Sources: alpha11 syslog (`C:\Users\Xe0n0\AppData\Local\Temp\alpha11\alpha11-syslog.txt`)
+and JSONL rows 141–157. Phone syslog is ~1.0 s behind host JSONL again
+(`Redirect detected` 20:55:52.749 ↔ JSONL row 141 CNA probe 20:55:53.834).
+
+### 11.1 20:55:45 manual join — WebSheet pid 1012, WebContent pid 1014
+
+| time (phone) | event |
+|---|---|
+| 20:55:45.573–45.580 | `AUTO-JOIN: Cancelling all auto-join requests` → `__associate Manual Association Requestion from user` |
+| 20:55:47.999–51.344 | `DHCP en0: INIT` 47.999 → `BOUND` 49.714 → `dhcp_bound(en0) 10.228.27.155` 51.344 |
+| 20:55:51.620–52.749 | `en0: Probing the Wi-Fi network` 51.620 → `en0: Redirect detected for the Wi-Fi network` 52.749 → `en0 - UIRequired` 52.749 |
+| 20:55:52.916–52.977 | `en0 Authenticate F6B3741C-D21D-4E9B-82A2-FC048782B463 UIRequired` 52.916 → `PresentUI 94AB6715-3719-4A82-ABA0-05F920608796` 52.920 → `Launching Websheet with URL "http://captive.apple.com/hotspot-detect.html"` 52.923 → `scheduling WebSheet dismissal after 1200 seconds` 52.977 |
+| 20:55:52.989–53.259 | first `WebSheet{UIKitCore}[1012]` line 52.989 → `CommandHandlerServer: Websheet pid 1012 registered` 53.122 → `WebProcessProxy … didFinishLaunching [PID=1014]` 53.247, WebContent pid 1014 |
+
+- The sheet's dismissal timer is 1200 s (20 min, ~21:15:52), not the 600 s
+  scheduled at 19:26; no `WebSheet Complete` / `Offline` has fired
+  (WebSheet 1012 still logging at 20:59:17).
+- JSONL rows 141–149 (host clock): 141 CNA probe `/hotspot-detect.html` 200
+  20:55:53.834 → 142 WebSheet probe 302 54.707 → 143 `/portal` 55.045 → 144
+  `load portal-html` 55.210 → 146 `/cap` 55.329 → 148 `crash-slot
+  iframe-132521` 56.696 → 149 `/crash/132521` 56.778.
+
+### 11.2 One upgrade commit, all beacons delivered, sheet stays on `done`
+
+Syslog: exactly one IDB versionchange commit for this WebContent —
+`WebContent[1014] IDBTransaction::commitInternal: version change transaction <2, 2>`
+at 20:55:55.783. No `Corpse (allowed|failure)`, no `processDidTerminate`, no
+`mach_exception`/`SIGSEGV`/`SIGABRT`, no `WebSheet Complete`; `WebContent[1014]`
+is the only WebContent pid under `WebSheet[1012]` and the sheet remains open.
+
+| JSONL row | host time | stage | note |
+|---|---|---|---|
+| 150 | 20:55:56.938 | load | `page:noabort` |
+| 151 | 20:55:56.939 | pre | `noabort-put-armed` |
+| 153 | 20:55:56.959 | getter | `noabort-fired` |
+| 154 | 20:55:56.964 | post | `noabort-put-returned` |
+| 155 | 20:55:56.966 | result | `noabort:req-success:gf=1:abortThrew=0` |
+| 156 | 20:55:57.055 | result | `noabort:tx-complete:gf=1:abortThrew=0` |
+| 157 | 20:55:57.060 | done | `all-phases` |
+
+- Ordering: `getter` arrives before `post` — the page `Array.prototype[0]`
+  getter fires synchronously inside `store.put({value:new Array(1)}, 1)`
+  while `putOrAddOnServer` → `generateIndexKeyMapForValueIsolatedCopy` →
+  `createIDBKeyFromValue` resolves the hole. `post` follows the `put()`
+  return, `req-success` 2 ms later, `tx-complete` 89 ms later, `done` 5 ms
+  after that.
+- Phone screen: `phase start noabort`, `upgrade noabort indexes=1`,
+  `noabort noabort:tx-complete:gf=1:abortThrew=0`, `all phases complete (no crash)`
+  (operator report; state `done`).
+- Interpretation: the pre-activation WebSheet WebKit (WebContent 1014) takes
+  the vulnerable index-key path — the page-defined getter runs (`gf=1`) —
+  and with the getter patched to skip `tx.abort()` the put succeeds and the
+  transaction completes cleanly. Host Chrome reference (rows 1–17) had the
+  same `req-success` + `tx-complete` with `gf=0`. Single-phase wrapping also
+  fixes the beacon loss of the four chained runs (§10.4): one commit, seven
+  beacons, no crash.
+
+### 11.3 Next: single-phase `spray` reclaim test
+
+The served page default is switched to `DEFAULT_MODES = ["spray"]` in
+`lab/tools/portal/pages/crash-132521.html`; the next sheet load (close this
+sheet and rejoin `Redmi Note 12`) runs 2 indexes + abort + the 64× postMessage
+0xFF spray inside the getter. Expected beacons up to the crash point: `load
+page:spray`, `pre spray-put-armed`, optionally `getter spray-fired` (created
+before `tx.abort()`, may not flush before a same-task crash); `getter2
+spray-count-64` only if the spray loop returns. Outcomes: SIGABRT
+(`WTF::visit` on the 0xFF-filled reclaimed map → `bad_variant_access` →
+`std::terminate`) = reclaim worked; SIGSEGV as in `baseline` = reclaim
+missed; if neither, `result spray:…:gf=1:spray=64` + `tx-complete`/`tx-abort`
+beacons. Capture: alpha11 live to ~21:48:58.
