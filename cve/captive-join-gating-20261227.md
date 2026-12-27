@@ -734,3 +734,7 @@ postMessage loop.
   only; `nslookup captive.apple.com 192.168.8.166` → `192.168.8.166`.
   Do not run `portal.py --mode A` alongside `dns_spoof.py`: mode A
   starts its own `DnsUdpServer` on 0.0.0.0:53 (`portal.py:315–318`).
+- `DEFAULT_MODES` switched to `["twoindex"]` at 23:17 (next sheet load);
+  after the `twoindex` run the page goes back to `["spray"]` for the
+  determinism repeat.  The portal reads the page from disk per request
+  (`http_server.py:169–184`), so no restart is needed.

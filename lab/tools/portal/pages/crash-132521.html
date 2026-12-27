@@ -112,8 +112,11 @@
   // One phase per page load for the portal iframe.  The chained progression
   // died in baseline ~1-2 ms after noabort committed, losing every noabort
   // beacon.  noabort was validated live 20:55:56 (gf=1, tx-complete, single
-  // commit, no crash); the default is now the spray reclaim test.
-  var DEFAULT_MODES = ["spray"];
+  // commit, no crash); spray landed live 21:02 (two WebContents, 128
+  // postMessage lines = 64 calls, arm64 brk triage foundation(19) code:1).
+  // Next is the twoindex control (two indexes, abort, no spray), then a
+  // spray repeat for determinism.
+  var DEFAULT_MODES = ["twoindex"];
 
   // Parse ?mode=... before installing the Array.prototype getter.  The portal
   // sheet only appends ?cb=<ms>, so the default phase is what the sheet runs;
