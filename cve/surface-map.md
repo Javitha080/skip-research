@@ -48,7 +48,7 @@ installing one requires activation or a signed profile, both unavailable.
 | `lan` | 9 | Always-On Processor (2), mDNSResponder (2), NetworkExtension (2), rapportd (2), AirPlay (1) | Only after joining a network; the hello screen's Wi-Fi join is the precondition. **4 open (27.3)**. |
 | `thread-radio` | 1 | Thread | No Thread network joined. |
 | `usb-host` | 4 | IOKit (2), CoreIO (1), USB (1) | Yes, the host is attached and trusted. **1 open (27.3, CoreIO `CVE-2026-132539`)**. |
-| `setup-web` | 71 | WebKit (55), App Store (5), WebKit Process Model (3), WebRTC (3), WebKit Canvas (2), WebKit Storage (2), libxslt (1) | **Yes — proven live** (AT1–AT6): the captive sheet loads attacker HTML and runs JS. **32 open (27.3/27.3.1)**. |
+| `setup-web` | 71 | WebKit (55), App Store (5), WebKit Process Model (3), WebRTC (3), WebKit Canvas (2), WebKit Storage (2), libxslt (1) | **Yes — proven live, manual join only** (AT1–AT6; 2026-12-27 manual join loaded `/crash/132521` and crashed WebContent.EnhancedSecurity twice): the captive sheet loads attacker HTML and runs JS, but only after a manual Wi-Fi join — CNA auto-join is refused in setup-assistant mode, and the sheet closes when the screen sleeps. **32 open (27.3/27.3.1)**. |
 | `kernel-interface` | 57 | Kernel (50), Secure Exclaves (3), APFS (2), IOKit (2) | Only from a process that already runs and can call the interface. **13 open (27.3)**. |
 | `cert-validation` | 6 | Security (6) | Only from a process evaluating a certificate; `mobileactivationd` does, but the bugs are fixed and require code in that process to exploit (plus `CVE-2026-114015` transport MITM, unmapped — see mechanisms.md). |
 | `lockdown-daemon` | 6 | Security (6) | The daemons are reachable; no catalog entry names their parsers. |
@@ -113,12 +113,22 @@ The only pre-activation surface that could run WebKit. 71 catalog entries map to
 published**, including AT7's `CVE-2026-145377`, AT6's `CVE-2026-132515`, the JIT arb R/W
 `CVE-2026-145404`, and the `web-sandbox-escape ×4` (`132385`, `132452`, `132520`, `132521`).
 
-Status: **PROVEN live 2026-12-19/20** (superseding the earlier unverified verdict): the sheet
-exists at hello, resolves `captive.apple.com` through attacker DNS, loads attacker HTML over
-HTTP, executes JavaScript in WebContent, and has been crashed on demand (AT1–AT6 live,
-`cve/fixsites-at7.md`). The 27.3 open set is therefore not hypothetical — it is the campaign's
-active target, and the escape-stage gap beyond WebContent RCE is tracked in
-`activation-chain-design-20261222.md` §3.1.
+Status: **PROVEN live 2026-12-19/20 and 2026-12-27** (superseding the earlier unverified
+verdict): the sheet exists at hello, resolves `captive.apple.com` through attacker DNS, loads
+attacker HTML over HTTP, executes JavaScript in WebContent, and has been crashed on demand
+(AT1–AT6 live, `cve/fixsites-at7.md`; CVE-2026-132521-A `/crash/132521` ran twice in the
+16:18 sheet and produced two WebContent.EnhancedSecurity crash reports,
+`cve/captive-join-gating-20261227.md`).
+
+Gating (corrected 2026-12-27): after 16:00 the CNA **auto-join is refused in setup-assistant
+mode** (`Unable to launch WebSheet because this network has become captive, adding the Wi-Fi
+network to the 'do not join again soon' list`; `WebSheet cannot be used in setup assistant
+mode anymore`); the sheet is reached only via a **manual Wi-Fi join** (`It's a manual join so
+no further checks required`, Dec 20 22:32/22:43 and Dec 27 16:18). The sheet also closes when
+the screen sleeps: the 300 s idle timer → `WebSheet Complete, result=4` → `Offline (websheet:
+closed)` → network deny-listed for 600 s → WebSheet dies (Dec 27 16:28:16). The 27.3 open set
+is therefore not hypothetical — it is the campaign's active target, and the escape-stage gap
+beyond WebContent RCE is tracked in `activation-chain-design-20261222.md` §3.1.
 
 ### Radios in general
 Wi-Fi and Bluetooth are up before activation by design (setup needs them). That is the only
