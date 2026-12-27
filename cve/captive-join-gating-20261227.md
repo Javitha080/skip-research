@@ -554,3 +554,172 @@ spray-count-64` only if the spray loop returns. Outcomes: SIGABRT
 `std::terminate`) = reclaim worked; SIGSEGV as in `baseline` = reclaim
 missed; if neither, `result spray:…:gf=1:spray=64` + `tx-complete`/`tx-abort`
 beacons. Capture: alpha11 live to ~21:48:58.
+
+---
+
+## 12. 21:02 single-phase `spray` — both WebContents die by arm64 `brk` triage (`foundation(19) code:1`), no SIGSEGV, 64 postMessages each, sheet closes `result=4`
+
+Sources: alpha11 syslog (`C:\Users\Xe0n0\AppData\Local\Temp\alpha11\alpha11-syslog.txt`,
+340 MB at 21:48) and JSONL rows 159–180. Alpha11 launcher PIDs 10444
+(syslog) / 10148 (sniff) exited 21:49:24; alpha12 took over at that
+moment (§12.7).
+
+### 12.1 21:02:44 manual join — WebSheet 1063, WebContent 1064 (600 s timer)
+
+| time (phone) | event |
+|---|---|
+| 21:02:40.487–41.038 | `WebSheet Complete, result=1` 40.487 → `__BUILTIN__: PresentUI result Failure (1)` 40.490 → `Websheet pid 1012 died` 41.038 (previous 20:55 sheet, 1200 s timer had not expired — closed by user/UI) |
+| 21:02:44.101 | `[corewifi] __associate Manual Association Requestion from user` |
+| 21:02:49.209–50.707 | `dhcp_bound(en0) 10.228.27.155` 49.209 → `Probing the Wi-Fi network` 49.413 → `Redirect detected` 50.706 → `UIRequired` 50.707 |
+| 21:02:50.815–50.877 | `en0 Authenticate 998B5F3D-… UIRequired` 50.815 → `PresentUI F1883A1F-…` 50.822 → `Launching Websheet with URL "http://captive.apple.com/hotspot-detect.html"` 50.831 → `scheduling WebSheet dismissal after 600 seconds` 50.877 |
+| 21:02:50.968–51.245 | `Websheet pid 1063 registered` 50.968 → WebSheet 1063 `Command PresentUI` 50.974 → `WebProcessProxy::didFinishLaunching [PID=1064]` 51.152 → GPUProcess 51.244 → NetworkProcess 51.245 |
+
+- JSONL rows 159–169 (host time): probe 200 51.802 → CNA probe 302
+  52.568 → `/portal` 52.804 → `load portal-html` 53.049 + `/cap` 53.066 →
+  `crash-slot iframe-132521` 54.534 → `/crash/132521` 54.535 → `load
+  page:spray` 54.662 → `pre spray-put-armed` 54.664. Phone syslog runs ~1.0 s
+  behind host JSONL.
+- No `getter`, `getter2`, `post`, `result`, or `done` beacon arrived for
+  either WC1064 or WC1070: the Array.prototype[0] getter/abort/spray loop runs inside the
+  `store.put()` task, and the crash kills the WebContent before any beacon
+  created there can flush.
+
+### 12.2 WC1064 first crash — commit, triage, `foundation(19) code:1`, reload
+
+| time (phone) | event |
+|---|---|
+| 21:02:53.481941 | `WebContent[1064] IDBTransaction::commitInternal: version change transaction <2, 2>` |
+| 21:02:53.483782 | `kernel[0] <ERROR>: maybe_unrecoverable_exception_triage: process com.apple.WebKit[1064] hit an unrecoverable exception` (+1.84 ms) |
+| 21:02:53.483856 | `kernel[0] <NOTICE>: com.apple.WebKit.WebContent.Enha[1064] Corpse allowed 1 of 5` |
+| 21:02:53.487889–53.487936 | `didClose: (web process 0 crash)` → `processDidTerminateOrFailedToLaunch: reason=Crash` |
+| 21:02:53.494170 | `ReportCrash[319] catch_mach_exception_raise_identity_protected [FULLCORPSE]` |
+| 21:02:53.505507 | `WebSheet{RunningBoardServices}[1063] Firing exit handlers for 1064 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:foundation(19) code:1>>` |
+| 21:02:53.506212–53.507096 | `WebPageProxy::processDidTerminate: reason=Crash` → `dispatchProcessDidTerminate` → `tryReloadAfterProcessTermination: … reloading the page` |
+| 21:02:53.537152 | `[PID=1070] WebProcessProxy::didFinishLaunching` (fresh WebContent, page reloaded by the sheet) |
+| 21:02:53.563934–54.045472 | ReportCrashService 1069: `Parsing corpse data for pid 1064` → `CORPSE: Parsing KCData` → `Extracting` → `Unable to extract info plist from binary` 53.675 → `CORPSE: Capture Complete` 54.030 → `Formulating <private> 309 report for <private>[1064]` 54.030 → `Skipping crash reporter extension for restrictive sandbox profile: com.apple.WebKit.WebContent` 54.038 → `CORPSE: Persisting` 54.045 |
+
+### 12.3 WC1070 second crash — same signature, reload exhausted
+
+| time (phone) | event |
+|---|---|
+| 21:02:55.589338 | `WebContent[1070] IDBTransaction::commitInternal: version change transaction <5, 4>` |
+| 21:02:55.591168 | `maybe_unrecoverable_exception_triage: process com.apple.WebKit[1070] hit an unrecoverable exception` (+1.83 ms) |
+| 21:02:55.591237 | `Corpse allowed 1 of 5` |
+| 21:02:55.591897–55.591922 | `didClose: (web process 0 crash)` → `processDidTerminateOrFailedToLaunch: reason=Crash` |
+| 21:02:55.595334 | `ReportCrash[319] … [FULLCORPSE]` |
+| 21:02:55.613803 | `Firing exit handlers for 1070 … domain:foundation(19) code:1` |
+| 21:02:55.614823–55.614838 | `tryReloadAfterProcessTermination: … not reloading the page because we reached the maximum number of attempts` |
+| 21:02:55.652444–56.029479 | ReportCrashService 1071: parse → `Unable to extract info plist from binary` → `CORPSE: Capture Complete` 56.016 → `Formulating <private> 309 report for <private>[1070]` 56.016 → `Skipping crash reporter extension …` 56.023 → `CORPSE: Persisting` 56.029 |
+
+- Device-side crash reports exist: `/com.apple.WebKit.WebContent.EnhancedSecurity-2026-12-27-210254.ips` (19,547 B) and `…-210256.ips` (21,653 B); contents unreadable via AFC (open/`stat` work, read returns `AfcError.UNKNOWN_ERROR`; §10.2).
+- Counts in the whole alpha11 syslog: `maybe_unrecoverable_exception_triage` 2, `domain:foundation(19)` 2, `Corpse allowed` 2, `Corpse failure` 0, `domain:signal(2)` 0.
+
+### 12.4 `postMessage` logs — 128 lines per WebContent = 64 calls × 2 overloads
+
+The getter's 64-iteration spray loop executes after `tx.abort()`. Each
+`globalThis.postMessage(sprayBuffer, "*")` hits two `RELEASE_LOG_DEBUG`
+sites in `DOMWindow::postMessage`: line 642 in the `(…, String&&
+targetOrigin, …)` overload, which delegates to the
+`WindowPostMessageOptions&&` overload that logs at line 630
+(`Source/WebCore/page/DOMWindow.cpp`). Alpha11 logs
+`WebSheet{WebKit}[1063] … WebContent[pid] DOMWindow::postMessage
+frameID=…` (relayed through UIProcess 1063): **128 lines, 128 distinct
+timestamps** for WC1064 (53.483610 → 53.492008, frameID=8589934593) and
+**128 lines** for WC1070 (55.591110 → 55.598311, frameID=21474836481) —
+exactly 2 × `SPRAY_COUNT = 64`, so the loop issued all 64 calls and no
+early exception cut it short. Only the first line (53.483610 /
+55.591110) precedes the kernel triage line (53.483782 / 55.591168,
++0.17 / +0.06 ms); the remaining 127 lines drain through UIProcess until
+53.492008 / 55.598311 (the relay log path outlives the WebContent).
+Since `tx.abort()` runs before the loop and the whole 64-call loop is
+logged, the fatal path is **after the getter returns** — in the
+post-abort continuation of `putOrAddOnServer` (`generateIndexKeyMapForValueIsolatedCopy`)
+walking the freed/reclaimed object state — not inside the getter's
+postMessage loop.
+
+### 12.5 Mechanism: arm64 user `brk` in `0xB000–0xBFFF` → `OS_REASON_FOUNDATION (19)`
+
+- 21:02 crashed ~1.8 ms after the version-change commit line with **no**
+  `signal(2)/SIGSEGV(11)` and no `SIGABRT`; instead the kernel logger
+  printed `maybe_unrecoverable_exception_triage: process
+  com.apple.WebKit[1064/1070] hit an unrecoverable exception`
+  immediately followed by `Corpse allowed 1 of 5`, and RunningBoard got
+  `domain:foundation(19) code:1`.
+- XNU source (main): `maybe_unrecoverable_exception_triage`
+  (`osfmk/kern/exception.c:855–903`) returns early if the process is
+  being debugged, otherwise logs that exact string and calls
+  `exit_with_mach_exception` with `os_reason = OS_REASON_FOUNDATION`
+  (`= 19`, `bsd/sys/reason.h:107`). The arm64 breakpoint handler
+  `handle_user_breakpoint` (`osfmk/arm64/sleh.c:1434–1474`) sets
+  `EXC_MAY_BE_UNRECOVERABLE_BIT` for `brk` immediates in the user range
+  `0xB000–0xBFFF` (`EXC_BREAKPOINT`/`EXC_ARM_BREAKPOINT`, `codes[1]=PC`;
+  the other user range is `PTRAUTH_TRAP 0xC470–0xC473`). A non-debugged
+  process exits without a signal handler and without the normal SIGSEGV
+  path.
+- WebKit ARM64 `CRASH()` in non-ASAN release (`NDEBUG && OS(DARWIN)`) is
+  `WTFBreakpointTrap()` — inline asm `brk #0xbb08`, with
+  `WTF_FATAL_CRASH_CODE 0xbb08` (`Source/WTF/wtf/Assertions.h:249–265,
+  313–320`). `0xbb08` lies inside `0xB000–0xBFFF`, so any WebKit
+  `CRASH()`/`RELEASE_ASSERT`/`RELEASE_ASSERT_NOT_REACHED` abort produces
+  exactly this triage line and `foundation(19)` exit.
+- Contrast with the four pre-spray runs (19:05/19:20/19:26 ×2, alpha9):
+  every WebContent exited `domain:signal(2) code:SIGSEGV(11)` and alpha9
+  has zero triage lines. The spray changed the failure mode from a
+  natural SIGSEGV on the dangling iterator/`indexMap` to a deliberate
+  WebKit fatal trap, i.e. the 0xFF spray is being consumed by a
+  subsequent map/variant iteration or sanity check — the UAF is
+  reclaimed but not yet steered to a controlled primitive.
+- `code:1` in the `RBSProcessExitStatus` is the RunningBoard-side
+  subcode (RBS is closed-source); the kernel `OS_REASON_FOUNDATION (19)`
+  mapping is proven above, the exact subcode origin is unresolved.
+- The exact assert/CRASH site (which `variant`/`HashMap`/`RELEASE_ASSERT`)
+  remains unknown: the `.ips` files are on the phone and unreadable via
+  AFC, and syslog contains no `WTFCrash`/assertion string in the window.
+
+### 12.6 21:07:51 sheet closes — `result=4`, deny-list
+
+| time (phone) | event |
+|---|---|
+| 21:07:51.685519 | `configd{CaptiveNetworkSupport}[48] WebSheet Complete, result=4, options: {` |
+| 21:07:51.685557 | `Offline (websheet: closed)` |
+| 21:07:51.760646–51.764975 | `Removing F1883A1F-3242-4A4F-9E3E-39442995E4BB` → `__BUILTIN__: PresentUI result Temporary Failure (6)` → `CNPluginHandler en0: Failure (__BUILTIN__)` → `Temporarily disabling Wi-Fi (deny-listing)` |
+
+- Only one `scheduling WebSheet dismissal after 600 seconds` line exists in
+  alpha11 (21:02:50.877742 → timer due ~21:12:50), yet the `result=4`
+  close arrived 300.8 s after that scheduling line (21:07:51.685519), half
+  the scheduled interval, with no second scheduling line and no `Websheet
+  pid 1063 died` line. No operator/UI action is logged; the close is
+  either WebSheet's own session timeout or a manual dismissal after the
+  failed reloads (screen sleep only completed later, at 21:11:13).
+  CNA treats the closed sheet as Offline → Temporary Failure (6) and
+  deny-lists the `Redmi Note 12` network, so the next join needs the
+  operator to re-select the network in Settings.
+- WebSheet 1063 stayed alive through both WebContent crashes and the
+  reload attempt, and did not crash itself.
+- Screen sleep completed 21:11:13.596453; no further join/crash events
+  after 21:07:51.
+
+### 12.7 Alpha12 rollover and next discriminating runs
+
+- Alpha11 syslog/sniff processes (PIDs 10444/10148) exited 21:49:24;
+  alpha12 launcher (`C:\Users\Xe0n0\AppData\Local\Temp\alpha12\`,
+  waiting on `[10444, 10148]`) logged `pids gone (elapsed 74.6s);
+  starting alpha12 captures; started syslog pid=12712 sniff pid=12544
+  dur=3600` at 21:49:24. Verified 21:52:34: both PIDs alive,
+  `alpha12-syslog.txt` 2,144,178 B and growing, `alpha12-host.txt`
+  created 21:50:19, `alpha12-pids.txt` = `12712 12544`. Live to
+  ~22:49:24.
+- Next runs (edit `DEFAULT_MODES` per load; operator closes sheet /
+  re-selects `Redmi Note 12`):
+  1. `["twoindex"]` (no spray, two indexes, abort in getter): expect
+     `domain:signal(2)/SIGSEGV(11)` as in baseline; confirms the two-index
+     abort alone does not produce `foundation(19)`.
+  2. `["spray"]` again: determinism of the triage/foundation(19)
+     signature across runs.
+  3. Optionally `["baseline"]` in the same capture as a control for the
+     exit-domain contrast; and a spray variant with different count/size
+     (e.g. 16/256) to see whether the triage line depends on reclaim
+     volume.
+- A synchronous XHR beacon inside the getter would not help: a same-task
+  trap kills WebContent before the request can be emitted; keep
+  `pre`/`load` as the last reliable beacons.
