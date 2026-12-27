@@ -1,0 +1,18 @@
+note: host_stats: umull signature 0xfffffff00a1dfbb8 (ANE kext: com.apple.driver.AppleH11ANEInterface)
+note: host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)
+note: ANE kext: helper 0xfffffff00895c344, immediate caller 0xfffffff00895aec0 (frame 0x2b0), consumer 0xfffffff008943d04
+note: hwxCPUSubtype 4 inferred from iPhone13,2 (A14) (--soc overrides)
+note: readSink (235, 236) from ANE kext (result x27 -> consumer slot 0x1f8)
+note: writeSink (91, 92) from ANE kext (x25 -> caller slot 0x268)
+note: readPostObjectLinkOffset 0x0 from ANE kext (context link offset 0x2748)
+note: capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 4 (--capabilities overrides)
+note: ANE facts: subtype 4, readSink (235, 236), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xfef
+note: scratchBase 0xfffffff00aed6280 (ring-tail; no static references)
+note: template read  read_s4_template.hwx size 65536 subtype 4 sha256 33c2fa3e3ec07e7e...
+note: template write write_max_template.hwx size 81920 subtype 7 sha256 e42142a4703dc6f5...
+note: template exact write_exact6_template.hwx size 81920 subtype 7 sha256 8c176a4379c7c7ad...
+note: template zero  zero_s4_template.hwx size 65536 subtype 4 sha256 6c23e162d4ac06c9...
+note: zeroMapCount 1
+note: compiler arch h13, clone MLIR token h13g
+note: clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h13 / h13g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)
+note: subtype 4: no validated carrier, read_s4/zero_s4 are generated compiles, write/exact stay subtype-7 templates retargeted to 4 (hardware untested; complete row for that route if the device admits it and the proof passes)

@@ -1,0 +1,45 @@
+kernel LC_UUID: F875A564-5A52-3AB8-920D-B388DD870CAF f875a5645a523ab8920db388dd870caf
+
+field                              OffsetFinder2          lara extra_db          cmp
+static_kernel_base                 0xfffffff00700c000     0xfffffff00700c000     MATCH
+image_size                         0x3ef8000              0x3ef8000              MATCH
+text_exec_base                     0xfffffff00a194000     0xfffffff00a194000     MATCH
+text_exec_probe_size               0x100000               0x100000               MATCH
+trace_ring_base                    0xfffffff00aec1280     0xfffffff00aec1280     MATCH
+trace_ring_counter                 0xfffffff00aed9280     0xfffffff00aed9280     MATCH
+scratch_base                       0xfffffff00aed6280     0xfffffff00aed6280     MATCH
+scratch_size                       0x3000                 0x3000                 MATCH
+host_vm_info64_control_base        0xfffffff00acec0f0     0xfffffff00acec0f0     MATCH
+host_vm_info64_data_base           0xfffffff00ad7a650     0xfffffff00ad7a650     MATCH
+host_vm_info64_size                0x1a0                  0x1a0                  MATCH
+bulk_read_control_base             0xfffffff00acec1e0     0xfffffff00acec1e0     MATCH
+bulk_read_data_base                0xfffffff00ad7a8ec     0xfffffff00ad7a8ec     MATCH
+bulk_read_ack_control_base         0xfffffff00acec118     0xfffffff00acec118     MATCH
+bulk_read_ack_data_base            0xfffffff00ad7a7f0     0xfffffff00ad7a7f0     MATCH
+read_post_object_link_offset       0                      0                      MATCH
+read_sink_low_plane                235                    237                    DIFF
+read_sink_high_plane               236                    238                    DIFF
+write_low_plane                    91                     91                     MATCH
+write_high_plane                   92                     92                     MATCH
+hwx_cpusubtype                     4                      4                      MATCH
+capabilities                       0xfef                  0xfef                  MATCH
+exact_bind_vector_offset           0x160                  0x160                  MATCH
+read_template                      read_s4_template       read_s4_template       MATCH
+read_template_size                 0x10000                0x10000                MATCH
+read_template_sha256               33c2fa3e3ec07e7edb7c69f44db9980f0ce341d915b0d82d60f5d037522973a0 33c2fa3e3ec07e7edb7c69f44db9980f0ce341d915b0d82d60f5d037522973a0 MATCH
+write_template                     write_max_template     write_max_template     MATCH
+write_template_size                0x14000                0x14000                MATCH
+write_template_sha256              e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280 e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280 MATCH
+exact_write_template               write_exact6_template  write_exact6_template  MATCH
+exact_write_template_size          0x14000                0x14000                MATCH
+exact_write_template_sha256        8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636 8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636 MATCH
+zero_template                      zero_s4_template       zero_s4_template       MATCH
+zero_template_size                 0x10000                0x10000                MATCH
+zero_template_sha256               6c23e162d4ac06c92fb962f164aa2db35feaef1a6814e0fc3d024ea2a00fdb0a 6c23e162d4ac06c92fb962f164aa2db35feaef1a6814e0fc3d024ea2a00fdb0a MATCH
+zero_map_count                     1                      1                      MATCH
+
+matched 34/36; diffs 2
+lara kernel_sha256: 2f50ac8d8c1f846e0e856c6034a397ecf8b337921d25e956c90026de2ed0e591
+lara kernel_uuid  : F875A564-5A52-3AB8-920D-B388DD870CAF
+lara envelope inner sha256: 216700418df68716bb645dde384ede55121fe2a22485f799947cc2dc59fb96a2
+lara profile generated_at: 2026-12-26T16:50:39Z generated_from: data/offsets.db

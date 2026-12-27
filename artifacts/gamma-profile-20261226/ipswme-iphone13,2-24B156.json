@@ -1,0 +1,25 @@
+{
+  "queried": "2026-12-26",
+  "source": "https://api.ipsw.me/v4/device/iPhone13,2?type=ipsw",
+  "device": {
+    "name": "iPhone 12",
+    "identifier": "iPhone13,2",
+    "boardconfig": "D53gAP",
+    "platform": "t8101",
+    "cpid": 33025,
+    "bdid": 12
+  },
+  "firmware": {
+    "identifier": "iPhone13,2",
+    "version": "27.2.1",
+    "buildid": "24B156",
+    "sha1sum": "2278ce8fda5d0eec45e94df9f5c9c13533892e41",
+    "md5sum": "bed334efb78bebf60289a1602e07837a",
+    "sha256sum": "11490c24e2d0b65d1cc8e4ea0180bae3e1b815200817b47e311c4a67bf3b9c3d",
+    "filesize": 11505867154,
+    "url": "https://updates.cdn-apple.com/2026FallFCS/b7f407dc-c729-4c40-8d78-f9d3b4114bc8/iPhone13,2,iPhone13,3_27.2.1_24B156_Restore.ipsw",
+    "releasedate": "2026-11-09T18:27:47Z",
+    "uploaddate": "2026-11-06T23:13:29Z",
+    "signed": false
+  }
+}
