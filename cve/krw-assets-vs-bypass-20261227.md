@@ -34,7 +34,7 @@ is live on `24B156`.
 | Asset | What it is | Status on 24B156 | Usable pre-activation? | Verdict |
 |---|---|---|---|---|
 | **sl0pra1n** | iOS 27.0 exploit chain (native call / WebKit bug 324735 / 328129; boringfail helper) | **DEAD**: supported 27.0/27.0.1 only; `offsets.json` says 27.2.1/24B156 is `reference-only — we do not have the bugs to reach either build`; bugs 112615, 113897 fixed 27.2; 111497 fixed 27.2.1 (verified function-level in local `libcompression.dylib`); models list only iPhone18,x/iPhone19,x (no A14); 114015 boringfail fixed 27.3.1 | No | **No.** Architecture reference + boringfail helper only |
-| **Terminus** | ANE HWX `PlanarMap` plane-ID OOB (0x581) → KASLR slide + kernel read/write; app-based | Bug **LIVE** on 24B156 (fixed 27.3 beta 1 `24C5037i`) | No: needs signed app + launch | **No.** No macOS/Xcode here to build; signing needs Apple ID (never); Hello blocks install/launch/Developer Mode; no validated A14 subtype-4 carriers; no public A14+ SPTM bypass; KRW would be data-only at best |
+| **Terminus** | ANE HWX `PlanarMap` plane-ID OOB (0x581) → KASLR slide + kernel read/write; app-based | Bug **LIVE** on 24B156 (fixed 27.3 beta 1 `24C5037i`) | No: needs signed app + launch | **No.** No macOS/Xcode here to build; signing needs Apple ID (never); Hello blocks install/launch/Developer Mode; shipped `device_profiles/` cover only `iphone12,1`/`12,3`/`12,8` (A13, 24B156), `iphone19,2`, `iphone19,4` — no `iphone13,x`/A14 (subtype-4 carriers never hardware-validated); no public A14+ SPTM bypass; KRW would be data-only at best |
 | **lara-f2** | iOS 27.0 RC ANE chain, dev-signed IPA | `iPhone17,5` / 27.0 gate only | No | **No.** Needs Xcode/macOS + dev signing + app launch |
 | **OffsetFinder2** | Terminus profile generator from kernelcache/ANE kext | Ran offline; generated iPhone13,2 24B156 row (`cve/gamma-profile-20261226.md`, `artifacts/gamma-profile-20261226/`) | Only feeds Terminus | **No.** Static derivation, not hardware-validated (subtype-4 templates generated/retargeted; 235/236 vs lara 237/238 sink-plane mismatch); downstream chain unusable anyway |
 | **cyanide** | Jailbreak-era chain | DEAD: iOS 17–18.7.1 / 26.0–26.0.1 only; bugs fixed 18.7.2 / 26.1; jailbreak-dependent | No | **No** |
@@ -53,6 +53,10 @@ is live on `24B156`.
   stands for `iPhone13,2`; `cve/terminus-assessment.md` (2026-12-21, "no
   local repository") is superseded by the `Terminus-main`/`lara-f2-main`/
   `OffsetFinder2-main` drops and `cve/gamma-profile-20261226.md`.
+- Prebuilt IPAs in the workspace: `natsuk1` unsigned (`AGXReconnect-unsigned.ipa`,
+  `F1OOB-PoC-unsigned.ipa`, `XMLFuzz-unsigned.ipa`) plus unrelated unsigned
+  `LocalDevVPN`, `Filza-wq`, `VersionSafeErase`, `WQToolkit`; no Terminus/lara
+  prebuilt app exists, and unsigned IPAs cannot install without signing anyway.
 - What would unblock an app-based KRW chain: macOS/Xcode build host, an
   Apple ID or other signing route, and a way to install + launch the app on
   the device (not available at Hello); plus a public A14+ SPTM/PAC/AMFI
