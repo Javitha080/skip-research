@@ -266,3 +266,213 @@ joinReason = 13`; the known-network record for hash `3369093918` says
 - **Host sniff note:** alpha7 host capture saw no phone frames after 16:46:02
   (still `.108`) despite syslog `.169` — phone idle/radio power-save. Alpha8
   host ARP probes for `.108` are stale; watch for `.169` (or a new lease).
+
+---
+
+## 10. 18:39–19:30 second session — Forget clears `bypass`, Redmi Note 12 (`10.228.27.155`), four SIGSEGV runs, beacon loss, single-phase `noabort`
+
+Sources: alpha9 syslog (`C:\Users\Xe0n0\AppData\Local\Temp\alpha9\alpha9-syslog.txt`,
+18:37:40 → 19:37+) and the same `portal-20261226-201806.jsonl` (rows 49–140).
+Host JSONL timestamps run ~0.9–1.0 s ahead of phone syslog in this session
+(e.g. CNA `Redirect detected` 19:26:53.165 ↔ JSONL row 115 19:26:54.022;
+`Redirect` 19:28:14.299 ↔ row 117 19:28:15.310; crash 19:20:43.504 ↔ host
+crash-slot 19:20:44.458), consistent with the 0.84 s skew in §1.
+
+### 10.1 Forget at 18:59:47 clears `bypass`; a fresh join to the same SSID re-creates it
+
+- wifid network-record dumps for `Dialog 4G 280` (hash `3369093918`,
+  `wpa3-transition`) carry `captive=[state=yes (bypass), login=(null)]`
+  continuously 18:39:21.874 → 18:59:47.788 (129 lines).
+- 18:39–18:41 attempts without Forget did not clear it:
+  `WFPrivateAddressModeOptionsViewController` 18:39:15, private address off
+  18:39:22, DHCP `.108` 18:39:28.800, `User Preference(1008)` joins 18:40:22 /
+  18:40:53; `kWFLocSettingForgetNetworkTitle` at 18:39 was label rendering only
+  (no `Forgetting SSID`).
+- 18:53:56.316 `en0: Not probing the Wi-Fi network (disabled by user)`;
+  18:53:56.769 `ManagerClient["configd"] setNetworkProperty["WhitelistedCaptiveNetworkProbeDate"] = 2026-12-27 13:23:56 +0000`
+  — the bypassed profile is re-whitelisted without any probe.
+- **18:59:47 Forget:** .541 `Forgetting SSID 'Dialog 4G 280'`; .576
+  `DHCP en0: removing 192.168.8.108` + `PRIVATE MAC: Successfully created private MAC`;
+  .587 `[wifi-network-sharing] Removing known network (… 3369093918 …)`; .588
+  contextstored `Forgetting wifi networks`; .785 `Forgetting IP configuration for removed known network`;
+  .788 `Forgetting captive configuration for removed known network` + CNA
+  `Forgetting SSID`.
+- **19:00:31.397 manual re-join of the same SSID**
+  (`__associate Manual Association Requestion from user`): the `captive=[…]`
+  state goes `?` (19:00:31.647–19:00:35.407, 31 lines) → `yes` (35.45–39.56) →
+  `yes (bypass)` again at 19:00:40.410, alternating through 19:00:47 and then
+  bypass for 56 lines to 19:01:39.647. The bypass is therefore re-created by the
+  probe-failure path on a fresh join, not only inherited from a stale
+  known-network profile.
+
+### 10.2 19:04:52 manual join to `Redmi Note 12` — DHCP `10.228.27.155`, WebSheet pid 414
+
+| time | event |
+|---|---|
+| 19:04:52.169–.792 | `__associate Manual Association Requestion from user` → `DHCP en0: INACTIVE` .209 → `INIT` .792 (`User manual join …`) |
+| 19:04:53.901–55.531 | `DHCP en0: BOUND` → `'Redmi Note 12' adding DHCP server IP 10.228.27.243` 55.530 → **`dhcp_bound(en0) 10.228.27.155`** 55.531 |
+| 19:04:56.750–57.351 | `en0: Probing the Wi-Fi network` 56.750 → `en0: Redirect detected for the Wi-Fi network` 57.351 → `UIRequired` 57.351 |
+| 19:04:57.535–.799 | `Authenticate 71990A0F-66E8-49F1-96EE-2187F941FCD6 UIRequired` 57.535 → `PresentUI 4C473945-1F5D-442D-AF8B-5C32BFA3F160` 57.536 → `It's a manual join so no further checks required` 57.542 → `Launching Websheet with URL "http://captive.apple.com/hotspot-detect.html"` 57.542 → `CommandHandlerServer: Websheet pid 414 registered` 57.799 |
+
+- `captive=[…]` state: `?` 19:04:52.614–19:04:57.466 (32 lines), `yes`
+  19:04:57.490–19:20:34.248 (6 lines), `?` 19:20:34.851 (1), `yes`
+  19:20:34.960–19:37:21.044 (268 lines).
+- The phone keeps the Redmi hotspot lease `10.228.27.155`; the portal sees every
+  request from `192.168.8.191` (the Redmi NAT WAN address) — JSONL rows 49–139.
+- JSONL rows 49–70 (19:05 run, host clock): 49 CNA probe 19:04:58.045 200 → 50
+  WebSheet probe 59.362 302 → 51 `/portal` 59.567 → 53 portal-html 59.673 → 56
+  `crash-slot iframe-132521` 19:05:01.139 → 57 `/crash/132521` 01.592 → 59
+  `load page:progression` 01.642 → 60 `pre noindex-put-armed` 01.679 → 61
+  `post noindex-put-returned` 01.694 → 62 `/portal` 01.838 (top-frame crash
+  reload) → 63 portal-html 01.875 → 67 crash-slot 04.166 → 68 `/crash/132521`
+  04.167 → 69 load 04.435 → 70 pre noindex 04.461 → nothing.
+
+### 10.3 Four runs, one crash geometry: three versionchange commits, then Crash 1–2 ms later
+
+`WebContent[pid] IDBTransaction::commitInternal: version change transaction <conn, txid>`
+lines (one per phase upgrade; the page does `deleteDatabase` + `open(DB_NAME, 1)`
++ `onupgradeneeded` per phase) and the crash lines:
+
+| run | WebSheet | first WebContent | second WebContent | `.ips` |
+|---|---|---|---|---|
+| 19:05 | pid 414, reg 19:04:57.799 | WC417: `<2,2>` 19:05:00.666, `<2,4>` .677, `<2,6>` .680 → `Corpse allowed 1 of 5` + `processDidTerminate … reason=Crash` 00.681 | WC427: `<5,8>` 03.420, `<5,10>` .427, `<5,12>` .434 → crash 03.435 | 190501, 190504 |
+| 19:20 | pid 507, reg 19:20:41.295 | WC508: `<2,2>` 43.493, `<2,4>` .500, `<2,6>` .504 → crash 43.504 | WC513: `<5,8>` 45.353, `<5,10>` .359, `<5,12>` .363 → crash 45.364 | 192044, 192045 |
+| 19:26 | pid 551, reg 19:26:19.375 | WC552: `<2,2>` 21.631, `<2,4>` .636, `<2,6>` .641 → crash 21.642 | WC557: `<5,8>` 23.623, `<5,10>` .629, `<5,12>` .634 → crash 23.635 | 192622, 192624 |
+| 19:29 | pid 383, reg 19:29:24.332 | WC387: `<2,4>` 27.065, `<2,6>` .066 → `Corpse failure, too many 6` 27.066, `reason=Crash` .066 | WC401: `<5,8>` 28.769, `<5,10>` .771, `<5,12>` .772 → `Corpse allowed 2 of 5` .773, `[FULLCORPSE]` .776 | 192929 only |
+
+- Three commits = phases `noindex`, `noabort`, `baseline` started; the crash
+  lands in the **`baseline` put** (getter → `tx.abort()` → operation lambda /
+  captured `IDBObjectStoreInfo.indexMap` freed during `putOrAddOnServer`'s
+  range-for → SIGSEGV), matching the §3/§6 mapping. `noindex` (no index on the
+  store) never reaches `createIDBKeyFromValue` and completes
+  (`post noindex-put-returned` is sent in every run).
+- WC552 (19:26) logged all three commits including `<2,2>`; WC387 (19:29) lacks
+  the `<2,2>` line — one dropped syslog line, not a skipped phase (rows 129–130
+  `pre`/`post noindex` belong to that same WebContent).
+- **Why 19:29 lost the first crash report:** the kernel corpse quota had been
+  spent at 19:29:02–19:29:04 by five non-WebKit processes — `MauiAUSP[300]`,
+  `MacinTalkAUSP[301]`, `KonaSynthesizer[302]`, `SiriAUSP[303]` (allowed 1–4
+  of 5, 19:29:02.322–.354) and `diagnosticd[316]` (5 of 5, 19:29:04.102) — so
+  19:29:05.087 `biomed[55] Corpse failure, too many 6`, and at 19:29:27.066
+  `com.apple.WebKit.WebContent.Enha[387] Corpse failure, too many 6`; the quota
+  had reset for WC401 (`Corpse allowed 2 of 5` 28.773), so only
+  `-192929.ips` exists.
+
+### 10.4 Beacon loss: only the first synchronous turn of the first WebContent leaves the process
+
+| run | JSONL rows | beacons that reached the server |
+|---|---|---|
+| 19:05 | 59–61 | `load page:progression`, `pre noindex-put-armed`, `post noindex-put-returned` |
+| 19:20 | 81–82 | `load`, `pre noindex-put-armed` |
+| 19:26 | 102–103 | `pre noindex-put-armed`, `load` (order swapped: image loads are async) |
+| 19:29 | 127–130 | `load`, `pre noindex-put-armed`, `post noindex-put-returned` |
+
+- No `result noindex:req-success/tx-complete`, `pre noabort-put-armed`,
+  `getter noabort-fired`, `result noabort:*` or `done` row exists for any of the
+  four runs (JSONL rows 49–139); each run's second WebContent likewise stops at
+  `load` + `pre noindex`.
+- The whole chain noindex upgrade → noindex put → noabort upgrade → noabort put
+  → baseline upgrade → baseline put → crash spans **11–15 ms** of syslog
+  (19:05:00.666→.681 = 15 ms; 19:26:21.631→.642 = 11 ms; 19:29:27.065→.066 =
+  1 ms). `pre` is created synchronously before `put()`, `post` right after
+  `put()` returns; `result` (from `tx.oncomplete`), the next phase's `pre
+  noabort` and the getter's `getter noabort-fired` beacon all need later tasks
+  / IDB round-trips, and the WebContent is dead before its Network-process load
+  IPCs flush. A chained `noabort` placed after `baseline` therefore cannot
+  report `gf=1`; the oracle must run as the only phase.
+
+### 10.5 19:20–19:26: sheet close → auto-join loops back into the portal; 19:26 run
+
+- **19:20:34 close:** `UIAllowedNetworkingAppCheck: Networking App not in foreground`
+  19:20:34.244 → `WebSheet Complete, result=4` 34.768 → `Offline (websheet: closed)`
+  → `en0 - Offline` 34.770; `WiFiDeviceManagerDisassociate: network=Redmi Note 12`
+  34.776; `DHCP en0: removing 10.228.27.155` 35.013 → `INACTIVE` 35.015;
+  `Total connection time to Redmi Note 12 942.132546` 35.016;
+  `CommandHandlerServer: Websheet pid 414 died` 35.198.
+- **19:20:36–41 auto-join → new sheet in 5 s:** `AUTO-JOIN: Triggered (trigger=19)`
+  36.552 → Link UP 37.301 → `DHCP en0: BOUND` 38.637 → `dhcp_bound(en0) 10.228.27.155`
+  40.223 → `Probing the Wi-Fi network` 40.453 → `Redirect detected` 41.018 →
+  `UIRequired` → `CNPluginHandler en0: Authenticating (__BUILTIN__)` 41.023 →
+  `PresentUI 36CEC61F…` 41.138 → `Launching Websheet` 41.140 → `Websheet pid
+  507 registered` 41.295 → WC508/WC513 crashes 43.504 / 45.364 (JSONL rows
+  79–92). No operator action was needed for this second sheet.
+- **19:25:36 cancel:** `WebSheet Complete, result=1` 36.520 → `Offline
+  (websheet: cancelled)` → `__BUILTIN__: PresentUI result Failure (1)` →
+  `Disabling AutoJoin on Wi-Fi [Reason: PresentUI failure]`; `DHCP en0: removing
+  10.228.27.155` 36.981 → `INACTIVE` 36.987; `Websheet pid 507 died` 37.233.
+- **19:26:12 manual join:** `__associate Manual` 12.019 → assoc done 12.431 →
+  DHCP INIT 12.644 → BOUND 14.108 → `dhcp_bound(en0) 10.228.27.155` 15.738 →
+  Probing 18.005 → `Redirect detected` 19.112 → UIRequired → `Authenticate
+  A3E3A930…` 19.216 → `PresentUI 973ECEF0…` 19.220 → manual join → `Launching
+  Websheet` 19.222 → `Websheet pid 551 registered` 19.375 (`scheduling WebSheet
+  dismissal after 600 seconds` 19.274) → WC552/WC557 crashes 21.642 / 23.635
+  (JSONL rows 100–113).
+- **19:26:44 cancel:** `WebSheet Complete, result=1` 44.492 → `Offline
+  (websheet: cancelled)` → `PresentUI result Failure (1)`; `DHCP en0: removing
+  10.228.27.155` 44.768 → `Websheet pid 551 died` 45.076.
+
+### 10.6 19:26:46–19:29:58: `Temporary Failure (6)` deny-listing ×3, private-MAC rotation, a fourth sheet, then link down
+
+| time | event |
+|---|---|
+| 19:26:46.993–52.456 | `__associate Manual Association Requestion from user` → `DHCP en0: BOUND` 50.825 → `dhcp_bound(en0) 10.228.27.155` 52.456 |
+| 19:26:52.604–53.607 | Probing 52.604 → `Redirect detected` 53.165 → UIRequired → `Authenticate 30B55BD4…` 53.287 → `PresentUI 82452797…` 53.292 → `__BUILTIN__: PresentUI result Temporary Failure (6)` 53.292 → `Temporarily disabling Wi-Fi (deny-listing)` 53.296 → wifid `DenyListing and adding 'Redmi Note 12[96:57:9e:e0:03:4e]' to Autojoin-DenyListed` 53.296 (`DenyListStates: [0] Autojoin-DenyListed @ 19:26:53.291`, BSSID expiry timer 600 s) → `DHCP en0: removing 10.228.27.155` 53.594 → `INACTIVE` 53.607 |
+| 19:27:12.445–20.799 | Manual join 12.445 → `DenyListed BSSIDSet expiry timer set to fire never` 12.958 → BOUND 17.486 → `dhcp_bound` 19.118 → Probing 19.405 → `Redirect detected` 20.366 → `PresentUI 3BE3D35F…` 20.478 → `Temporary Failure (6)` 20.480 → `DenyListing and adding 'Redmi Note 12[96:57:9e:e0:03:4e]'` 20.482 → DHCP removing 20.745 → `INACTIVE` 20.799 |
+| 19:27:51.026–28:14.688 | Manual joins 19:27:51.026, 19:28:07.018, 19:28:10.601; `UIAllowedWiFiSettingsCheck: Wi-Fi Settings in foreground` 19:27:57.424; BOUND 28:12.211 → `dhcp_bound` 13.836 → Probing 14.025 → `Redirect detected` 14.299 → UIRequired 14.300 → `Authenticate F081E387…` 14.413 → `PresentUI B3AEB56B…` 14.424 → `Temporary Failure (6)` 14.424 → **`DenyListing and adding 'Redmi Note 12[2e:23:eb:91:be:13]' to Autojoin-DenyListed`** 14.425 → DHCP removing 14.679 → `INACTIVE` 14.688 |
+| 19:29:02.240–13.279 | `DenyListed BSSIDSet expiry timer set to fire never` 02.240; corpse quota burn 02.322–05.087 (§10.3); `UIAllowedNetworkingAppCheck: Networking App in foreground` 02.857, not in foreground 06.955, in foreground 09.775; `UIAllowedWiFiSettingsCheck: Wi-Fi Settings in foreground` 13.279 |
+| 19:29:14.889–24.332 | Manual join 14.889 → `DHCP en0: INACTIVE` 18.080 → `dhcp_bound(en0) 10.228.27.155` 22.112 → `Authenticate DFE18A86… UIRequired` 24.116 → `PresentUI C3CCDBAC…` 24.117 → manual join → `Launching Websheet` 24.117 → `Websheet pid 383 registered` 24.332 → WC387/WC401 crashes → JSONL rows 118–139 |
+| 19:29:28.775 | `WebSheet[383] FAILED to get user-entered value, returned fatal error (Error Domain=WKErrorDomain Code=5 …)` — sheet page dead without a WebContent (white sheet) |
+| 19:29:56.963–58.439 | WebSheet[383] sends terminate request for already-dead PID 387 (`No such process found`); `en0 link INACTIVE` 58.087; auto-join wake assertion DENIED 58.259; `AUTO-JOIN: Triggered (trigger=2)` 58.262; `Disassociated.` 58.266; `en0: no SSID` 58.275; `DHCP en0: removing 10.228.27.155` 58.366; `CommandHandlerServer: Websheet pid 383 died` 58.439 (no `WebSheet Complete` line) |
+
+- The deny-list entry's BSSID changes from `96:57:9e:e0:03:4e` (the MAC in use
+  since the 19:04 join, also shown by `__WiFiDeviceConditionallyUpdateStoreWithIPSignatures … Redmi Note 12(96:57:9e:e0:3:4e)`
+  at 19:20:40.432) to `2e:23:eb:91:be:13` at 19:28:14: after being deny-listed
+  the phone re-joins with a fresh private MAC, gets through association, DHCP
+  and the probe, and fails only at `PresentUI` (`Temporary Failure (6)` →
+  deny-list again).
+- No portal request after JSONL row 139 (19:29:29.795). The screen slept at
+  **19:34:58.507** (`attentionLostTimeout 384.41 s` 19:34:58.506 →
+  `SBBacklightIdleTimer sending idleTimerDidExpire` 58.507); no WebSheet has run
+  since.
+
+### 10.7 Crash reports: `crash ls` and the AFC read attempt
+
+- `pymobiledevice3 crash ls` now lists the day's `…EnhancedSecurity-2026-12-27-{190501,190504,192044,192045,192622,192624,192929}.ips`
+  (only `192929` for the 19:29 run — §10.3).
+- `pymobiledevice3 crash pull "…\alpha10\ips" "/com.apple.WebKit.WebContent.EnhancedSecurity-2026-12-27-192929.ips"`
+  → `Failed to read from the file (AFC status UNKNOWN_ERROR)`, leaving a 0-byte
+  local file — same `fread`/`pread` refusal as §4. (CLI order is
+  `crash pull OUT [REMOTE_FILE]`; the first attempt had them swapped:
+  `GET_FILE_INFO … OBJECT_NOT_FOUND`.)
+
+### 10.8 Page change: single-phase `noabort` default (uncommitted at time of writing)
+
+`lab/tools/portal/pages/crash-132521.html`:
+- `var DEFAULT_MODES = ["noabort"];` (was the 5-phase chain);
+  `phases = DEFAULT_MODES.slice()` when no valid `?mode=`; load-beacon note
+  `"page:" + (modeParam || (phases.length === 1 ? phases[0] : "progression"))`;
+  header comments document the chained-progression crash and the
+  one-phase-per-load rule.
+- The portal iframe only appends `?cb=<ms>` (`portal.html`), so `?mode=` cannot
+  be injected through the sheet; phase selection = edit `DEFAULT_MODES` between
+  loads.
+- Localhost check: `http://127.0.0.1/crash/132521?cb=selftest` → HTTP 200,
+  14,028 bytes, contains `var DEFAULT_MODES = ["noabort"];` (JSONL row 140,
+  19:48:24, src `127.0.0.1`).
+
+Expected next run (single-phase `noabort`, getter fires without `tx.abort()`):
+`load page:noabort` → `pre noabort-put-armed` → `post noabort-put-returned` →
+`getter noabort-fired` → `result noabort:req-success:gf=1:abortThrew=0` →
+`result noabort:tx-complete:gf=1:abortThrew=0` → `done all-phases`, **one**
+versionchange commit, **no** SIGSEGV; the sheet stays and shows
+`phase noabort tx-complete` / `done`. Host Chrome reference (JSONL rows 1–17):
+`req-success` + `tx-complete` with `gf=0`. If `gf=1` lands, next edit
+`DEFAULT_MODES = ["spray"]` (getter → `tx.abort()` → 64× `postMessage` 531-byte
+0xFF ArrayBuffer; expect SIGABRT vs SIGSEGV and watch for `getter` / `getter2`
+/ `result` beacons); afterwards single-phase `baseline` / `twoindex` / `noindex`
+confirmations are optional.
+
+Capture for the next run: alpha10 (`C:\Users\Xe0n0\AppData\Local\Temp\alpha10\`:
+launcher PID 11788, syslog PID 8980, sniff PID 6800; `alpha10-syslog.txt`,
+`alpha10-watch.txt`, `alpha10-host.txt`, `ips\`) started 19:47:33, `dur=3600`
+→ live to ~20:47:33.
