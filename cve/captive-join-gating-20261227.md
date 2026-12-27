@@ -723,3 +723,14 @@ postMessage loop.
 - A synchronous XHR beacon inside the getter would not help: a same-task
   trap kills WebContent before the request can be emitted; keep
   `pre`/`load` as the last reliable beacons.
+- Alpha12 expired 22:50:19 with zero phone events (JSONL stayed at 180
+  rows; syslog 136.7 MB; host sniff 12.6 KB, router RAs only). Alpha13
+  started 23:12:41 (`C:\Users\Xe0n0\AppData\Local\Temp\alpha13\`:
+  launcher PID 9576, syslog 10248→4832, sniff 14192→12896, watch 12320;
+  `dur=3600` → live to ~00:12:41). Rig re-verified 23:11: `portal.py`
+  PID 10752 (child of WindowsApps launcher stub 7868) owns TCP :80 only
+  (`--mode B` without `--iface` → portal does not start its own
+  DNS/ARP); `dns_spoof.py` PID 8508 (child of stub 13276) owns UDP :53
+  only; `nslookup captive.apple.com 192.168.8.166` → `192.168.8.166`.
+  Do not run `portal.py --mode A` alongside `dns_spoof.py`: mode A
+  starts its own `DnsUdpServer` on 0.0.0.0:53 (`portal.py:315–318`).
